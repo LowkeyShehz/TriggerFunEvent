@@ -1,0 +1,305 @@
+/* TRIGGER Round 1 engine. Reads window.WORLD, window.MANIFEST, window.TRG. */
+(function () {
+  'use strict';
+  var W = window.WORLD, M = window.MANIFEST, T = window.TRG;
+  var Q = new URLSearchParams(location.search);
+  var DEV = Q.get('dev') === '1';
+  var KEY = 'trigger_r1_state_v1';
+  var $ = function (id) { return document.getElementById(id); };
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  // ---------- state ----------
+  function fresh() { return { role: null, t0: null, penalty: 0, zone: W.start.zone, idx: W.start.index, visited: {}, unlocked: {}, found: {}, notes: '', routeDecoded: false, attempts: 0, done: null }; }
+  var S = fresh();
+  function load() { try { var r = localStorage.getItem(KEY); if (r) S = Object.assign(fresh(), JSON.parse(r)); } catch (e) {} }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+  if (Q.get('reset') === '1') { try { localStorage.removeItem(KEY); } catch (e) {} }
+  load();
+
+  // ---------- world ----------
+  var Z = {}, ORDER = W.zones;
+  function url(folder, file) { return 'assets/img/' + folder.split('/').map(encodeURIComponent).join('/') + '/' + encodeURIComponent(file); }
+  (function build() {
+    var claimed = {};
+    W.zones.forEach(function (z) { (z.files || []).forEach(function (f) { claimed[f.folder + '|' + f.file] = 1; }); });
+    W.zones.forEach(function (z) {
+      var nodes = [];
+      if (z.files) z.files.forEach(function (f) { nodes.push({ file: f.file, url: url(f.folder, f.file) }); });
+      else (M[z.folder] || []).forEach(function (f) { if (!claimed[z.folder + '|' + f]) nodes.push({ file: f, url: url(z.folder, f) }); });
+      z.nodes = nodes; Z[z.id] = z;
+    });
+  })();
+
+  function zoneState(z) {
+    if (z.hiddenUntil && !S[z.hiddenUntil]) return 'hidden';
+    if (z.requires && !z.requires.every(function (r) { return S.visited[r]; })) return 'na';
+    if (z.lock && !S.unlocked[z.id] && !DEV_UNLOCK) return 'locked';
+    return 'ok';
+  }
+  var DEV_UNLOCK = false, DEV_OUTLINE = false;
+
+  // ---------- timer ----------
+  function elapsed() { return S.t0 ? Math.floor((Date.now() - S.t0) / 1000) + S.penalty : 0; }
+  function fmt(s) { var neg = s < 0; s = Math.abs(s); var m = Math.floor(s / 60), r = s % 60; return (neg ? '-' : '') + (m < 10 ? '0' : '') + m + ':' + (r < 10 ? '0' : '') + r; }
+  function tick() {
+    var el = $('timer'); if (!S.role) return;
+    if (S.done) { el.textContent = fmt(S.done.elapsed); el.className = 'timer'; return; }
+    var left = W.roundMinutes * 60 - elapsed();
+    el.textContent = fmt(left);
+    el.className = 'timer' + (left < 0 ? ' over' : left < 300 ? ' warn' : '');
+  }
+  setInterval(tick, 500);
+
+  // ---------- modal ----------
+  function modal(html, onMount) {
+    $('modal').innerHTML = html; $('overlay').classList.remove('hidden');
+    if (onMount) onMount($('modal'));
+  }
+  function closeModal() { $('overlay').classList.add('hidden'); $('modal').innerHTML = ''; }
+  $('overlay').addEventListener('mousedown', function (e) { if (e.target === $('overlay') && !modalLocked) closeModal(); });
+  var modalLocked = false;
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !modalLocked) closeModal();
+    if ($('overlay').classList.contains('hidden') && !$('screen-game').classList.contains('hidden') && !/INPUT|TEXTAREA/.test((e.target || {}).tagName || '')) {
+      if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1);
+    }
+  });
+  function closeBtn(label) { return '<button class="btn" data-close>' + (label || 'Close') + '</button>'; }
+  function wireClose(root) { Array.prototype.forEach.call(root.querySelectorAll('[data-close]'), function (b) { b.onclick = closeModal; }); }
+
+  // ---------- login ----------
+  function showLogin() {
+    $('screen-game').classList.add('hidden'); $('screen-login').classList.remove('hidden');
+    $('logoTitle').textContent = W.title; $('logoSub').textContent = W.subtitle;
+    if (W.titleImage) $('loginBg').style.backgroundImage = 'url("' + W.titleImage + '")';
+    $('loginCode').focus();
+  }
+  $('loginForm').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var h = T.hash($('loginCode').value), role = null;
+    Object.keys(W.players).forEach(function (k) { if (W.players[k].hash === h) role = k; });
+    if (!role) { $('loginErr').textContent = 'Access denied.'; return; }
+    $('loginErr').textContent = '';
+    S = fresh(); S.role = role; S.t0 = Date.now(); save();
+    startGame(true);
+  });
+
+  function startGame(showBrief) {
+    $('screen-login').classList.add('hidden'); $('screen-game').classList.remove('hidden');
+    var p = W.players[S.role];
+    $('whoCall').textContent = p.call; $('whoRole').textContent = p.role;
+    if (DEV) setupDev();
+    S.visited[S.zone] = true;
+    go(S.zone, S.idx, true); tick(); refreshBadge();
+    if (showBrief) modal('<span class="tag">Briefing · ' + esc(p.call) + '</span><h2>' + esc(p.role) + '</h2><p>' + esc(p.briefing) +
+      '</p><p class="muted">Click things in the photos to investigate. Use the arrows to walk, and the Map to jump between areas. The clock is already running.</p><div class="actions"><button class="btn primary" data-close>Start</button></div>', wireClose);
+  }
+
+  // ---------- navigation ----------
+  var curKey = '';
+  function node() { var z = Z[S.zone]; return z.nodes[S.idx]; }
+  function go(zid, idx, silent) {
+    var z = Z[zid]; if (!z || !z.nodes.length) return;
+    idx = Math.max(0, Math.min(z.nodes.length - 1, idx));
+    S.zone = zid; S.idx = idx; S.visited[zid] = true; save();
+    var n = z.nodes[idx];
+    var img = $('photo');
+    img.onload = function () { layout(); };
+    img.src = n.url; $('bg').style.backgroundImage = 'url("' + n.url + '")';
+    if (img.complete) layout();
+    $('zoneLabel').textContent = z.name;
+    $('stepInfo').textContent = (idx + 1) + ' / ' + z.nodes.length;
+    $('btnPrev').disabled = idx === 0; $('btnNext').disabled = idx === z.nodes.length - 1;
+    renderHotspots();
+    var isFinal = !!z.final;
+    $('breach').classList.toggle('hidden', !(isFinal && !S.done));
+    if (isFinal) finalStep();
+    // preload neighbours
+    [idx - 1, idx + 1].forEach(function (i) { if (z.nodes[i]) { var p = new Image(); p.src = z.nodes[i].url; } });
+  }
+  function step(d) {
+    if ($('screen-game').classList.contains('hidden') || S.done) return;
+    var z = Z[S.zone], i = S.idx + d;
+    if (i < 0 || i >= z.nodes.length) return;
+    go(S.zone, i);
+  }
+  $('btnPrev').onclick = function () { step(-1); };
+  $('btnNext').onclick = function () { step(1); };
+
+  function layout() {
+    var st = $('stage'), img = $('photo'); if (!img.naturalWidth) return;
+    var sw = st.clientWidth, sh = st.clientHeight, ar = img.naturalWidth / img.naturalHeight;
+    var w = sw, h = sw / ar; if (h > sh) { h = sh; w = sh * ar; }
+    var f = $('frame'); f.style.width = w + 'px'; f.style.height = h + 'px';
+  }
+  window.addEventListener('resize', layout);
+
+  // ---------- hotspots ----------
+  function hsKey(h) { return h.zone + '|' + h.file + '|' + h.x + '|' + h.y; }
+  function visibleHS(h) { return !h.for || h.for === S.role; }
+  function renderHotspots() {
+    var box = $('hotspots'); box.innerHTML = '';
+    var n = node(), z = Z[S.zone];
+    W.hotspots.forEach(function (h) {
+      if (h.zone !== z.id || h.file !== n.file) return;
+      if (!visibleHS(h) && !DEV_OUTLINE) return;
+      var d = document.createElement('div'); d.className = 'hs';
+      if (S.found[hsKey(h)]) d.style.opacity = '.55';
+      setSize(d, h); d.title = '';
+      if (DEV_OUTLINE) { d.classList.add('dev'); d.setAttribute('data-dev', (h.type || '') + (h.n ? ' #' + h.n : '') + (h.for ? ' ' + h.for : '')); }
+      d.onclick = function (e) { e.stopPropagation(); if (visibleHS(h)) openHS(h); };
+      box.appendChild(d);
+    });
+  }
+  function setSize(d, h) {
+    var f = $('frame'), px = (h.r || 0.1) * f.clientWidth * 2;
+    d.style.left = (h.x * 100) + '%'; d.style.top = (h.y * 100) + '%'; d.style.width = px + 'px'; d.style.height = px + 'px';
+  }
+  window.addEventListener('resize', function () { setTimeout(renderHotspots, 0); });
+
+  function openHS(h) {
+    var key = hsKey(h), first = !S.found[key];
+    if (first) { S.found[key] = { type: h.type, n: h.n || null, word: h.word || null, label: h.label, text: h.text, t: elapsed() }; save(); refreshBadge(); }
+    var piece = h.type === 'piece';
+    modal('<span class="tag">' + (piece ? 'Evidence ' + h.n + ' / ' + W.piecesTotal : 'Note') + '</span><h2>' + esc(h.label) + '</h2><p>' + esc(h.text) + '</p>' +
+      (piece ? '<p class="muted">Saved to your Evidence. Your Decoder needs to know what you found.</p>' : '') +
+      '<div class="actions">' + closeBtn('OK') + '</div>', wireClose);
+    renderHotspots();
+  }
+  function refreshBadge() {
+    var c = Object.keys(S.found).length; $('invCount').textContent = c;
+  }
+
+  // ---------- evidence / notes ----------
+  $('btnInv').onclick = function () {
+    var keys = Object.keys(S.found), html = '<span class="tag">Evidence</span><h2>What you have found</h2>';
+    if (!keys.length) html += '<p class="muted">Nothing yet. Click objects in the photos.</p>';
+    else {
+      html += '<div class="evlist">';
+      keys.map(function (k) { return S.found[k]; }).sort(function (a, b) { return (a.n || 99) - (b.n || 99) || a.t - b.t; }).forEach(function (f) {
+        html += '<div class="ev"><small>' + (f.type === 'piece' ? 'PIECE ' + f.n + ' / ' + W.piecesTotal + ' · ' + esc(f.word) : 'NOTE') + '</small><div><b>' + esc(f.label) + '</b></div><div class="muted">' + esc(f.text) + '</div></div>';
+      });
+      html += '</div>';
+    }
+    html += '<div class="actions"><button class="btn primary" id="openCase">Case Board</button>' + closeBtn() + '</div>';
+    modal(html, function (m) { wireClose(m); $('openCase').onclick = openCase; });
+  };
+  $('btnNotes').onclick = function () {
+    modal('<span class="tag">Notes</span><h2>Your notes</h2><textarea class="field" id="notesTa" placeholder="Write anything you want to tell your Decoder..."></textarea><div class="actions">' + closeBtn('Done') + '</div>', function (m) {
+      var ta = $('notesTa'); ta.value = S.notes || ''; ta.oninput = function () { S.notes = ta.value; save(); }; wireClose(m);
+    });
+  };
+  $('btnScan').onclick = function () {
+    var pen = W.scanPenaltySeconds;
+    modal('<span class="tag">Scan</span><h2>Reveal clickable spots?</h2><p>Highlights what you can click in the current photo for a few seconds. Costs <b>' + pen + ' seconds</b> on the clock.</p><div class="actions"><button class="btn primary" id="doScan">Scan (+' + pen + 's)</button>' + closeBtn('Cancel') + '</div>', function (m) {
+      wireClose(m); $('doScan').onclick = function () {
+        S.penalty += pen; save(); closeModal(); tick();
+        Array.prototype.forEach.call($('hotspots').children, function (d) { d.classList.add('scan'); });
+        setTimeout(function () { Array.prototype.forEach.call($('hotspots').children, function (d) { d.classList.remove('scan'); }); }, 3500);
+      };
+    });
+  };
+
+  // ---------- case board ----------
+  function openCase() {
+    var have = {}; Object.keys(S.found).forEach(function (k) { var f = S.found[k]; if (f.type === 'piece') have[f.n] = f.word; });
+    var html = '<span class="tag">Case Board</span><h2>The seven pieces</h2><div class="slots">';
+    for (var i = 1; i <= W.piecesTotal; i++) html += '<div class="slot' + (have[i] ? ' have' : '') + '"><b>PIECE ' + i + '</b><span>' + (have[i] ? esc(have[i]) : '?') + '</span></div>';
+    html += '</div><p class="muted">You only hold some of the pieces. Your partner has the rest, and only your Decoder can pass them on. ' + esc(W.caseHint) + '</p>';
+    if (S.routeDecoded) html += '<p class="msg good">Route decoded. The SERVER ROOM is now on your map.</p>';
+    else html += '<input class="field" id="caseIn" placeholder="TYPE THE FULL MESSAGE" spellcheck="false"><div class="msg" id="caseMsg"></div>';
+    html += '<div class="actions">' + (S.routeDecoded ? '' : '<button class="btn primary" id="caseGo">Decode</button>') + closeBtn() + '</div>';
+    modal(html, function (m) {
+      wireClose(m);
+      if (S.routeDecoded) return;
+      var go1 = function () {
+        S.attempts++; save();
+        if (T.hash($('caseIn').value) === W.caseHash) { S.routeDecoded = true; save(); openCase(); }
+        else { $('caseMsg').className = 'msg bad'; $('caseMsg').textContent = 'That message does not decode. Check the order of the pieces.'; }
+      };
+      $('caseGo').onclick = go1; $('caseIn').onkeydown = function (e) { if (e.key === 'Enter') go1(); };
+    });
+  }
+
+  // ---------- map ----------
+  var mapFloor = 0;
+  $('btnMap').onclick = function () { mapFloor = Z[S.zone].floor || 0; openMap(); };
+  function openMap() {
+    var svg = '<svg class="map" viewBox="0 0 760 420" xmlns="http://www.w3.org/2000/svg"><rect class="void" x="4" y="4" width="752" height="412" rx="12"/>';
+    ORDER.forEach(function (z) {
+      if (z.floor !== mapFloor) return;
+      var st = zoneState(z); if (st === 'hidden') return;
+      var cls = 'zone' + (st === 'na' ? ' na' : st === 'locked' ? ' locked' : S.visited[z.id] ? ' visited' : '') + (z.id === S.zone ? ' here' : '') + (z.folder && z.folder.indexOf('/') > 0 ? ' sub' : '') + (z.final ? ' final' : '');
+      var m = z.map, label = z.short + (st === 'locked' ? ' 🔒' : '');
+      svg += '<g data-z="' + z.id + '"><rect class="' + cls + '" x="' + m.x + '" y="' + m.y + '" width="' + m.w + '" height="' + m.h + '" rx="8"/><text x="' + (m.x + m.w / 2) + '" y="' + (m.y + m.h / 2 + 4) + '">' + esc(label) + '</text></g>';
+    });
+    svg += '</svg>';
+    var html = '<span class="tag">Campus Map</span><h2>Where to?</h2><div class="floortabs"><button class="btn' + (mapFloor === 0 ? ' on' : '') + '" data-f="0">Ground floor</button><button class="btn' + (mapFloor === 1 ? ' on' : '') + '" data-f="1">First floor</button></div>' + svg +
+      '<div class="legend"><span><i style="background:#16314a"></i>Unvisited</span><span><i style="background:#17403a"></i>Visited</span><span><i style="background:#2a2230"></i>Locked</span><span><i style="background:#14181f"></i>No route yet</span></div><div class="actions">' + closeBtn() + '</div>';
+    modal(html, function (m) {
+      wireClose(m);
+      Array.prototype.forEach.call(m.querySelectorAll('[data-f]'), function (b) { b.onclick = function () { mapFloor = +b.getAttribute('data-f'); openMap(); }; });
+      Array.prototype.forEach.call(m.querySelectorAll('g[data-z]'), function (g) { g.onclick = function () { travel(g.getAttribute('data-z')); }; });
+    });
+  }
+  function travel(zid) {
+    var z = Z[zid], st = zoneState(z);
+    if (st === 'na') {
+      var need = z.requires.map(function (r) { return Z[r].name; }).join(', ');
+      return modal('<span class="tag">No route</span><h2>You cannot get there yet</h2><p>You need to visit <b>' + esc(need) + '</b> first.</p><div class="actions">' + closeBtn() + '</div>', wireClose);
+    }
+    if (st === 'locked') return openLock(z);
+    closeModal(); go(zid, 0);
+  }
+  function openLock(z) {
+    modal('<span class="tag">Locked</span><h2>' + esc(z.lock.title) + '</h2><p>' + esc(z.lock.hint) + '</p><input class="field" id="lockIn" placeholder="CODE" spellcheck="false" autocomplete="off"><div class="msg" id="lockMsg"></div><div class="actions"><button class="btn primary" id="lockGo">Unlock</button>' + closeBtn('Back') + '</div>', function (m) {
+      wireClose(m); var inp = $('lockIn'); inp.focus();
+      var tryIt = function () {
+        S.attempts++;
+        if (T.hash(inp.value) === z.lock.hash) { S.unlocked[z.id] = true; save(); closeModal(); go(z.id, 0); }
+        else { $('lockMsg').className = 'msg bad'; $('lockMsg').textContent = 'Wrong code.'; save(); }
+      };
+      $('lockGo').onclick = tryIt; inp.onkeydown = function (e) { if (e.key === 'Enter') tryIt(); };
+    });
+  }
+
+  // ---------- finale ----------
+  var breachTimer = null;
+  function finalStep() {
+    var z = Z[S.zone], last = S.idx === z.nodes.length - 1;
+    clearInterval(breachTimer);
+    var pct = Math.round(20 + 70 * (S.idx / Math.max(1, z.nodes.length - 1)));
+    $('breachBar').style.width = pct + '%'; $('breachSub').textContent = 'Exporting student records... ' + pct + '%';
+    if (pct < 98) breachTimer = setInterval(function () { pct = Math.min(97, pct + 1); $('breachBar').style.width = pct + '%'; $('breachSub').textContent = 'Exporting student records... ' + pct + '%'; if (pct >= 97) clearInterval(breachTimer); }, 900);
+    if (last && !S.done) setTimeout(endRound, 1200);
+  }
+  function endRound() {
+    if (S.done) return;
+    var e = elapsed(), mm = Math.floor(e / 60), ss = e % 60;
+    var tok = 'TRG-' + S.role + '-' + (mm < 10 ? '0' : '') + mm + (ss < 10 ? '0' : '') + ss + '-' + T.hash('end|' + S.role + '|' + e).slice(0, 4).toUpperCase();
+    S.done = { elapsed: e, token: tok }; save(); tick(); clearInterval(breachTimer);
+    $('breachBar').style.width = '99%'; $('breachSub').textContent = 'Exporting student records... 99%';
+    modalLocked = true;
+    modal('<span class="tag" style="color:#ff4d5e">Round 1 complete</span><h2>You found the server room. It is too late to stop the export.</h2><p>The data is leaving the building. Whoever did this wanted you to find the room, but they were already there.</p><p>Your time: <b>' + fmt(e) + '</b>' + (S.penalty ? ' (includes ' + S.penalty + 's of scan penalties)' : '') + '</p><p>Show this code to the organisers:</p><input class="field" readonly value="' + esc(tok) + '" onclick="this.select()"><div class="actions"><button class="btn" id="viewBack">Look around</button></div>', function () {
+      $('viewBack').onclick = function () { modalLocked = false; closeModal(); };
+    });
+  }
+
+  // ---------- dev ----------
+  function setupDev() {
+    var p = $('devPanel'); p.classList.remove('hidden');
+    var opts = ORDER.map(function (z) { return '<option value="' + z.id + '">' + z.id + ' (' + z.nodes.length + ')</option>'; }).join('');
+    p.innerHTML = '<b>DEV</b> <label><input type="checkbox" id="dvOut"> outline</label> <label><input type="checkbox" id="dvUnl"> unlock all</label><select id="dvZ">' + opts + '</select><input id="dvI" type="number" value="0" min="0"><button id="dvGo">Go</button><textarea id="dvOutTa" readonly>Click the photo for coordinates.</textarea><button id="dvReset">Reset game</button>';
+    $('dvOut').onchange = function () { DEV_OUTLINE = this.checked; renderHotspots(); };
+    $('dvUnl').onchange = function () { DEV_UNLOCK = this.checked; };
+    $('dvGo').onclick = function () { S.routeDecoded = true; S.visited.stairs = true; DEV_UNLOCK = $('dvUnl').checked; go($('dvZ').value, +$('dvI').value); };
+    $('dvReset').onclick = function () { localStorage.removeItem(KEY); location.reload(); };
+    $('frame').addEventListener('click', function (e) {
+      var r = $('frame').getBoundingClientRect(), x = ((e.clientX - r.left) / r.width).toFixed(2), y = ((e.clientY - r.top) / r.height).toFixed(2);
+      $('dvOutTa').value = "zone: '" + S.zone + "', file: '" + node().file + "', x: " + x + ', y: ' + y;
+    });
+  }
+
+  // ---------- boot ----------
+  if (S.role && W.players[S.role] && !Q.get('logout')) startGame(false); else showLogin();
+})();

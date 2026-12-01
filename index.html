@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TRIGGER · Round 1</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app">
+
+  <!-- LOGIN -->
+  <section id="screen-login" class="screen">
+    <div class="login-bg" id="loginBg"></div>
+    <div class="login-card">
+      <div class="logo" id="logoTitle">TRIGGER</div>
+      <div class="sub" id="logoSub">Round 1</div>
+      <p class="muted">Enter your access code to begin.</p>
+      <form id="loginForm" autocomplete="off">
+        <input id="loginCode" type="text" placeholder="ACCESS CODE" spellcheck="false" autocapitalize="characters">
+        <button class="btn primary" type="submit">Enter</button>
+      </form>
+      <div id="loginErr" class="err"></div>
+    </div>
+  </section>
+
+  <!-- GAME -->
+  <section id="screen-game" class="screen hidden">
+    <header id="topbar">
+      <div class="who"><span id="whoCall"></span><small id="whoRole"></small></div>
+      <div class="timer" id="timer">00:00</div>
+      <div class="tools">
+        <button class="btn" id="btnMap">Map</button>
+        <button class="btn" id="btnInv">Evidence <span id="invCount" class="badge">0</span></button>
+        <button class="btn" id="btnNotes">Notes</button>
+        <button class="btn" id="btnScan" title="Briefly highlight what you can click (costs time)">Scan</button>
+      </div>
+    </header>
+
+    <main id="stage">
+      <div id="bg"></div>
+      <div id="frame">
+        <img id="photo" alt="">
+        <div id="hotspots"></div>
+        <div id="breach" class="hidden">
+          <div class="breach-title">⚠ UNAUTHORIZED DATA EXPORT</div>
+          <div class="breach-bar"><i id="breachBar"></i></div>
+          <div class="breach-sub" id="breachSub">Exporting student records… 0%</div>
+        </div>
+      </div>
+      <div id="zoneLabel"></div>
+      <button class="nav prev" id="btnPrev" aria-label="Back">◀</button>
+      <button class="nav next" id="btnNext" aria-label="Forward">▶</button>
+      <div id="stepInfo"></div>
+      <div id="devPanel" class="hidden"></div>
+    </main>
+  </section>
+
+  <!-- OVERLAY / MODAL -->
+  <div id="overlay" class="hidden"><div id="modal"></div></div>
+</div>
+
+<script src="js/util.js"></script>
+<script src="data/manifest.js"></script>
+<script src="data/world.js"></script>
+<script src="js/engine.js"></script>
+</body>
+</html>
