@@ -2,7 +2,9 @@
 (function () {
   'use strict';
   var W = window.WORLD, M = window.MANIFEST, T = window.TRG, F = window.FLOW || { links: {}, entries: {} };
-  F.links = F.links || {}; F.entries = F.entries || {};
+  F.links = F.links || {}; F.entries = F.entries || {}; F.areas = F.areas || {};
+  if (F.caseHash) W.caseHash = F.caseHash;
+  if (F.piecesTotal) W.piecesTotal = F.piecesTotal;
   var Q = new URLSearchParams(location.search);
   var DEV = Q.get('dev') === '1';
   var KEY = 'trigger_r1_state_v1';
@@ -12,6 +14,15 @@
   // ---------- world ----------
   var Z = {}, ORDER = W.zones, KEYS = {};
   function url(folder, file) { return 'assets/img/' + folder.split('/').map(encodeURIComponent).join('/') + '/' + encodeURIComponent(file); }
+  // Photo folders added in the admin editor become extra areas (reached through links; not drawn on the map).
+  (function () {
+    var known = {}; W.zones.forEach(function (z) { if (z.folder) known[z.folder] = 1; });
+    Object.keys(M).forEach(function (folder) {
+      if (known[folder]) return;
+      var a = F.areas[folder] || {};
+      W.zones.push({ id: 'area:' + folder, name: a.name || folder, short: a.name || folder, floor: a.floor || 0, folder: folder, extra: true });
+    });
+  })();
   (function build() {
     var claimed = {};
     W.zones.forEach(function (z) { (z.files || []).forEach(function (f) { claimed[f.folder + '|' + f.file] = 1; }); });
@@ -25,6 +36,11 @@
   })();
 
   // The admin flow can set the starting picture and an entry picture per area.
+  // Objects (pieces) and clues. The admin editor stores them in flow.js as rectangles; older setups use world.js circles.
+  var ITEMS = Array.isArray(F.items) ? F.items.slice() : (W.hotspots || []).filter(function (h) { return h.type === 'piece' || h.type === 'clue'; }).map(function (h) {
+    var z = Z[h.zone], nd = z && z.nodes.filter(function (n) { return n.file === h.file; })[0];
+    return Object.assign({}, h, { id: h.zone + '|' + h.file + '|' + h.x + '|' + h.y, key: nd ? nd.key : '' });
+  });
   if (F.start && KEYS[F.start]) W.start = { zone: KEYS[F.start].zone, index: KEYS[F.start].idx };
   function entryIdx(z) { var k = z.folder && F.entries[z.folder]; return k && KEYS[k] && KEYS[k].zone === z.id ? KEYS[k].idx : 0; }
 
@@ -146,27 +162,28 @@
   window.addEventListener('resize', layout);
 
   // ---------- hotspots ----------
-  function hsKey(h) { return h.zone + '|' + h.file + '|' + h.x + '|' + h.y; }
   function visibleHS(h) { return !h.for || h.for === S.role; }
+  function place(d, h) {
+    if (h.w != null) { d.classList.add('rect'); d.style.left = (h.x * 100) + '%'; d.style.top = (h.y * 100) + '%'; d.style.width = (h.w * 100) + '%'; d.style.height = (h.h * 100) + '%'; }
+    else { var px = (h.r || 0.1) * $('frame').clientWidth * 2; d.style.left = (h.x * 100) + '%'; d.style.top = (h.y * 100) + '%'; d.style.width = px + 'px'; d.style.height = px + 'px'; }
+  }
   function renderHotspots() {
     var box = $('hotspots'); box.innerHTML = '';
-    var n = node(), z = Z[S.zone];
-    W.hotspots.forEach(function (h) {
-      if (h.zone !== z.id || h.file !== n.file) return;
+    var n = node();
+    ITEMS.forEach(function (h) {
+      if (h.key !== n.key) return;
       if (!visibleHS(h) && !DEV_OUTLINE) return;
       var d = document.createElement('div'); d.className = 'hs';
-      if (S.found[hsKey(h)]) d.style.opacity = '.55';
-      setSize(d, h); d.title = '';
-      if (h.type === 'go') { d.classList.add('go'); d.title = h.label || ''; }
+      if (S.found[h.id]) d.style.opacity = '.55';
+      place(d, h);
       if (DEV_OUTLINE) { d.classList.add('dev'); d.setAttribute('data-dev', (h.type || '') + (h.n ? ' #' + h.n : '') + (h.for ? ' ' + h.for : '')); }
-      d.onclick = function (e) { e.stopPropagation(); if (visibleHS(h)) { if (h.type === 'go') portal(h); else openHS(h); } };
+      d.onclick = function (e) { e.stopPropagation(); if (visibleHS(h)) openHS(h); };
       box.appendChild(d);
     });
     (F.links[n.key] || []).forEach(function (l) {
       if (!l.to) return;
-      var d = document.createElement('div'); d.className = 'hs rect go';
-      d.style.left = (l.x * 100) + '%'; d.style.top = (l.y * 100) + '%'; d.style.width = (l.w * 100) + '%'; d.style.height = (l.h * 100) + '%';
-      d.title = l.label || '';
+      var d = document.createElement('div'); d.className = 'hs go';
+      place(d, l); d.title = l.label || '';
       if (DEV_OUTLINE) { d.classList.add('dev'); d.setAttribute('data-dev', 'link ' + (l.label || '')); }
       d.onclick = function (e) { e.stopPropagation(); goKey(l.to); };
       box.appendChild(d);
@@ -180,21 +197,10 @@
     if (st === 'locked') return openLock(z, t.idx);
     go(t.zone, t.idx);
   }
-  function setSize(d, h) {
-    var f = $('frame'), px = (h.r || 0.1) * f.clientWidth * 2;
-    d.style.left = (h.x * 100) + '%'; d.style.top = (h.y * 100) + '%'; d.style.width = px + 'px'; d.style.height = px + 'px';
-  }
   window.addEventListener('resize', function () { setTimeout(renderHotspots, 0); });
 
-  function portal(h) {
-    var t = h.to, z = Z[t.zone]; if (!z) return;
-    var i = t.file ? z.nodes.findIndex(function (n) { return n.file === t.file; }) : (t.index || 0);
-    var st = zoneState(z);
-    if (st === 'na' || st === 'locked' || st === 'hidden') { return travel(t.zone); }
-    go(t.zone, Math.max(0, i));
-  }
   function openHS(h) {
-    var key = hsKey(h), first = !S.found[key];
+    var key = h.id, first = !S.found[key];
     if (first) { S.found[key] = { type: h.type, n: h.n || null, word: h.word || null, label: h.label, text: h.text, t: elapsed() }; save(); refreshBadge(); }
     var piece = h.type === 'piece';
     modal('<span class="tag">' + (piece ? 'Evidence ' + h.n + ' / ' + W.piecesTotal : 'Note') + '</span><h2>' + esc(h.label) + '</h2><p>' + esc(h.text) + '</p>' +
@@ -264,6 +270,7 @@
     var svg = '<svg class="map" viewBox="0 0 760 420" xmlns="http://www.w3.org/2000/svg"><rect class="void" x="4" y="4" width="752" height="412" rx="12"/>';
     ORDER.forEach(function (z) {
       if (z.floor !== mapFloor) return;
+      if (!z.map) return;
       var st = zoneState(z); if (st === 'hidden') return;
       var cls = 'zone' + (st === 'na' ? ' na' : st === 'locked' ? ' locked' : S.visited[z.id] ? ' visited' : '') + (z.id === S.zone ? ' here' : '') + (z.folder && z.folder.indexOf('/') > 0 ? ' sub' : '') + (z.final ? ' final' : '');
       var m = z.map, label = z.short + (st === 'locked' ? ' 🔒' : '');

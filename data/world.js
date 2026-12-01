@@ -80,6 +80,8 @@ window.WORLD = {
   start: { zone: 'outside', index: 0 },
 
   // ---- Hotspots ----
+  // NOTE: once data/flow.js has "items" (it does after the first save in admin.html), the game uses those
+  // objects and clues instead of the list below. Edit them in the admin editor; this list is only the original seed.
   // type: 'piece'  -> evidence tag (goes to the case board). for: 'A' | 'B' (only that player sees it)
   //       'clue'   -> a note only the listed player(s) can read. for omitted = both players
   // PROVISIONAL positions: check them with ?dev=1 and nudge x/y if needed.

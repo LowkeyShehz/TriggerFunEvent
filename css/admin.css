@@ -116,7 +116,7 @@ kbd{font:11px ui-monospace,monospace;background:#0a1017;border:1px solid var(--l
 .rubber{stroke:var(--acc2);stroke-width:3;stroke-dasharray:8 6;pointer-events:none}
 .legend{position:absolute;left:12px;bottom:12px;display:flex;gap:14px;background:#000a;padding:6px 10px;border-radius:8px;font-size:12px;color:var(--muted)}
 .lg{display:inline-block;width:14px;height:14px;border-radius:3px;margin-right:5px;vertical-align:-3px;border:3px solid}
-.lg.start{border-color:var(--ok)}.lg.entry{border-color:var(--acc)}.lg.dead{border-color:var(--acc2);border-style:dashed}.lg.unreach{border-color:#2f4258;opacity:.5}
+.lg.start{border-color:var(--ok)}.lg.entry{border-color:var(--acc)}.lg.dead{border-color:#6c7d90;border-style:dashed}.lg.unreach{border-color:#2f4258;opacity:.5}
 
 /* picker */
 .modal{position:fixed;inset:0;background:#000b;display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
@@ -130,3 +130,40 @@ kbd{font:11px ui-monospace,monospace;background:#0a1017;border:1px solid var(--l
 .pk h4{margin:8px 0 2px;grid-column:1/-1}
 .pkh{grid-column:1/-1;margin:10px 0 0;font-weight:800;color:var(--acc)}
 #toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#1d2a3a;border:1px solid var(--acc);padding:10px 16px;border-radius:10px;z-index:60;box-shadow:0 10px 30px #000a}
+
+/* --- objects, clues, start, photos --- */
+.sidetools{display:flex;gap:6px;padding:10px 10px 0}.sidetools .primary{flex:1}
+.filters{flex-wrap:wrap;row-gap:4px}
+#tools{display:flex;align-items:center;gap:8px;padding:8px 12px;background:var(--p1);border-top:1px solid var(--line)}
+.seg{display:inline-flex;gap:0}.seg .btn{border-radius:0}.seg .btn:first-child{border-radius:8px 0 0 8px}.seg .btn:last-child{border-radius:0 8px 8px 0}
+.seg .btn.on.m-link,.seg .btn.on:not(.m-piece):not(.m-clue){background:var(--acc);border-color:var(--acc);color:#04202a}
+.seg .btn.on.m-piece{background:var(--acc2);border-color:var(--acc2);color:#2a1a00}
+.seg .btn.on.m-clue{background:var(--vio);border-color:var(--vio);color:#1d0b3a}
+#frame[data-mode=piece]{cursor:cell}#frame[data-mode=clue]{cursor:copy}
+.r.k-piece{border-color:var(--acc2);background:rgba(255,176,46,.16)}
+.r.k-clue{border-color:var(--vio);background:rgba(176,124,255,.16)}
+.r.k-piece .lb{color:#ffd38a}.r.k-clue .lb{color:#dcc8ff}
+.r.sel{outline:3px solid #fff;outline-offset:1px}
+textarea{font:inherit;color:var(--text);background:#0a1017;border:1px solid var(--line);border-radius:8px;padding:7px 10px;resize:vertical;width:100%}
+textarea:focus{outline:none;border-color:var(--acc)}
+#insp select{width:100%}
+#insp h3.ob{color:var(--acc2)}#insp h3.cl{color:var(--vio)}
+.badge.st{background:var(--ok);color:#03251a}.badge.ob{background:#3a2a0c;color:var(--acc2)}.badge.cl{background:#2a1d42;color:#dcc8ff}
+.chip{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:8px;font-weight:800;background:#1d2a3a;color:var(--muted);flex:none}
+.chip.ob{background:var(--acc2);color:#2a1a00}.chip.cl{background:var(--vio);color:#1d0b3a}
+.lk.miss{opacity:.6;cursor:default}.lk.miss b{color:var(--bad)}
+.node .halo{fill:none;stroke:var(--ok);stroke-width:4;stroke-dasharray:3 6;opacity:.9}
+.node.start rect.bd{stroke:var(--ok);stroke-width:6}
+.node.obj rect.bd{stroke:var(--acc2);stroke-width:5}
+.node.clue rect.bd{stroke:var(--vio);stroke-width:5}
+.node.start.obj rect.bd,.node.start.clue rect.bd{stroke:var(--ok)}
+.pill rect{stroke:#000;stroke-width:1}
+.pill text{font:800 11px system-ui!important;fill:#111!important;text-anchor:middle}
+.pill.st rect{fill:var(--ok)}.pill.ob rect{fill:var(--acc2)}.pill.cl rect{fill:var(--vio)}
+.node text.num{fill:#cfe0f0}
+.lg.obj{border-color:var(--acc2)}.lg.clue{border-color:var(--vio)}
+.modal .box.small{width:min(520px,100%);height:auto}
+.ubody{padding:4px 16px 16px}.ubody select,.ubody input{width:100%}
+.ubody label.f{display:block;font-size:12px;color:var(--muted);margin:10px 0 4px}
+.row.end{justify-content:flex-end}
+.msg{min-height:20px;margin-top:8px;font-size:13px;color:var(--acc2)}

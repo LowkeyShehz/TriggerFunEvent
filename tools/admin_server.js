@@ -13,6 +13,7 @@ const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const crypto = require('crypto');
+const manifest = require('./build_manifest.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const PORT = +process.env.PORT || 5501;
@@ -35,6 +36,24 @@ function authed(req) {
 function send(res, code, body, type) {
   res.writeHead(code, { 'Content-Type': type || 'application/json', 'Cache-Control': 'no-store' });
   res.end(typeof body === 'string' || Buffer.isBuffer(body) ? body : JSON.stringify(body));
+}
+function readRaw(req, limit) {
+  return new Promise((resolve, reject) => {
+    let size = 0; const chunks = [];
+    req.on('data', c => { size += c.length; if (size > limit) { reject(new Error('file too large')); req.destroy(); } else chunks.push(c); });
+    req.on('end', () => resolve(Buffer.concat(chunks)));
+    req.on('error', reject);
+  });
+}
+const IMG = path.join(ROOT, 'assets', 'img');
+const TRASH = path.join(ROOT, 'assets', '.trash');
+// Folder names may contain spaces (e.g. "main hall") but no dots-only segments or odd characters.
+function safeFolder(f) {
+  f = String(f || '').trim().replace(/\\/g, '/');
+  if (!f || f.length > 120) return null;
+  const parts = f.split('/');
+  if (!parts.every(p => /^[A-Za-z0-9 _-][A-Za-z0-9 _.-]*$/.test(p) && !p.startsWith('.'))) return null;
+  return parts.join('/');
 }
 function readBody(req, limit) {
   return new Promise((resolve, reject) => {
@@ -77,6 +96,43 @@ async function api(req, res, p) {
     fs.writeFileSync(file + '.tmp', out); fs.renameSync(file + '.tmp', file);
     console.log('saved data/flow.js', new Date().toLocaleTimeString());
     return send(res, 200, { ok: true, savedAt: flow.savedAt });
+  }
+  if (p === '/api/manifest' && req.method === 'POST') return send(res, 200, { ok: true, manifest: manifest.build() });
+
+  // Upload one photo (already resized to WebP by the browser) into a folder.
+  if (p === '/api/upload' && req.method === 'POST') {
+    const q = new URL(req.url, 'http://x').searchParams, folder = safeFolder(q.get('folder'));
+    if (!folder) return send(res, 400, { error: 'bad folder name' });
+    const ext = { 'image/webp': '.webp', 'image/jpeg': '.jpg', 'image/png': '.png' }[req.headers['content-type']];
+    if (!ext) return send(res, 400, { error: 'only webp, jpeg or png' });
+    const buf = await readRaw(req, 30e6);
+    if (buf.length < 100) return send(res, 400, { error: 'empty file' });
+    const dir = path.join(IMG, folder);
+    if (!dir.startsWith(IMG + path.sep)) return send(res, 400, { error: 'bad folder' });
+    fs.mkdirSync(dir, { recursive: true });
+    const d = new Date(), z = n => String(n).padStart(2, '0');
+    const stamp = d.getFullYear() + z(d.getMonth() + 1) + z(d.getDate()) + '_' + z(d.getHours()) + z(d.getMinutes()) + z(d.getSeconds());
+    let name, i = 0;
+    do { name = 'IMG_' + stamp + '_' + String(i++).padStart(2, '0') + ext; } while (fs.existsSync(path.join(dir, name)));
+    fs.writeFileSync(path.join(dir, name), buf);
+    console.log('added', folder + '/' + name);
+    return send(res, 200, { ok: true, key: folder + '/' + name, manifest: manifest.build() });
+  }
+
+  // "Delete" a photo: move it to assets/.trash so it can be restored by hand.
+  if (p === '/api/delete' && req.method === 'POST') {
+    let key;
+    try { key = JSON.parse(await readBody(req, 1e4)).key; } catch (e) { return send(res, 400, { error: 'bad json' }); }
+    const cut = String(key || '').lastIndexOf('/'), folder = safeFolder(key.slice(0, cut)), file = key.slice(cut + 1);
+    if (!folder || !/^IMG_[\w.-]+\.(webp|jpe?g|png)$/i.test(file)) return send(res, 400, { error: 'bad picture' });
+    const src = path.join(IMG, folder, file);
+    if (!src.startsWith(IMG + path.sep) || !fs.existsSync(src)) return send(res, 404, { error: 'picture not found' });
+    const tdir = path.join(TRASH, folder); fs.mkdirSync(tdir, { recursive: true });
+    let dst = path.join(tdir, file); if (fs.existsSync(dst)) dst = path.join(tdir, Date.now() + '_' + file);
+    fs.renameSync(src, dst);
+    try { if (!fs.readdirSync(path.join(IMG, folder)).length) fs.rmdirSync(path.join(IMG, folder)); } catch (e) {}
+    console.log('moved to trash', key);
+    return send(res, 200, { ok: true, manifest: manifest.build() });
   }
   send(res, 404, { error: 'not found' });
 }

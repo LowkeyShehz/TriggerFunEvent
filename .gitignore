@@ -2,3 +2,4 @@ node_modules/
 .DS_Store
 tools/.backups/
 data/flow.js.tmp
+assets/.trash/

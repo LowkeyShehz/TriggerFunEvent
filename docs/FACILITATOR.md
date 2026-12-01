@@ -16,6 +16,7 @@
 First-floor areas need the Main Stairs visited first.
 
 ## The 7 pieces
+(Placed and edited in admin.html; the table below is the original setup.)
 | # | Word | Holder | Location |
 |---|---|---|---|
 | 1 | FOLLOW | Alpha | Canteen, black pouch |

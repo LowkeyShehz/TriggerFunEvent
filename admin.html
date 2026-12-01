@@ -41,9 +41,14 @@
   <!-- EDITOR -->
   <section id="view-editor" class="view">
     <aside id="side">
+      <div class="sidetools">
+        <button class="btn sm primary" id="btnAddPics">+ Add photos</button>
+        <button class="btn sm" id="btnRescan" title="Re-read the photo folders from disk">Rescan</button>
+      </div>
       <input id="search" placeholder="Search file or area…" spellcheck="false">
       <div class="filters">
-        <label><input type="checkbox" id="fDead"> dead ends</label>
+        <label><input type="checkbox" id="fItems"> start, objects &amp; clues</label>
+        <label><input type="checkbox" id="fDead"> no exits</label>
         <label><input type="checkbox" id="fUnreach"> unreachable</label>
       </div>
       <div id="list"></div>
@@ -53,18 +58,26 @@
       <div id="stage">
         <div id="frame">
           <img id="pic" alt="" draggable="false">
-          <div id="refs"></div>
           <div id="rects"></div>
         </div>
+      </div>
+      <div id="tools">
+        <span class="muted">Draw:</span>
+        <div class="seg">
+          <button class="btn sm m-link" data-mode="link" title="1">Link</button>
+          <button class="btn sm m-piece" data-mode="piece" title="2">◆ Object</button>
+          <button class="btn sm m-clue" data-mode="clue" title="3">✎ Clue</button>
+        </div>
+        <label class="chk"><input type="checkbox" id="showItems" checked> show objects &amp; clues</label>
+        <span class="grow"></span>
+        <button class="btn sm" id="btnStart">▶ Set as game start</button>
+        <button class="btn sm" id="btnEntry">Set as area entry</button>
+        <button class="btn sm danger" id="btnDelPic">Delete photo</button>
       </div>
       <div id="caption">
         <button class="btn sm" id="prevPic" title="Previous in folder (←)">‹</button>
         <div id="capText"></div>
         <button class="btn sm" id="nextPic" title="Next in folder (→)">›</button>
-        <span class="grow"></span>
-        <label class="chk"><input type="checkbox" id="showRefs" checked> show pieces &amp; clues</label>
-        <button class="btn sm" id="btnEntry">Set as area entry</button>
-        <button class="btn sm" id="btnStart">Set as game start</button>
       </div>
     </main>
 
@@ -78,6 +91,7 @@
       <button class="btn sm" id="layPath">Arrange by path from start</button>
       <button class="btn sm" id="gFit">Fit</button>
       <label class="chk"><input type="checkbox" id="gLinked"> only linked pictures</label>
+      <label class="chk"><input type="checkbox" id="gBoxes" checked> area boxes</label>
       <span class="grow"></span>
       <span class="hint">Drag pictures to arrange · <b>Shift + drag</b> from one picture to another to link them · double-click to edit · wheel to zoom</span>
     </div>
@@ -89,8 +103,8 @@
       <g id="vp"><g id="gAreas"></g><g id="gEdges"></g><g id="gNodes"></g><line id="gRubber" class="rubber hidden"/></g>
     </svg>
     <div class="legend">
-      <span><i class="lg start"></i>start</span><span><i class="lg entry"></i>area entry</span>
-      <span><i class="lg dead"></i>dead end (no exits)</span><span><i class="lg unreach"></i>unreachable</span>
+      <span><i class="lg start"></i>start</span><span><i class="lg obj"></i>has object</span><span><i class="lg clue"></i>has clue</span><span><i class="lg entry"></i>area entry</span>
+      <span><i class="lg dead"></i><b style="color:var(--acc2)">●</b> no exits</span><span><i class="lg unreach"></i>unreachable</span>
     </div>
   </section>
 </div>
@@ -107,8 +121,31 @@
     <div id="pkGrid"></div>
   </div>
 </div>
+<!-- Add photos -->
+<div id="upload" class="modal hidden">
+  <div class="box small">
+    <div class="phead"><b>Add photos</b><button class="btn sm" id="upClose">Cancel</button></div>
+    <div class="ubody">
+      <label class="f">Add to area</label>
+      <select id="upFolder"></select>
+      <div id="upNew" class="hidden">
+        <label class="f">New area name</label>
+        <input id="upName" placeholder="e.g. Physics Lab" spellcheck="false">
+        <label class="f">Floor</label>
+        <select id="upFloor"><option value="0">Ground floor</option><option value="1">First floor</option></select>
+        <div class="note">New areas are not drawn on the map. Players reach them through links you draw.</div>
+      </div>
+      <label class="f">Photos</label>
+      <input type="file" id="upFiles" accept="image/*" multiple>
+      <div class="note">Photos are resized to 1920 px WebP (like the others) before upload. New photos go at the end of the area; draw links to put them in the flow.</div>
+      <div id="upMsg" class="msg"></div>
+      <div class="row end"><button class="btn primary" id="upGo">Upload</button></div>
+    </div>
+  </div>
+</div>
 <div id="toast" class="hidden"></div>
 
+<script src="js/util.js"></script>
 <script src="data/manifest.js"></script>
 <script src="data/world.js"></script>
 <script src="data/flow.js"></script>
