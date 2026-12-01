@@ -130,3 +130,4 @@ svg.map .zone.na + text{fill:#5c6b7c}
 .hs.go:hover{background:rgba(255,176,46,.18);border-color:rgba(255,176,46,.85);box-shadow:0 0 18px rgba(255,176,46,.5)}
 #imgErr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:#200;color:#fcc;font:13px ui-monospace,monospace;word-break:break-all;z-index:4}
 .nav{display:none}
+.hs.rect{transform:none;border-radius:10px}

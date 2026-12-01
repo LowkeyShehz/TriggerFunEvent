@@ -1,12 +1,32 @@
 /* TRIGGER Round 1 engine. Reads window.WORLD, window.MANIFEST, window.TRG. */
 (function () {
   'use strict';
-  var W = window.WORLD, M = window.MANIFEST, T = window.TRG;
+  var W = window.WORLD, M = window.MANIFEST, T = window.TRG, F = window.FLOW || { links: {}, entries: {} };
+  F.links = F.links || {}; F.entries = F.entries || {};
   var Q = new URLSearchParams(location.search);
   var DEV = Q.get('dev') === '1';
   var KEY = 'trigger_r1_state_v1';
   var $ = function (id) { return document.getElementById(id); };
   function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
+
+  // ---------- world ----------
+  var Z = {}, ORDER = W.zones, KEYS = {};
+  function url(folder, file) { return 'assets/img/' + folder.split('/').map(encodeURIComponent).join('/') + '/' + encodeURIComponent(file); }
+  (function build() {
+    var claimed = {};
+    W.zones.forEach(function (z) { (z.files || []).forEach(function (f) { claimed[f.folder + '|' + f.file] = 1; }); });
+    W.zones.forEach(function (z) {
+      var nodes = [];
+      if (z.files) z.files.forEach(function (f) { nodes.push({ file: f.file, key: f.folder + '/' + f.file, url: url(f.folder, f.file) }); });
+      else (M[z.folder] || []).forEach(function (f) { if (!claimed[z.folder + '|' + f]) nodes.push({ file: f, key: z.folder + '/' + f, url: url(z.folder, f) }); });
+      z.nodes = nodes; Z[z.id] = z;
+      nodes.forEach(function (n, i) { KEYS[n.key] = { zone: z.id, idx: i }; });
+    });
+  })();
+
+  // The admin flow can set the starting picture and an entry picture per area.
+  if (F.start && KEYS[F.start]) W.start = { zone: KEYS[F.start].zone, index: KEYS[F.start].idx };
+  function entryIdx(z) { var k = z.folder && F.entries[z.folder]; return k && KEYS[k] && KEYS[k].zone === z.id ? KEYS[k].idx : 0; }
 
   // ---------- state ----------
   function fresh() { return { role: null, t0: null, penalty: 0, zone: W.start.zone, idx: W.start.index, visited: {}, unlocked: {}, found: {}, notes: '', routeDecoded: false, attempts: 0, done: null }; }
@@ -15,20 +35,6 @@
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
   if (Q.get('reset') === '1') { try { localStorage.removeItem(KEY); } catch (e) {} }
   load();
-
-  // ---------- world ----------
-  var Z = {}, ORDER = W.zones;
-  function url(folder, file) { return 'assets/img/' + folder.split('/').map(encodeURIComponent).join('/') + '/' + encodeURIComponent(file); }
-  (function build() {
-    var claimed = {};
-    W.zones.forEach(function (z) { (z.files || []).forEach(function (f) { claimed[f.folder + '|' + f.file] = 1; }); });
-    W.zones.forEach(function (z) {
-      var nodes = [];
-      if (z.files) z.files.forEach(function (f) { nodes.push({ file: f.file, url: url(f.folder, f.file) }); });
-      else (M[z.folder] || []).forEach(function (f) { if (!claimed[z.folder + '|' + f]) nodes.push({ file: f, url: url(z.folder, f) }); });
-      z.nodes = nodes; Z[z.id] = z;
-    });
-  })();
 
   function zoneState(z) {
     if (z.hiddenUntil && !S[z.hiddenUntil]) return 'hidden';
@@ -109,7 +115,10 @@
     if (img.complete) layout();
     $('zoneLabel').textContent = z.name;
     $('stepInfo').textContent = (idx + 1) + ' / ' + z.nodes.length;
-    $('edgeL').classList.toggle('off', idx === 0); $('edgeR').classList.toggle('off', idx === z.nodes.length - 1);
+    // Pictures with links drawn in the admin editor are navigated only through those links.
+    // Pictures without any links fall back to stepping along their folder.
+    var hasExits = (F.links[n.key] || []).length > 0;
+    $('edgeL').classList.toggle('off', hasExits || idx === 0); $('edgeR').classList.toggle('off', hasExits || idx === z.nodes.length - 1);
     $('imgErr').classList.add('hidden');
     renderHotspots();
     var isFinal = !!z.final;
@@ -153,6 +162,23 @@
       d.onclick = function (e) { e.stopPropagation(); if (visibleHS(h)) { if (h.type === 'go') portal(h); else openHS(h); } };
       box.appendChild(d);
     });
+    (F.links[n.key] || []).forEach(function (l) {
+      if (!l.to) return;
+      var d = document.createElement('div'); d.className = 'hs rect go';
+      d.style.left = (l.x * 100) + '%'; d.style.top = (l.y * 100) + '%'; d.style.width = (l.w * 100) + '%'; d.style.height = (l.h * 100) + '%';
+      d.title = l.label || '';
+      if (DEV_OUTLINE) { d.classList.add('dev'); d.setAttribute('data-dev', 'link ' + (l.label || '')); }
+      d.onclick = function (e) { e.stopPropagation(); goKey(l.to); };
+      box.appendChild(d);
+    });
+  }
+  function goKey(key) {
+    var t = KEYS[key]; if (!t) return;
+    var z = Z[t.zone], st = zoneState(z);
+    if (st === 'hidden') return;              // e.g. server room before the route is decoded
+    if (st === 'na') return travel(t.zone);   // explains what is needed
+    if (st === 'locked') return openLock(z, t.idx);
+    go(t.zone, t.idx);
   }
   function setSize(d, h) {
     var f = $('frame'), px = (h.r || 0.1) * f.clientWidth * 2;
@@ -258,15 +284,15 @@
       var need = z.requires.map(function (r) { return Z[r].name; }).join(', ');
       return modal('<span class="tag">No route</span><h2>You cannot get there yet</h2><p>You need to visit <b>' + esc(need) + '</b> first.</p><div class="actions">' + closeBtn() + '</div>', wireClose);
     }
-    if (st === 'locked') return openLock(z);
-    closeModal(); go(zid, 0);
+    if (st === 'locked') return openLock(z, entryIdx(z));
+    closeModal(); go(zid, entryIdx(z));
   }
-  function openLock(z) {
+  function openLock(z, idx) {
     modal('<span class="tag">Locked</span><h2>' + esc(z.lock.title) + '</h2><p>' + esc(z.lock.hint) + '</p><input class="field" id="lockIn" placeholder="CODE" spellcheck="false" autocomplete="off"><div class="msg" id="lockMsg"></div><div class="actions"><button class="btn primary" id="lockGo">Unlock</button>' + closeBtn('Back') + '</div>', function (m) {
       wireClose(m); var inp = $('lockIn'); inp.focus();
       var tryIt = function () {
         S.attempts++;
-        if (T.hash(inp.value) === z.lock.hash) { S.unlocked[z.id] = true; save(); closeModal(); go(z.id, 0); }
+        if (T.hash(inp.value) === z.lock.hash) { S.unlocked[z.id] = true; save(); closeModal(); go(z.id, idx || 0); }
         else { $('lockMsg').className = 'msg bad'; $('lockMsg').textContent = 'Wrong code.'; save(); }
       };
       $('lockGo').onclick = tryIt; inp.onkeydown = function (e) { if (e.key === 'Enter') tryIt(); };
