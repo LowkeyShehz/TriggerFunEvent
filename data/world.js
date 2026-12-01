@@ -84,6 +84,10 @@ window.WORLD = {
   //       'clue'   -> a note only the listed player(s) can read. for omitted = both players
   // PROVISIONAL positions: check them with ?dev=1 and nudge x/y if needed.
   hotspots: [
+
+    // --- Doors / portals (click to walk into another area). Add more with ?dev=1 ---
+    { type: 'go', label: 'Enter the main hall', to: { zone: 'main_hall', index: 0 }, r: 0.17, zone: 'outside', file: 'IMG_20261130_165823.webp', x: 0.50, y: 0.36 },
+    { type: 'go', label: 'Go up the stairs', to: { zone: 'stairs', index: 0 }, r: 0.16, zone: 'main_hall', file: 'IMG_20261130_165709.webp', x: 0.74, y: 0.18 },
     // --- Alpha's pieces (1, 3, 5, 7) ---
     { type: 'piece', n: 1, word: 'FOLLOW', for: 'A', zone: 'canteen', file: 'IMG_20261130_170130.webp', x: 0.50, y: 0.58, r: 0.12,
       label: 'A black pouch', text: 'A black laptop pouch left on the table. Inside is a torn card stamped  PIECE 1 / 7 :  "FOLLOW".' },

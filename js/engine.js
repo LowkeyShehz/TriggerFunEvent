@@ -92,7 +92,7 @@
     S.visited[S.zone] = true;
     go(S.zone, S.idx, true); tick(); refreshBadge();
     if (showBrief) modal('<span class="tag">Briefing · ' + esc(p.call) + '</span><h2>' + esc(p.role) + '</h2><p>' + esc(p.briefing) +
-      '</p><p class="muted">Click things in the photos to investigate. Use the arrows to walk, and the Map to jump between areas. The clock is already running.</p><div class="actions"><button class="btn primary" data-close>Start</button></div>', wireClose);
+      '</p><p class="muted">Click things in the photos to investigate. Click doors to walk through them, hover the left or right edge of a photo to step along the path, and use the Map to jump between areas. The clock is already running.</p><div class="actions"><button class="btn primary" data-close>Start</button></div>', wireClose);
   }
 
   // ---------- navigation ----------
@@ -109,7 +109,8 @@
     if (img.complete) layout();
     $('zoneLabel').textContent = z.name;
     $('stepInfo').textContent = (idx + 1) + ' / ' + z.nodes.length;
-    $('btnPrev').disabled = idx === 0; $('btnNext').disabled = idx === z.nodes.length - 1;
+    $('edgeL').classList.toggle('off', idx === 0); $('edgeR').classList.toggle('off', idx === z.nodes.length - 1);
+    $('imgErr').classList.add('hidden');
     renderHotspots();
     var isFinal = !!z.final;
     $('breach').classList.toggle('hidden', !(isFinal && !S.done));
@@ -123,8 +124,9 @@
     if (i < 0 || i >= z.nodes.length) return;
     go(S.zone, i);
   }
-  $('btnPrev').onclick = function () { step(-1); };
-  $('btnNext').onclick = function () { step(1); };
+  $('edgeL').onclick = function (e) { e.stopPropagation(); step(-1); };
+  $('edgeR').onclick = function (e) { e.stopPropagation(); step(1); };
+  $('photo').onerror = function () { var e = $('imgErr'); e.classList.remove('hidden'); e.textContent = 'Image not found: ' + decodeURI($('photo').getAttribute('src')) + '  (check assets/img folder layout)'; };
 
   function layout() {
     var st = $('stage'), img = $('photo'); if (!img.naturalWidth) return;
@@ -146,8 +148,9 @@
       var d = document.createElement('div'); d.className = 'hs';
       if (S.found[hsKey(h)]) d.style.opacity = '.55';
       setSize(d, h); d.title = '';
+      if (h.type === 'go') { d.classList.add('go'); d.title = h.label || ''; }
       if (DEV_OUTLINE) { d.classList.add('dev'); d.setAttribute('data-dev', (h.type || '') + (h.n ? ' #' + h.n : '') + (h.for ? ' ' + h.for : '')); }
-      d.onclick = function (e) { e.stopPropagation(); if (visibleHS(h)) openHS(h); };
+      d.onclick = function (e) { e.stopPropagation(); if (visibleHS(h)) { if (h.type === 'go') portal(h); else openHS(h); } };
       box.appendChild(d);
     });
   }
@@ -157,6 +160,13 @@
   }
   window.addEventListener('resize', function () { setTimeout(renderHotspots, 0); });
 
+  function portal(h) {
+    var t = h.to, z = Z[t.zone]; if (!z) return;
+    var i = t.file ? z.nodes.findIndex(function (n) { return n.file === t.file; }) : (t.index || 0);
+    var st = zoneState(z);
+    if (st === 'na' || st === 'locked' || st === 'hidden') { return travel(t.zone); }
+    go(t.zone, Math.max(0, i));
+  }
   function openHS(h) {
     var key = hsKey(h), first = !S.found[key];
     if (first) { S.found[key] = { type: h.type, n: h.n || null, word: h.word || null, label: h.label, text: h.text, t: elapsed() }; save(); refreshBadge(); }
@@ -296,7 +306,7 @@
     $('dvReset').onclick = function () { localStorage.removeItem(KEY); location.reload(); };
     $('frame').addEventListener('click', function (e) {
       var r = $('frame').getBoundingClientRect(), x = ((e.clientX - r.left) / r.width).toFixed(2), y = ((e.clientY - r.top) / r.height).toFixed(2);
-      $('dvOutTa').value = "zone: '" + S.zone + "', file: '" + node().file + "', x: " + x + ', y: ' + y;
+      $('dvOutTa').value = "{ type: 'go', label: 'LABEL', to: { zone: 'ZONE', index: 0 }, r: 0.08, zone: '" + S.zone + "', file: '" + node().file + "', x: " + x + ', y: ' + y + ' },';
     });
   }
 
