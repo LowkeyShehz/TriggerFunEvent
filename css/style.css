@@ -132,3 +132,5 @@ svg.map .zone.na + text{fill:#5c6b7c}
 .nav{display:none}
 .hs.rect{transform:none;border-radius:10px}
 .btn.ghost{background:none}
+#devPanel button{background:#1b2a3a;color:#cfe;border:1px solid #456;border-radius:6px;padding:4px 10px;font:12px ui-monospace,monospace;cursor:pointer}
+#devPanel button:hover{border-color:var(--accent)}
