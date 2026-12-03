@@ -26,7 +26,7 @@ try {
 } catch (e) {}
 const PASS = process.env.ADMIN_PASSWORD || '';
 if (!PASS) {
-  console.error('\n  Set a password first:\n\n    ADMIN_PASSWORD=yourpassword node tools/admin_server.js\n');
+  console.error('\n  Set a password first, either:\n\n    ADMIN_PASSWORD=yourpassword node tools/admin_server.js\n\n  or put this line in a file called .env in the project folder:\n\n    ADMIN_PASSWORD=yourpassword\n');
   process.exit(1);
 }
 const PASS_HASH = crypto.createHash('sha256').update(PASS).digest();
@@ -156,6 +156,14 @@ http.createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': TYPES[path.extname(file).toLowerCase()] || 'application/octet-stream', 'Cache-Control': 'no-cache' });
     fs.createReadStream(file).pipe(res);
   });
+}).on('error', e => {
+  if (e.code === 'EADDRINUSE') {
+    console.error('\n  Port ' + PORT + ' is already in use (an admin server already running, or Live Server).');
+    console.error('  Either open http://127.0.0.1:' + PORT + '/admin.html if it is this server, stop it with:  pkill -f admin_server.js');
+    console.error('  or use another port:  PORT=' + (PORT + 1) + ' node tools/admin_server.js\n');
+    process.exit(1);
+  }
+  throw e;
 }).listen(PORT, '127.0.0.1', () => {
   console.log('\n  TRIGGER admin:  http://127.0.0.1:' + PORT + '/admin.html');
   console.log('  Game preview:   http://127.0.0.1:' + PORT + '/index.html\n');
