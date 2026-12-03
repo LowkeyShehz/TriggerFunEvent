@@ -17,6 +17,13 @@ const manifest = require('./build_manifest.js');
 
 const ROOT = path.resolve(__dirname, '..');
 const PORT = +process.env.PORT || 5501;
+// The password can also live in a .env file next to index.html:  ADMIN_PASSWORD=yourpassword  (never commit it)
+try {
+  fs.readFileSync(path.join(ROOT, '.env'), 'utf8').split(/\r?\n/).forEach(l => {
+    const m = l.match(/^\s*([A-Z_]+)\s*=\s*(.*?)\s*$/);
+    if (m && !process.env[m[1]]) process.env[m[1]] = m[2].replace(/^['"]|['"]$/g, '');
+  });
+} catch (e) {}
 const PASS = process.env.ADMIN_PASSWORD || '';
 if (!PASS) {
   console.error('\n  Set a password first:\n\n    ADMIN_PASSWORD=yourpassword node tools/admin_server.js\n');

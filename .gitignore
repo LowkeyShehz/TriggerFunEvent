@@ -3,3 +3,4 @@ node_modules/
 tools/.backups/
 data/flow.js.tmp
 assets/.trash/
+.env

@@ -45,7 +45,7 @@
   function entryIdx(z) { var k = z.folder && F.entries[z.folder]; return k && KEYS[k] && KEYS[k].zone === z.id ? KEYS[k].idx : 0; }
 
   // ---------- state ----------
-  function fresh() { return { role: null, t0: null, penalty: 0, zone: W.start.zone, idx: W.start.index, visited: {}, unlocked: {}, found: {}, notes: '', routeDecoded: false, attempts: 0, done: null }; }
+  function fresh() { return { role: null, t0: null, penalty: 0, zone: W.start.zone, idx: W.start.index, visited: {}, unlocked: {}, found: {}, notes: '', routeDecoded: false, attempts: 0, done: null, trail: [] }; }
   var S = fresh();
   function load() { try { var r = localStorage.getItem(KEY); if (r) S = Object.assign(fresh(), JSON.parse(r)); } catch (e) {} }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -84,6 +84,7 @@
     if (e.key === 'Escape' && !modalLocked) closeModal();
     if ($('overlay').classList.contains('hidden') && !$('screen-game').classList.contains('hidden') && !/INPUT|TEXTAREA/.test((e.target || {}).tagName || '')) {
       if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1);
+      if (e.key === 'Backspace') { e.preventDefault(); back(); }
     }
   });
   function closeBtn(label) { return '<button class="btn" data-close>' + (label || 'Close') + '</button>'; }
@@ -110,7 +111,7 @@
     $('screen-login').classList.add('hidden'); $('screen-game').classList.remove('hidden');
     var p = W.players[S.role];
     $('whoCall').textContent = p.call; $('whoRole').textContent = p.role;
-    if (DEV) setupDev();
+    if (DEV && !setupDev.done) { setupDev(); setupDev.done = true; }
     S.visited[S.zone] = true;
     go(S.zone, S.idx, true); tick(); refreshBadge();
     if (showBrief) modal('<span class="tag">Briefing · ' + esc(p.call) + '</span><h2>' + esc(p.role) + '</h2><p>' + esc(p.briefing) +
@@ -120,10 +121,14 @@
   // ---------- navigation ----------
   var curKey = '';
   function node() { var z = Z[S.zone]; return z.nodes[S.idx]; }
-  function go(zid, idx, silent) {
+  function go(zid, idx, silent, fromBack) {
     var z = Z[zid]; if (!z || !z.nodes.length) return;
     idx = Math.max(0, Math.min(z.nodes.length - 1, idx));
+    // Remember where the player came from, so Back returns there (doors, map jumps and steps alike).
+    S.trail = S.trail || [];
+    if (!fromBack && (S.zone !== zid || S.idx !== idx) && Z[S.zone]) { S.trail.push({ zone: S.zone, idx: S.idx }); if (S.trail.length > 80) S.trail.shift(); }
     S.zone = zid; S.idx = idx; S.visited[zid] = true; save();
+    $('btnBack').disabled = !S.trail.length;
     var n = z.nodes[idx];
     var img = $('photo');
     img.onload = function () { layout(); };
@@ -149,6 +154,36 @@
     if (i < 0 || i >= z.nodes.length) return;
     go(S.zone, i);
   }
+  // Back: return to the previous picture the player was on.
+  function back() {
+    if ($('screen-game').classList.contains('hidden') || S.done) return;
+    while (S.trail && S.trail.length) {
+      var t = S.trail.pop(), z = Z[t.zone];
+      if (z && z.nodes[t.idx] && zoneState(z) !== 'hidden') return go(t.zone, t.idx, false, true);
+    }
+    $('btnBack').disabled = true;
+  }
+  $('btnBack').onclick = back;
+
+  // Restart: wipe progress and the clock. Either play again with the same code, or go back to the login screen.
+  function restart(toLogin) {
+    var role = S.role;
+    clearInterval(breachTimer); modalLocked = false; closeModal();
+    S = fresh();
+    if (toLogin) { save(); $('loginCode').value = ''; showLogin(); return; }
+    S.role = role; S.t0 = Date.now(); save();
+    startGame(true);
+  }
+  function askRestart() {
+    modalLocked = false;
+    var call = W.players[S.role] ? W.players[S.role].call : '';
+    modal('<span class="tag">Restart</span><h2>Start again from the beginning?</h2><p>This clears the evidence, notes, unlocked doors and the timer on this computer.</p>' +
+      '<div class="actions"><button class="btn" id="rsLogin">Back to login</button><button class="btn primary" id="rsSame">Restart as ' + esc(call) + '</button>' + closeBtn('Cancel') + '</div>', function (m) {
+      wireClose(m); $('rsSame').onclick = function () { restart(false); }; $('rsLogin').onclick = function () { restart(true); };
+    });
+  }
+  $('btnRestart').onclick = askRestart;
+
   $('edgeL').onclick = function (e) { e.stopPropagation(); step(-1); };
   $('edgeR').onclick = function (e) { e.stopPropagation(); step(1); };
   $('photo').onerror = function () { var e = $('imgErr'); e.classList.remove('hidden'); e.textContent = 'Image not found: ' + decodeURI($('photo').getAttribute('src')) + '  (check assets/img folder layout)'; };
@@ -323,8 +358,9 @@
     S.done = { elapsed: e, token: tok }; save(); tick(); clearInterval(breachTimer);
     $('breachBar').style.width = '99%'; $('breachSub').textContent = 'Exporting student records... 99%';
     modalLocked = true;
-    modal('<span class="tag" style="color:#ff4d5e">Round 1 complete</span><h2>You found the server room. It is too late to stop the export.</h2><p>The data is leaving the building. Whoever did this wanted you to find the room, but they were already there.</p><p>Your time: <b>' + fmt(e) + '</b>' + (S.penalty ? ' (includes ' + S.penalty + 's of scan penalties)' : '') + '</p><p>Show this code to the organisers:</p><input class="field" readonly value="' + esc(tok) + '" onclick="this.select()"><div class="actions"><button class="btn" id="viewBack">Look around</button></div>', function () {
+    modal('<span class="tag" style="color:#ff4d5e">Round 1 complete</span><h2>You found the server room. It is too late to stop the export.</h2><p>The data is leaving the building. Whoever did this wanted you to find the room, but they were already there.</p><p>Your time: <b>' + fmt(e) + '</b>' + (S.penalty ? ' (includes ' + S.penalty + 's of scan penalties)' : '') + '</p><p>Show this code to the organisers:</p><input class="field" readonly value="' + esc(tok) + '" onclick="this.select()"><div class="actions"><button class="btn" id="endRestart">Restart</button><button class="btn" id="viewBack">Look around</button></div>', function () {
       $('viewBack').onclick = function () { modalLocked = false; closeModal(); };
+      $('endRestart').onclick = askRestart;
     });
   }
 

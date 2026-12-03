@@ -131,3 +131,4 @@ svg.map .zone.na + text{fill:#5c6b7c}
 #imgErr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:#200;color:#fcc;font:13px ui-monospace,monospace;word-break:break-all;z-index:4}
 .nav{display:none}
 .hs.rect{transform:none;border-radius:10px}
+.btn.ghost{background:none}
