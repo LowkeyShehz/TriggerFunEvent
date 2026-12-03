@@ -860,7 +860,20 @@ window.FLOW = {
  },
  "entries": {},
  "layout": {},
- "areas": {},
+ "areas": {
+  "right up corridor side/lab2": {
+   "name": "Lab 2",
+   "floor": 1
+  },
+  "right up corridor side/lab3": {
+   "name": "Lab 3",
+   "floor": 1
+  },
+  "right up corridor side/lab4": {
+   "name": "Lab 4",
+   "floor": 1
+  }
+ },
  "items": [
   {
    "id": "lmx4o3frmydnc",
@@ -879,30 +892,30 @@ window.FLOW = {
   {
    "id": "lmx4o3frmlbmo",
    "type": "piece",
-   "key": "main hall/IMG_20261130_165716.webp",
-   "x": 0.34,
-   "y": 0.41,
-   "w": 0.24,
-   "h": 0.18,
+   "key": "groundfloor_RightWing/IMG_20261203_163454_00.webp",
+   "x": 0.418,
+   "y": 0.49,
+   "w": 0.04,
+   "h": 0.105,
    "n": 3,
    "word": "CABLES",
    "for": "A",
-   "label": "A tag on the glass case",
-   "text": "A small tag is taped to the glass case of the campus model.  PIECE 3 / 7 :  \"CABLES\"."
+   "label": "A tag on the standee",
+   "text": "A small tag is taped to the standee banner beside the pillar.  PIECE 3 / 7 :  \"CABLES\"."
   },
   {
    "id": "lmx4o3frm12ip",
    "type": "piece",
-   "key": "floor2_right_corridor/IMG_20261130_164755.webp",
-   "x": 0,
-   "y": 0.443,
-   "w": 0.18,
-   "h": 0.135,
+   "key": "right up corridor/IMG_20261202_154527.webp",
+   "x": 0.595,
+   "y": 0.43,
+   "w": 0.045,
+   "h": 0.11,
    "n": 5,
    "word": "THE",
    "for": "A",
-   "label": "A card on the extinguisher",
-   "text": "A card is tied to the fire extinguisher with a cable tie.  PIECE 5 / 7 :  \"THE\"."
+   "label": "A card on the fire hose",
+   "text": "A card is tied to the fire hose reel with a cable tie.  PIECE 5 / 7 :  \"THE\"."
   },
   {
    "id": "lmx4o3frn18ow",
@@ -921,39 +934,39 @@ window.FLOW = {
   {
    "id": "lmx4o3frnclqv",
    "type": "piece",
-   "key": "floor2_left_library/IMG_20261130_164546.webp",
-   "x": 0.25,
-   "y": 0.548,
-   "w": 0.22,
-   "h": 0.165,
+   "key": "left corridor up 2/library/IMG_20261202_154854.webp",
+   "x": 0.76,
+   "y": 0.3,
+   "w": 0.14,
+   "h": 0.14,
    "n": 2,
    "word": "THE",
    "for": "B",
    "label": "Paper between the books",
-   "text": "A folded paper is wedged between two books.  PIECE 2 / 7 :  \"THE\"."
+   "text": "A folded paper is wedged between two books on the top shelf.  PIECE 2 / 7 :  \"THE\"."
   },
   {
    "id": "lmx4o3frn4e80",
    "type": "piece",
-   "key": "floor2_right_corridor/IMG_20261130_164818.webp",
-   "x": 0.57,
-   "y": 0.705,
-   "w": 0.2,
-   "h": 0.15,
+   "key": "right up corridor/IMG_ds_lab.webp",
+   "x": 0.35,
+   "y": 0.56,
+   "w": 0.15,
+   "h": 0.07,
    "n": 4,
    "word": "TO",
    "for": "B",
-   "label": "Yellow notebook",
-   "text": "A yellow notebook on the lab desk. The last page has been torn out except one line.  PIECE 4 / 7 :  \"TO\"."
+   "label": "Paper under the keyboard",
+   "text": "A page torn from a notebook is tucked under a keyboard. Only one word is left on it.  PIECE 4 / 7 :  \"TO\"."
   },
   {
    "id": "lmx4o3frn6a7x",
    "type": "piece",
-   "key": "main hall/IMG_20261130_164153.webp",
-   "x": 0.4,
-   "y": 0.365,
-   "w": 0.2,
-   "h": 0.15,
+   "key": "groundfloor_RightWing/IMG_3211.webp",
+   "x": 0.83,
+   "y": 0.29,
+   "w": 0.1,
+   "h": 0.18,
    "n": 6,
    "word": "SERVER",
    "for": "B",
@@ -975,29 +988,29 @@ window.FLOW = {
   {
    "id": "lmx4o3frnkhny",
    "type": "clue",
-   "key": "floor2_right_side_corridor/IMG_20261130_165126.webp",
-   "x": 0.02,
-   "y": 0.425,
-   "w": 0.2,
-   "h": 0.15,
+   "key": "groundfloor_RightWing/IMG_3218.webp",
+   "x": 0.03,
+   "y": 0.57,
+   "w": 0.17,
+   "h": 0.13,
    "for": "B",
-   "label": "Notice on the glass",
-   "text": "Notice: \"LAB WING GATE - passphrase on Sheet 3. Ask the Decoder.\""
+   "label": "Note on the cupboard",
+   "text": "A note is taped to the cupboard at the foot of the stairs: \"LAB WING GATE - passphrase on Sheet 3. Ask the Decoder.\""
   },
   {
    "id": "lmx4o3frnniqb",
    "type": "clue",
-   "key": "floor2_right_corridor/IMG_20261130_164755.webp",
-   "x": 0.59,
-   "y": 0,
-   "w": 0.16,
-   "h": 0.12,
+   "key": "right up corridor/IMG_ds_lab.webp",
+   "x": 0.685,
+   "y": 0.41,
+   "w": 0.19,
+   "h": 0.14,
    "for": "",
-   "label": "Lab sign",
-   "text": "DATA SCIENCE LABORATORY - CSE RESEARCH CENTRE.  Logs show strange traffic from this wing at 02:14."
+   "label": "The big screen",
+   "text": "The screen shows: DATA SCIENCE LABORATORY - CSE RESEARCH CENTRE.  Logs show strange traffic from this wing at 02:14."
   }
  ],
  "caseHash": "25ugzd74qti",
  "piecesTotal": 7,
- "savedAt": "2026-12-03T13:05:55.244Z"
+ "savedAt": "2026-12-03T16:19:49.775Z"
 };

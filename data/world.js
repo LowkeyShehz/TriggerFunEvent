@@ -44,37 +44,39 @@ window.WORLD = {
 
   // ---- Zones (one per photo folder) ----
   // floor: 0 = ground, 1 = first. map = rectangle on the schematic map (viewBox 760 x 420).
+  // Folders without a zone here (the lab rooms, d5 etc.) are reached only through links in data/flow.js.
   zones: [
     // Ground floor
     { id: 'outside',       name: 'Main Entrance (Outside)', short: 'Entrance',     floor: 0, folder: 'oustide',                  map: { x: 300, y: 372, w: 160, h: 38 } },
-    { id: 'main_hall',     name: 'Main Hall',               short: 'Main Hall',    floor: 0, folder: 'main hall',                map: { x: 320, y: 300, w: 120, h: 58 } },
-    { id: 'stairs',        name: 'Main Stairs',             short: 'Stairs',       floor: 0, folder: 'main hall/main_left_stairs', map: { x: 255, y: 300, w: 55,  h: 58 } },
-    { id: 'center_back',   name: 'Back Corridor',           short: 'Back',         floor: 0, folder: 'center_back',              map: { x: 200, y: 22,  w: 360, h: 44 } },
+    // The main hall holds both grand staircases (and the right-wing corridor photos). Visiting it opens the first floor on the map.
+    { id: 'stairs',        name: 'Main Hall & Right Wing',  short: 'Main Hall',    floor: 0, folder: 'groundfloor_RightWing',    map: { x: 300, y: 290, w: 160, h: 72 } },
+    { id: 'left_back',     name: 'Back Left Corridor',      short: 'Back Left',    floor: 0, folder: 'left back',                map: { x: 15,  y: 22,  w: 175, h: 44 } },
+    { id: 'center_back',   name: 'Back Courtyard',          short: 'Back',         floor: 0, folder: 'center back',              map: { x: 200, y: 22,  w: 360, h: 44 } },
+    { id: 'right_back',    name: 'Back Right Corridor',     short: 'Back Right',   floor: 0, folder: 'right back',               map: { x: 570, y: 22,  w: 175, h: 44 } },
     { id: 'left_garden',   name: 'Left Garden',             short: 'L Garden',     floor: 0, folder: 'left_garden',              map: { x: 195, y: 86,  w: 160, h: 120 } },
     { id: 'right_garden',  name: 'Right Garden',            short: 'R Garden',     floor: 0, folder: 'right_garden',             map: { x: 405, y: 86,  w: 160, h: 120 } },
-    { id: 'fl_corridor',   name: 'Front Left Corridor',     short: 'Front Left',   floor: 0, folder: 'front_left_corridor',      map: { x: 75,  y: 300, w: 170, h: 58 } },
-    { id: 'd2',            name: 'Block D2',                short: 'D2',           floor: 0, folder: 'front_left_corridor/d2',   map: { x: 15,  y: 350, w: 70,  h: 40 } },
-    { id: 'fl_side',       name: 'Front Left Side Corridor',short: 'Left Side',    floor: 0, folder: 'front_left_side_corridor', map: { x: 15,  y: 86,  w: 70,  h: 205 } },
-    { id: 'fr_corridor',   name: 'Front Right Corridor',    short: 'Front Right',  floor: 0, folder: 'front_right_corridor',     map: { x: 515, y: 300, w: 170, h: 58 } },
+    { id: 'l_side',        name: 'Left Side Corridor',      short: 'Left Side',    floor: 0, folder: 'left corridor side',       map: { x: 15,  y: 76,  w: 70,  h: 214 } },
+    { id: 'l_corridor',    name: 'Left Corridor',           short: 'Left Corridor',floor: 0, folder: 'left corridor',            map: { x: 135, y: 300, w: 155, h: 58 } },
+    { id: 'fl_corridor',   name: 'Front Left Corridor',     short: 'Front Left',   floor: 0, folder: 'front_left_corridor',      map: { x: 15,  y: 300, w: 110, h: 58 } },
+    { id: 'r_corridor',    name: 'Right Corridor',          short: 'Right Corridor', floor: 0, folder: 'right corridor',         map: { x: 470, y: 300, w: 195, h: 58 } },
     { id: 'fr_side',       name: 'Front Right Side Corridor', short: 'Right Side', floor: 0, folder: 'front_right_side_corridor', map: { x: 675, y: 86, w: 70,  h: 205 } },
     { id: 'ec_lab',        name: 'EC Lab',                  short: 'EC Lab',       floor: 0, folder: 'front_right_side_corridor/ec lab', map: { x: 690, y: 300, w: 60, h: 40 } },
     { id: 'seminar_hall1', name: 'Seminar Hall 1',          short: 'SH1',          floor: 0, folder: 'front_right_side_corridor/seminar_hall1', map: { x: 690, y: 345, w: 60, h: 40 } },
 
-    // First floor (reached through the stairs)
+    // First floor (open on the map once the Main Hall has been visited)
     { id: 'canteen',       name: 'Canteen',                 short: 'Canteen',      floor: 1, folder: 'canteen',                  map: { x: 15,  y: 20,  w: 150, h: 80 }, requires: ['stairs'] },
-    { id: 'library',       name: 'Library',                 short: 'Library',      floor: 1, folder: 'floor2_left_library',      map: { x: 15,  y: 110, w: 160, h: 120 }, requires: ['stairs'],
+    { id: 'f1_left',       name: 'First Floor · Left Wing', short: 'Left Wing',    floor: 1, folder: 'left corridor up',         map: { x: 15,  y: 110, w: 70,  h: 180 }, requires: ['stairs'] },
+    { id: 'f1_front_left', name: 'First Floor · Library Corridor', short: 'Library Corridor', floor: 1, folder: 'left corridor up 2', map: { x: 95, y: 300, w: 250, h: 58 }, requires: ['stairs'] },
+    { id: 'library',       name: 'Library',                 short: 'Library',      floor: 1, folder: 'left corridor up 2/library', map: { x: 95, y: 200, w: 130, h: 90 }, requires: ['stairs'],
       lock: { hash: 'xvgrvvev4l', title: 'Library cabinet', hint: 'The librarian locked the cabinet with a 4-digit code. Your Decoder should have Sheet 1.' } },
-    { id: 'f2_left',       name: 'First Floor · Left Corridor', short: 'Left Corridor', floor: 1, folder: 'floor2_left_corridor', map: { x: 75, y: 300, w: 170, h: 58 }, requires: ['stairs'] },
-    { id: 'f2_right',      name: 'First Floor · CSE Corridor',  short: 'CSE Corridor',  floor: 1, folder: 'floor2_right_corridor', map: { x: 515, y: 300, w: 170, h: 58 }, requires: ['stairs'],
+    { id: 'reference',     name: 'Reference Room',          short: 'Reference',    floor: 1, folder: 'left corridor up 2/reference room', map: { x: 235, y: 200, w: 110, h: 90 }, requires: ['stairs'] },
+    { id: 'f1_right',      name: 'First Floor · CSE Corridor', short: 'CSE Corridor', floor: 1, folder: 'right up corridor',     map: { x: 415, y: 300, w: 250, h: 58 }, requires: ['stairs'],
       lock: { hash: '1bkeobtlab', title: 'CSE wing door', hint: 'A 4-digit keypad guards the CSE wing. Your Decoder should have Sheet 2.' } },
-    { id: 'f2_side',       name: 'First Floor · Lab Wing',  short: 'Lab Wing',     floor: 1, folder: 'floor2_right_side_corridor', map: { x: 675, y: 86, w: 70, h: 205 }, requires: ['stairs'],
+    // The lab rooms (lab2, lab3, lab4) are sub-folders reached only from inside the Lab Wing, so they sit behind this lock.
+    { id: 'f1_side',       name: 'First Floor · Lab Wing',  short: 'Lab Wing',     floor: 1, folder: 'right up corridor side',   map: { x: 675, y: 86,  w: 70,  h: 205 }, requires: ['stairs'],
       lock: { hash: '26kphl9obhx', title: 'Lab wing gate', hint: 'The gate asks for a one-word passphrase. Your Decoder should have Sheet 3.' } },
-    { id: 'server_room',   name: 'SERVER ROOM',             short: 'SERVER',       floor: 1, map: { x: 590, y: 150, w: 75, h: 60 },
-      hiddenUntil: 'routeDecoded', final: true,
-      files: [
-        { folder: 'floor2_right_side_corridor', file: 'IMG_20261130_165238.webp' },
-        { folder: 'floor2_right_side_corridor', file: 'IMG_20261130_165243.webp' }
-      ] }
+    { id: 'server_room',   name: 'SERVER ROOM',             short: 'SERVER',       floor: 1, folder: 'server room',              map: { x: 585, y: 150, w: 80,  h: 60 },
+      hiddenUntil: 'routeDecoded', final: true }
   ],
 
   start: { zone: 'outside', index: 0 },

@@ -35,7 +35,10 @@
   function newId() { return 'l' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 
   var PICS = [], BY = {}, FOLDERS = [], SERVER = {}, autoPos = {};
-  W.zones.forEach(function (z) { (z.files || []).forEach(function (f) { SERVER[f.folder + '/' + f.file] = z.name; }); });
+  W.zones.forEach(function (z) {
+    (z.files || []).forEach(function (f) { SERVER[f.folder + '/' + f.file] = z.name; });
+    if (z.final && z.folder) (M[z.folder] || []).forEach(function (f) { SERVER[z.folder + '/' + f] = z.name; });
+  });
   var zoneOrder = W.zones.map(function (z) { return z.folder; }).filter(Boolean);
   function rebuild(manifest) {
     if (manifest) M = window.MANIFEST = manifest;

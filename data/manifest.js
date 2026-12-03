@@ -214,5 +214,9 @@ window.MANIFEST = {
   "IMG_20261130_163409.webp",
   "IMG_20261130_163419.webp",
   "IMG_20261130_163433.webp"
+ ],
+ "server room": [
+  "IMG_20261130_165238.webp",
+  "IMG_20261130_165243.webp"
  ]
 };
