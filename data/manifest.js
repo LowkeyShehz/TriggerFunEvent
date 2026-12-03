@@ -71,6 +71,8 @@ window.MANIFEST = {
   "IMG_2534.webp"
  ],
  "groundfloor_RightWing": [
+  "IMG_20261203_163454_00.webp",
+  "IMG_20261203_163454_01.webp",
   "IMG_3199.webp",
   "IMG_3200.webp",
   "IMG_3201.webp",
@@ -104,7 +106,6 @@ window.MANIFEST = {
   "IMG_20261202_151325.webp",
   "IMG_20261203_122412_00.webp",
   "IMG_20261203_122412_01.webp",
-  "IMG_20261203_122412_02.webp",
   "IMG_20261203_122413_00.webp"
  ],
  "left corridor side": [
@@ -123,7 +124,9 @@ window.MANIFEST = {
   "IMG_20261202_153206.webp"
  ],
  "left corridor up 2": [
-  "IMG_20261202_154705.webp"
+  "IMG_20261202_154705.webp",
+  "IMG_20261203_163924_00.webp",
+  "IMG_20261203_163925_00.webp"
  ],
  "left corridor up 2/library": [
   "IMG_20261202_154753.webp",
@@ -131,7 +134,10 @@ window.MANIFEST = {
   "IMG_20261202_154826.webp",
   "IMG_20261202_154837.webp",
   "IMG_20261202_154854.webp",
-  "IMG_20261202_154900.webp"
+  "IMG_20261202_154900.webp",
+  "IMG_20261203_164306_00.webp",
+  "IMG_20261203_164307_00.webp",
+  "IMG_20261203_164307_01.webp"
  ],
  "left corridor up 2/reference room": [
   "IMG_20261202_154732.webp",
@@ -168,6 +174,7 @@ window.MANIFEST = {
   "IMG_20261202_154540.webp",
   "IMG_20261202_154546.webp",
   "IMG_20261202_154618.webp",
+  "IMG_20261203_163833_00.webp",
   "IMG_ds_lab.webp"
  ],
  "right up corridor side": [
@@ -179,6 +186,10 @@ window.MANIFEST = {
   "IMG_20261202_153913.webp",
   "IMG_20261202_154041.webp",
   "IMG_20261202_154207.webp",
+  "IMG_20261203_164409_00.webp",
+  "IMG_20261203_164409_01.webp",
+  "IMG_20261203_165149_00.webp",
+  "IMG_20261203_165149_01.webp",
   "IMG_d5.webp",
   "IMG_d5_store.webp",
   "IMG_d5_store2.webp"
