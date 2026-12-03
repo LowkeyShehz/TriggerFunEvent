@@ -83,7 +83,8 @@
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' && !modalLocked) closeModal();
     if ($('overlay').classList.contains('hidden') && !$('screen-game').classList.contains('hidden') && !/INPUT|TEXTAREA/.test((e.target || {}).tagName || '')) {
-      if (e.key === 'ArrowRight') step(1); if (e.key === 'ArrowLeft') step(-1);
+      // Arrow keys step along a folder only in dev mode (?dev=1); players navigate by clicking.
+      if (DEV && e.key === 'ArrowRight') step(1); if (DEV && e.key === 'ArrowLeft') step(-1);
       if (e.key === 'Backspace') { e.preventDefault(); back(); }
     }
   });
