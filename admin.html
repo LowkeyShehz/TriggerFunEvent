@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>TRIGGER · Flow Editor (admin)</title>
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+
+<!-- Login gate: only works when served by tools/admin_server.js -->
+<div id="gate">
+  <div class="card">
+    <div class="logo">TRIGGER</div>
+    <div class="sub">Flow editor · admin</div>
+    <div id="gateMsg" class="muted">Checking for the admin server…</div>
+    <form id="gateForm" class="hidden" autocomplete="off">
+      <input id="gatePass" type="password" placeholder="Admin password" autofocus>
+      <button class="btn primary" type="submit">Unlock</button>
+    </form>
+    <div id="gateErr" class="err"></div>
+  </div>
+</div>
+
+<div id="app" class="hidden">
+  <header>
+    <b class="brand">TRIGGER <span>flow editor</span></b>
+    <nav>
+      <button class="tab on" data-tab="editor">Editor</button>
+      <button class="tab" data-tab="graph">Flowchart</button>
+    </nav>
+    <span id="status" class="status">Saved</span>
+    <button class="btn" id="btnUndo" title="Ctrl+Z">Undo</button>
+    <button class="btn" id="btnExport" title="Download data/flow.js">Download</button>
+    <button class="btn primary" id="btnSave" title="Ctrl+S">Save</button>
+    <a class="btn" href="index.html?dev=1" target="_blank">Play test</a>
+    <button class="btn ghost" id="btnLogout">Lock</button>
+  </header>
+
+  <!-- EDITOR -->
+  <section id="view-editor" class="view">
+    <aside id="side">
+      <div class="sidetools">
+        <button class="btn sm primary" id="btnAddPics">+ Add photos</button>
+        <button class="btn sm" id="btnRescan" title="Re-read the photo folders from disk">Rescan</button>
+      </div>
+      <input id="search" placeholder="Search file or area…" spellcheck="false">
+      <div class="filters">
+        <label><input type="checkbox" id="fItems"> start, objects &amp; clues</label>
+        <label><input type="checkbox" id="fDead"> no exits</label>
+        <label><input type="checkbox" id="fUnreach"> unreachable</label>
+      </div>
+      <div id="list"></div>
+    </aside>
+
+    <main id="center">
+      <div id="stage">
+        <div id="frame">
+          <img id="pic" alt="" draggable="false">
+          <div id="rects"></div>
+        </div>
+      </div>
+      <div id="tools">
+        <span class="muted">Draw:</span>
+        <div class="seg">
+          <button class="btn sm m-link" data-mode="link" title="1">Link</button>
+          <button class="btn sm m-piece" data-mode="piece" title="2">◆ Object</button>
+          <button class="btn sm m-clue" data-mode="clue" title="3">✎ Clue</button>
+        </div>
+        <label class="chk"><input type="checkbox" id="showItems" checked> show objects &amp; clues</label>
+        <span class="grow"></span>
+        <button class="btn sm" id="btnStart">▶ Set as game start</button>
+        <button class="btn sm" id="btnEntry">Set as area entry</button>
+        <button class="btn sm danger" id="btnDelPic">Delete photo</button>
+      </div>
+      <div id="caption">
+        <button class="btn sm" id="prevPic" title="Previous in folder (←)">‹</button>
+        <div id="capText"></div>
+        <button class="btn sm" id="nextPic" title="Next in folder (→)">›</button>
+      </div>
+    </main>
+
+    <aside id="insp"></aside>
+  </section>
+
+  <!-- FLOWCHART -->
+  <section id="view-graph" class="view hidden">
+    <div id="gbar">
+      <button class="btn sm" id="layArea">Arrange by area</button>
+      <button class="btn sm" id="layPath">Arrange by path from start</button>
+      <button class="btn sm" id="gFit">Fit</button>
+      <label class="chk"><input type="checkbox" id="gLinked"> only linked pictures</label>
+      <label class="chk"><input type="checkbox" id="gBoxes" checked> area boxes</label>
+      <span class="grow"></span>
+      <span class="hint">Drag pictures to arrange · <b>Shift + drag</b> from one picture to another to link them · double-click to edit · wheel to zoom</span>
+    </div>
+    <svg id="graph" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#5fb3d9"/></marker>
+        <marker id="arrHi" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#ffb02e"/></marker>
+      </defs>
+      <g id="vp"><g id="gAreas"></g><g id="gEdges"></g><g id="gNodes"></g><line id="gRubber" class="rubber hidden"/></g>
+    </svg>
+    <div class="legend">
+      <span><i class="lg start"></i>start</span><span><i class="lg obj"></i>has object</span><span><i class="lg clue"></i>has clue</span><span><i class="lg entry"></i>area entry</span>
+      <span><i class="lg dead"></i><b style="color:var(--acc2)">●</b> no exits</span><span><i class="lg unreach"></i>unreachable</span>
+    </div>
+  </section>
+</div>
+
+<!-- Picture picker -->
+<div id="picker" class="modal hidden">
+  <div class="box">
+    <div class="phead">
+      <b>Link to which picture?</b>
+      <select id="pkFolder"></select>
+      <input id="pkSearch" placeholder="Search…" spellcheck="false">
+      <button class="btn sm" id="pkClose">Cancel</button>
+    </div>
+    <div id="pkGrid"></div>
+  </div>
+</div>
+<!-- Add photos -->
+<div id="upload" class="modal hidden">
+  <div class="box small">
+    <div class="phead"><b>Add photos</b><button class="btn sm" id="upClose">Cancel</button></div>
+    <div class="ubody">
+      <label class="f">Add to area</label>
+      <select id="upFolder"></select>
+      <div id="upNew" class="hidden">
+        <label class="f">New area name</label>
+        <input id="upName" placeholder="e.g. Physics Lab" spellcheck="false">
+        <label class="f">Floor</label>
+        <select id="upFloor"><option value="0">Ground floor</option><option value="1">First floor</option></select>
+        <div class="note">New areas are not drawn on the map. Players reach them through links you draw.</div>
+      </div>
+      <label class="f">Photos</label>
+      <input type="file" id="upFiles" accept="image/*" multiple>
+      <div class="note">Photos are resized to 1920 px WebP (like the others) before upload. New photos go at the end of the area; draw links to put them in the flow.</div>
+      <div id="upMsg" class="msg"></div>
+      <div class="row end"><button class="btn primary" id="upGo">Upload</button></div>
+    </div>
+  </div>
+</div>
+<div id="toast" class="hidden"></div>
+
+<script src="js/util.js"></script>
+<script src="data/manifest.js"></script>
+<script src="data/world.js"></script>
+<script src="data/flow.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

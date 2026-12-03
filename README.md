@@ -15,6 +15,34 @@ node tools/build_manifest.js
 Everything is in `data/world.js`: players, zones, locks, pieces, clues, hotspot positions.
 Answers are stored as hashes. Make one with `node tools/hash.js "ANSWER"`. Plain answers are in `docs/FACILITATOR.md` (keep private).
 
+## Flow editor (admin only)
+Everything about *where things are* is edited visually and saved to `data/flow.js`: links between pictures, objects (the pieces), clues, the start picture, and the photos themselves.
+
+```
+ADMIN_PASSWORD=choose-a-password node tools/admin_server.js
+```
+Open http://127.0.0.1:5501/admin.html and log in. The server only listens on your own machine and is the only thing that can save, so the deployed game cannot be edited by players.
+
+**Editor tab**
+- Choose **Link**, **◆ Object** or **✎ Clue** under the picture (keys `1` `2` `3`), then drag on the picture to draw it.
+  - Link: pick the picture it leads to. "Add way back" puts a return area on the target.
+  - Object: piece number, word, who sees it (Alpha/Bravo/Both), title and text.
+  - Clue: who sees it, title and text.
+- Drag to move, corners to resize, `Del` deletes, double-click a link to follow it.
+- **▶ Set as game start** and **Set as area entry** (where the map drops players in that area).
+- **+ Add photos**: upload photos into an existing area or a new one. They are resized to 1920 px WebP automatically and the manifest is rebuilt.
+- **Delete photo**: moves the file to `assets/.trash/` (restore by moving it back and clicking **Rescan**). Links pointing to it become "not linked"; objects/clues on it are removed.
+- The right panel lists all 7 objects and all clues; the Case Board answer is the object words in order 1..N and updates automatically when you save.
+
+**Flowchart tab**
+- Every picture is a node, every link an arrow. The start has a green **▶ START** flag; pictures with objects have orange **◆n A/B** tags and an orange border; clues have purple **✎** tags.
+- Drag to arrange, **Shift+drag** from one picture to another to link them, double-click to edit. "Arrange by path from start" lays it out as a flowchart; "only linked pictures" hides the rest.
+- An orange dot means the picture has no exits; faded means players cannot reach it.
+
+`Ctrl+S` saves, `Ctrl+Z` undoes. Backups of `flow.js` go to `tools/.backups/`. Commit `data/flow.js`, `data/manifest.js` and any new photos when you're happy.
+
+In the game, a picture that has links is navigated only through them. A picture without links still lets players step to the previous/next photo in its folder.
+
 ## Dev mode
 `index.html?dev=1` — click a photo to get `x, y` for a hotspot, outline all hotspots, jump to any photo, unlock everything.
 `?reset=1` clears saved progress.

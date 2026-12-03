@@ -1,0 +1,17 @@
+   4  aitm/center back
+   2  aitm/left back
+   5  aitm/left corridor
+   6  aitm/left corridor side
+   5  aitm/left corridor up
+   1  aitm/left corridor up 2
+   6  aitm/left corridor up 2/library
+   2  aitm/left corridor up 2/reference room
+   3  aitm/right back
+   2  aitm/right corridor
+   5  aitm/right up corridor
+  11  aitm/right up corridor side
+   2  aitm/right up corridor side/lab2
+   2  aitm/right up corridor side/lab3
+   3  aitm/right up corridor side/lab4
+  22  groundfloor_RightWing
+total 81 photos, 237.6 MB -> 20.9 MB

@@ -11,6 +11,12 @@ window.MANIFEST = {
   "IMG_20261130_170838.webp",
   "IMG_20261130_170844.webp"
  ],
+ "center back": [
+  "IMG_20261202_153356.webp",
+  "IMG_20261202_153427.webp",
+  "IMG_20261202_153434.webp",
+  "IMG_20261202_155038.webp"
+ ],
  "center_back": [
   "IMG_20261130_163153.webp",
   "IMG_20261130_163159.webp",
@@ -236,6 +242,69 @@ window.MANIFEST = {
   "IMG_2533.webp",
   "IMG_2534.webp"
  ],
+ "groundfloor_RightWing": [
+  "IMG_3199.webp",
+  "IMG_3200.webp",
+  "IMG_3201.webp",
+  "IMG_3204.webp",
+  "IMG_3205.webp",
+  "IMG_3206.webp",
+  "IMG_3207.webp",
+  "IMG_3208.webp",
+  "IMG_3209.webp",
+  "IMG_3210.webp",
+  "IMG_3211.webp",
+  "IMG_3212.webp",
+  "IMG_3213.webp",
+  "IMG_3214.webp",
+  "IMG_3215.webp",
+  "IMG_3216.webp",
+  "IMG_3217.webp",
+  "IMG_3218.webp",
+  "IMG_3219.webp",
+  "IMG_3220.webp"
+ ],
+ "left back": [
+  "IMG_20261202_153234.webp",
+  "IMG_20261202_153341.webp"
+ ],
+ "left corridor": [
+  "IMG_20261202_151159.webp",
+  "IMG_20261202_151301.webp",
+  "IMG_20261202_151304.webp",
+  "IMG_20261202_151306.webp",
+  "IMG_20261202_151325.webp"
+ ],
+ "left corridor side": [
+  "IMG_20261202_151348.webp",
+  "IMG_20261202_151403.webp",
+  "IMG_20261202_151420.webp",
+  "IMG_20261202_151523.webp",
+  "IMG_20261202_151542.webp",
+  "IMG_20261202_152824.webp"
+ ],
+ "left corridor up": [
+  "IMG_20261202_153042.webp",
+  "IMG_20261202_153105.webp",
+  "IMG_20261202_153122.webp",
+  "IMG_20261202_153145.webp",
+  "IMG_20261202_153206.webp"
+ ],
+ "left corridor up 2": [
+  "IMG_20261202_154705.webp"
+ ],
+ "left corridor up 2/library": [
+  "IMG_20261202_154753.webp",
+  "IMG_20261202_154818.webp",
+  "IMG_20261202_154826.webp",
+  "IMG_20261202_154837.webp",
+  "IMG_20261202_154854.webp",
+  "IMG_20261202_154900.webp"
+ ],
+ "left corridor up 2/reference room": [
+  "IMG_20261202_154732.webp",
+  "IMG_20261202_154740.webp"
+ ],
  "left_garden": [
   "IMG_20261130_163031.webp",
   "IMG_20261130_163034.webp",
@@ -267,29 +336,50 @@ window.MANIFEST = {
   "IMG_20261130_164327.webp"
  ],
  "oustide": [
-  "IMG_20261130_165743.webp",
-  "IMG_20261130_165812.webp",
-  "IMG_20261130_165814.webp",
   "IMG_20261130_165816.webp",
-  "IMG_20261130_165818.webp",
-  "IMG_20261130_165823.webp",
-  "IMG_20261130_165826.webp",
-  "IMG_20261130_165827.webp",
-  "IMG_20261130_165831.webp",
-  "IMG_20261130_165834.webp",
-  "IMG_20261130_165838.webp",
-  "IMG_20261130_165843.webp",
-  "IMG_20261130_165849.webp",
-  "IMG_20261130_165857.webp",
-  "IMG_20261130_165914.webp",
-  "IMG_20261130_165922.webp",
-  "IMG_20261130_165943.webp",
-  "IMG_20261130_165958.webp",
-  "IMG_20261130_170009.webp",
-  "IMG_20261130_170016.webp",
-  "IMG_20261130_170026.webp",
-  "IMG_20261130_170033.webp",
-  "IMG_2546.webp"
+  "IMG_20261130_170009.webp"
+ ],
+ "right back": [
+  "IMG_20261202_153520.webp",
+  "IMG_20261202_153525.webp",
+  "IMG_20261202_153556.webp"
+ ],
+ "right corridor": [
+  "IMG_20261202_151040.webp",
+  "IMG_20261202_151151.webp"
+ ],
+ "right up corridor": [
+  "IMG_20261202_154527.webp",
+  "IMG_20261202_154540.webp",
+  "IMG_20261202_154546.webp",
+  "IMG_20261202_154618.webp",
+  "IMG_ds_lab.webp"
+ ],
+ "right up corridor side": [
+  "IMG_20261202_153642.webp",
+  "IMG_20261202_153708.webp",
+  "IMG_20261202_153829.webp",
+  "IMG_20261202_153834.webp",
+  "IMG_20261202_153910.webp",
+  "IMG_20261202_153913.webp",
+  "IMG_20261202_154041.webp",
+  "IMG_20261202_154207.webp",
+  "IMG_d5.webp",
+  "IMG_d5_store.webp",
+  "IMG_d5_store2.webp"
+ ],
+ "right up corridor side/lab2": [
+  "IMG_20261202_154050.webp",
+  "IMG_20261202_154107.webp"
+ ],
+ "right up corridor side/lab3": [
+  "IMG_20261202_154004.webp",
+  "IMG_20261202_154007.webp"
+ ],
+ "right up corridor side/lab4": [
+  "IMG_20261202_153935.webp",
+  "IMG_20261202_153943.webp",
+  "IMG_20261202_153945.webp"
  ],
  "right_garden": [
   "IMG_20261130_163346.webp",
