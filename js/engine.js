@@ -43,6 +43,7 @@
   });
   // Gear (data/gear.js): torch, keycard, cable tags. Kept in the inventory bar.
   var ITEMS = ITEMS0.concat((window.GEAR || []).map(function (g) { return Object.assign({ type: 'item' }, g); }));
+  function picHtml(src) { return src ? '<img class="clue-img" src="' + esc(src) + '" alt="">' : ''; }
   function hasItem(id) { return Object.keys(S.found).some(function (k) { return S.found[k].item === id; }); }
   if (F.start && KEYS[F.start]) W.start = { zone: KEYS[F.start].zone, index: KEYS[F.start].idx };
   function entryIdx(z) { var k = z.folder && F.entries[z.folder]; return k && KEYS[k] && KEYS[k].zone === z.id ? KEYS[k].idx : 0; }
@@ -250,12 +251,25 @@
     if (first && h.needs && h.needs.item && !hasItem(h.needs.item)) {
       return modal('<span class="tag">Too dark</span><h2>You cannot see anything</h2><p>' + esc(h.needs.text || 'You need something first.') + '</p><div class="actions">' + closeBtn('OK') + '</div>', wireClose);
     }
-    if (first) { S.found[key] = { type: h.type, n: h.n || null, word: h.word || null, label: h.label, text: h.text, item: h.item || null, icon: h.icon || null, t: elapsed() }; save(); refreshBadge(); }
+    if (first && h.lock && !S.unlocked['obj:' + key]) return openObjLock(h);
+    if (first) { S.found[key] = { type: h.type, n: h.n || null, word: h.word || null, label: h.label, text: h.text, item: h.item || null, icon: h.icon || null, img: h.img || null, t: elapsed() }; save(); refreshBadge(); }
     var piece = h.type === 'piece', item = h.type === 'item';
-    modal('<span class="tag">' + (piece ? 'Evidence ' + h.n + ' / ' + W.piecesTotal : item ? 'Item' : 'Note') + '</span><h2>' + (item ? '<span class="inv-big">' + esc(h.icon || '') + '</span> ' : '') + esc(h.label) + '</h2><p>' + esc(h.text) + '</p>' +
+    modal('<span class="tag">' + (piece ? 'Evidence ' + h.n + ' / ' + W.piecesTotal : item ? 'Item' : 'Note') + '</span><h2>' + (item ? '<span class="inv-big">' + esc(h.icon || '') + '</span> ' : '') + esc(h.label) + '</h2><p>' + esc(h.text) + '</p>' + picHtml(h.img) +
       (piece ? '<p class="muted">Saved to your Evidence. Your Decoder needs to know what you found.</p>' : item ? '<p class="muted">Added to your inventory.</p>' : '') +
       '<div class="actions">' + closeBtn('OK') + '</div>', wireClose);
     renderHotspots();
+  }
+  // An object behind a code (e.g. a locked cupboard): ask once, then open it like any other object.
+  function openObjLock(h) {
+    modal('<span class="tag">Locked</span><h2>' + esc(h.lock.title) + '</h2><p>' + esc(h.lock.hint) + '</p><input class="field" id="lockIn" placeholder="CODE" spellcheck="false" autocomplete="off"><div class="msg" id="lockMsg"></div><div class="actions"><button class="btn primary" id="lockGo">Unlock</button>' + closeBtn('Back') + '</div>', function (m) {
+      wireClose(m); var inp = $('lockIn'); inp.focus();
+      var tryIt = function () {
+        S.attempts++;
+        if (T.hash(inp.value) === h.lock.hash) { S.unlocked['obj:' + h.id] = true; save(); openHS(h); }
+        else { $('lockMsg').className = 'msg bad'; $('lockMsg').textContent = 'Wrong code.'; save(); }
+      };
+      $('lockGo').onclick = tryIt; inp.onkeydown = function (e) { if (e.key === 'Enter') tryIt(); };
+    });
   }
   function refreshBadge() {
     var c = Object.keys(S.found).length; $('invCount').textContent = c;
@@ -324,7 +338,7 @@
     else {
       html += '<div class="evlist">';
       keys.map(function (k) { return S.found[k]; }).sort(function (a, b) { return (a.n || 99) - (b.n || 99) || a.t - b.t; }).forEach(function (f) {
-        html += '<div class="ev"><small>' + (f.type === 'piece' ? 'PIECE ' + f.n + ' / ' + W.piecesTotal + ' · ' + esc(f.word) : f.type === 'item' ? 'ITEM ' + esc(f.icon || '') : 'NOTE') + '</small><div><b>' + esc(f.label) + '</b></div><div class="muted">' + esc(f.text) + '</div></div>';
+        html += '<div class="ev"><small>' + (f.type === 'piece' ? 'PIECE ' + f.n + ' / ' + W.piecesTotal + ' · ' + esc(f.word) : f.type === 'item' ? 'ITEM ' + esc(f.icon || '') : 'NOTE') + '</small><div><b>' + esc(f.label) + '</b></div><div class="muted">' + esc(f.text) + '</div>' + picHtml(f.img) + '</div>';
       });
       html += '</div>';
     }

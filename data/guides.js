@@ -45,7 +45,7 @@ window.GUIDES = {
       text: 'Page holds up a torn bookmark with "4 _ _ 1" scribbled on it, and taps the library door. "The cabinet code. Your Decoder has the rest (Sheet 1)."' },
 
     { id: 'volt', who: '007', key: 'groundfloor_RightWing/IMG_3218.webp',
-      text: 'Volt draws a battery, a bulb and wires going all the way round in a loop. Then points up the stairs. "The lab wing gate wants the word for this. Sheet 3. And grab the torch in Lab 4."' },
+      text: 'Volt draws a battery, a bulb and wires going all the way round in a loop. Then points up the stairs. "The lab wing gate wants the word for this. Sheet 3. And the electronics lab downstairs: both scopes are still showing the signal from that night."' },
 
     { id: 'hum', who: '004', key: 'right up corridor/IMG_ds_lab.webp',
       text: 'Hum taps the headphones and points at the big screen. A note: "The hum started at 02:14. From this lab... and from the dark store room off the D5 hall. Whatever they left there, you will need light to find it."' },

@@ -31,6 +31,11 @@
   .acro td.c { width: 34px; }
   .sym { font-size: 18pt; line-height: 1; }
   .eq { font: 15pt/1.9 'Courier New', monospace; }
+  .scopegrid { table-layout: fixed; }
+  .scopegrid th, .scopegrid td { padding: 3px 0; text-align: center; font-size: 8.5pt; }
+  .scopegrid td { height: 26px; }
+  .scopegrid th:first-child { width: 52px; font-size: 8pt; }
+  .scopegrid tr > *:nth-child(6n+2) { border-left-width: 3px; }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .muted { color: #555; font-size: 10pt; }
   .toolbar { text-align: center; padding: 10px; font: 13px system-ui, sans-serif; }
@@ -51,7 +56,7 @@
   <h2>Your job</h2>
   <ul class="rule">
     <li><b>Relay.</b> Alpha and Bravo each see different things. Carry words, symbols and codes between them. Write everything down on this page.</li>
-    <li><b>Decode.</b> Locked doors in the game ask for codes. The puzzles for those codes are on Sheets 1 to 4. Some puzzles also need a detail only one of your agents can see.</li>
+    <li><b>Decode.</b> Locked doors in the game ask for codes. The puzzles for those codes are on Sheets 1 to 5. Some puzzles also need a detail only one of your agents can see.</li>
     <li><b>Put it together.</b> The 7 message pieces, read in order, tell your agents where to go. Either agent types the full message on their Case Board.</li>
     <li><b>Open the server room.</b> The door needs the master keycard and a 4-digit override built from the four cable tags (Sheet 4).</li>
   </ul>
@@ -76,11 +81,10 @@
     <tr><td>Library cabinet</td><td class="mono">1</td><td class="blank"></td><td>Alpha ☐ &nbsp; Bravo ☐</td></tr>
     <tr><td>CSE wing door</td><td class="mono">2</td><td class="blank"></td><td>Alpha ☐ &nbsp; Bravo ☐</td></tr>
     <tr><td>Lab wing gate</td><td class="mono">3</td><td class="blank"></td><td>Alpha ☐ &nbsp; Bravo ☐</td></tr>
+    <tr><td>Bench cupboard (torch)</td><td class="mono">5</td><td class="blank"></td><td>Alpha ☐ &nbsp; Bravo ☐</td></tr>
     <tr><td>Server room override</td><td class="mono">4</td><td class="blank"></td><td>Alpha ☐ &nbsp; Bravo ☐</td></tr>
   </table>
 
-  <h2>Notes</h2>
-  <div class="lines"><div></div><div></div></div>
 </section>
 
 <!-- ============ SHEET 1 ============ -->
@@ -224,7 +228,40 @@
   <p>Server room override:</p>
   <div class="boxes"><span></span><span></span><span></span><span></span></div>
 
-  <div class="note">The override is useless without the <b>master keycard</b>. The Muted say the intruder hid it somewhere dark in the lab wing. Whoever goes in will need a light.</div>
+  <div class="note">The override is useless without the <b>master keycard</b>. The Muted say the intruder hid it somewhere dark in the lab wing. Whoever goes in will need a light (Sheet 5).</div>
+</section>
+
+<!-- ============ SHEET 5 ============ -->
+<section class="sheet">
+  <header><span>SHEET 5</span><span>BENCH CUPBOARD · 4 DIGITS</span></header>
+  <h1>Two Channels</h1>
+  <p class="sub">In the electronics lab (Main Hall, right wing) two oscilloscopes are still frozen on the signal from 02:14. The torch is locked in the cupboard under them. Each of your agents can only read one channel.</p>
+
+  <div class="note"><b>Alpha</b> can read <b>CH1 (DATA)</b> on the top scope. <b>Bravo</b> can read <b>CH2 (STROBE)</b> on the scope underneath.<br>
+  Ask each of them to describe their trace from the yellow <b>TRIG</b> marker, left to right, one grid square (division) at a time:
+  <i>"high, high, low..."</i> or <i>"high for 2, low for 1..."</i>. There are 24 divisions; the thicker lines are every 6.</div>
+
+  <h2>Copy the traces (H = high, L = low)</h2>
+  <table class="mono scopegrid">
+    <tr><th>Div</th><th>1</th><th>2</th><th>3</th><th>4</th><th>5</th><th>6</th><th>7</th><th>8</th><th>9</th><th>10</th><th>11</th><th>12</th><th>13</th><th>14</th><th>15</th><th>16</th><th>17</th><th>18</th><th>19</th><th>20</th><th>21</th><th>22</th><th>23</th><th>24</th></tr>
+    <tr><th>CH1<br>DATA</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><th>CH2<br>STROBE</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+    <tr><th>Bit</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <h2>Reading the signal</h2>
+  <ol class="rule">
+    <li>A strobe says <i>"read now"</i>. Only where <b>CH2 is high</b> does CH1 carry data. Ignore every other division.</li>
+    <li>Where CH2 is high, write CH1's level in the <b>Bit</b> row: high = 1, low = 0.</li>
+    <li>Collect the bits left to right. You should have 16. Split them into four groups of four.</li>
+    <li>Each group is one digit in binary (8 4 2 1, as on Sheet 2).</li>
+  </ol>
+
+  <div class="grid2">
+    <div><p>Bits:</p><div class="lines"><div></div><div></div></div></div>
+    <div><p>Bench cupboard code:</p><div class="boxes"><span></span><span></span><span></span><span></span></div></div>
+  </div>
+  <p class="muted">Inside: something your team needs for the dark store room. Either agent can open the cupboard once you give them the code.</p>
 </section>
 
 </body>

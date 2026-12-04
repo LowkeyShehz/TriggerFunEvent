@@ -159,3 +159,7 @@ button.slot-inv:hover{border-color:var(--accent);box-shadow:0 0 0 2px rgba(53,20
 .slot-inv .pc{display:inline-flex;width:26px;height:26px;border-radius:6px;background:var(--accent2);color:#2a1a00;font-size:15px;align-items:center;justify-content:center}
 .slot-inv small{font-size:10px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;white-space:nowrap;max-width:60px;overflow:hidden;text-overflow:ellipsis}
 .inv-big{font-size:28px;vertical-align:middle}
+
+/* picture inside an object window (scope traces) */
+.clue-img{display:block;width:100%;max-width:720px;border-radius:12px;margin:12px 0;border:1px solid var(--line)}
+.ev .clue-img{max-width:420px;margin:6px 0 0}
