@@ -122,11 +122,6 @@ svg.map .zone.na + text{fill:#5c6b7c}
   .tools .btn{padding:7px 9px;font-size:13px}
 }
 
-.edge{position:absolute;top:18%;bottom:18%;width:14%;cursor:pointer;display:flex;align-items:center;z-index:2;opacity:0;transition:.15s}
-.edge.l{left:0;justify-content:flex-start;background:linear-gradient(90deg,rgba(53,208,255,.28),transparent)}
-.edge.r{right:0;justify-content:flex-end;background:linear-gradient(270deg,rgba(53,208,255,.28),transparent)}
-.edge:hover{opacity:1}.edge i{font:300 54px/1 system-ui;color:#fff;padding:0 10px;font-style:normal}
-.edge.off{display:none}
 .hs.go:hover{background:rgba(255,176,46,.18);border-color:rgba(255,176,46,.85);box-shadow:0 0 18px rgba(255,176,46,.5)}
 #imgErr{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:20px;background:#200;color:#fcc;font:13px ui-monospace,monospace;word-break:break-all;z-index:4}
 .nav{display:none}
@@ -134,3 +129,22 @@ svg.map .zone.na + text{fill:#5c6b7c}
 .btn.ghost{background:none}
 #devPanel button{background:#1b2a3a;color:#cfe;border:1px solid #456;border-radius:6px;padding:4px 10px;font:12px ui-monospace,monospace;cursor:pointer}
 #devPanel button:hover{border-color:var(--accent)}
+
+/* ---------- The Muted: story guides ---------- */
+#guide{position:fixed;left:18px;bottom:64px;z-index:60;display:flex;align-items:flex-end;gap:0;max-width:min(520px,92vw);
+  animation:guideIn .45s cubic-bezier(.2,1.3,.4,1)}
+#guide>img{width:112px;flex:0 0 auto;margin-right:-10px;position:relative;z-index:1;background:#fbf8ef;border-radius:16px;padding:8px 6px;box-shadow:0 10px 30px rgba(0,0,0,.5);transform:rotate(-3deg)}
+#guide .guide-body{background:#fbf8ef;color:#1c2430;border-radius:14px 14px 14px 4px;padding:14px 16px 12px 26px;
+  box-shadow:0 10px 30px rgba(0,0,0,.5);font-family:"Comic Sans MS","Segoe Print","Bradley Hand",cursive,system-ui}
+#guide .guide-body p{margin:6px 0 10px;line-height:1.35;font-size:15px}
+#guide .guide-name{font-weight:800;letter-spacing:.04em}
+#guide .guide-name small{font-weight:400;color:#6b7686;margin-left:4px}
+#guide .btn{background:#1c2430;color:#fbf8ef;border-color:#1c2430;padding:6px 12px;font-family:system-ui,sans-serif}
+@keyframes guideIn{from{transform:translateY(40px) scale(.9);opacity:0}to{transform:none;opacity:1}}
+.guide-ev{display:flex;gap:10px;align-items:flex-start}
+.guide-ev img{width:46px;flex:0 0 auto;background:#fbf8ef;border-radius:8px;padding:3px}
+.muted-h{margin:14px 0 6px;font-size:14px;letter-spacing:.1em;text-transform:uppercase;color:var(--accent2)}
+.finale{margin:10px 0;padding:10px;border:1px solid #5a2630;border-radius:10px;background:rgba(255,77,94,.08)}
+.finale img{width:64px}
+.cameo{position:absolute;opacity:.5;cursor:pointer;filter:grayscale(1) brightness(.6);transition:opacity .2s}
+.cameo:hover{opacity:.85}

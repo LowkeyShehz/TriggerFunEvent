@@ -856,6 +856,48 @@ window.FLOW = {
     "to": "left corridor up 2/library/IMG_20261202_154854.webp",
     "label": ""
    }
+  ],
+  "canteen/IMG_20261130_170035.webp": [
+   {
+    "id": "lm7rwj8clkomg",
+    "x": 0.02,
+    "y": 0.36,
+    "w": 0.28,
+    "h": 0.2,
+    "to": "canteen/IMG_20261130_170122.webp",
+    "label": "Into the canteen"
+   }
+  ],
+  "canteen/IMG_20261130_170122.webp": [
+   {
+    "id": "lm7rwj8cf5qmt",
+    "x": 0.66,
+    "y": 0.56,
+    "w": 0.3,
+    "h": 0.1,
+    "to": "canteen/IMG_20261130_170130.webp",
+    "label": "The table"
+   },
+   {
+    "id": "lm7rwj8cxagn1",
+    "x": 0.74,
+    "y": 0.38,
+    "w": 0.18,
+    "h": 0.14,
+    "to": "canteen/IMG_20261130_170125.webp",
+    "label": "Further in"
+   }
+  ],
+  "server room/IMG_20261130_165238.webp": [
+   {
+    "id": "lm7rwj8cy51c7",
+    "x": 0.5,
+    "y": 0.32,
+    "w": 0.27,
+    "h": 0.3,
+    "to": "server room/IMG_20261130_165243.webp",
+    "label": "Follow the cables"
+   }
   ]
  },
  "entries": {},
@@ -1012,5 +1054,5 @@ window.FLOW = {
  ],
  "caseHash": "25ugzd74qti",
  "piecesTotal": 7,
- "savedAt": "2026-12-03T16:19:49.775Z"
+ "savedAt": "2026-12-03T16:32:37.981Z"
 };

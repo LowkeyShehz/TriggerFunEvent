@@ -43,3 +43,20 @@ Time shown on the end screen includes +60s per Scan used. Tokens look like `TRG-
 
 ## Reset a PC
 Open `index.html?reset=1`.
+
+## Story guides: the Muted (data/guides.js)
+At 02:14 someone started copying student records; students whose data was taken lost their voice.
+Nine doodled students (assets/guides) pop up once, the first time a player reaches certain spots, and their
+notes are kept in the player's Notes panel. Edit texts and spots in `data/guides.js`.
+
+| Guide | Where | Gives |
+|---|---|---|
+| Pip | Start (outside) | The premise |
+| Scout | Main Hall | Alpha: standee + upstairs layout; Bravo: notice board by SEMINAR HALL |
+| Tote | Canteen interior | Points Alpha at the pouch; tells Bravo to pass it on |
+| Page | Library corridor door | Bookmark "4 _ _ 1" (cross-check for Sheet 1) |
+| Volt | Back staircase | A loop circuit drawing (hint for CIRCUIT, Sheet 3) |
+| Hum | Data Science lab | Sets up the 02:14 screen clue |
+| Dash | Right Garden yellow sign | Alpha: the last piece is here; Bravo: tell your partner |
+| Blip | Case Board, after 2 wrong answers | "Order matters, 1 to 7" |
+| The hooded figure | Faint in the CSE corridor (far right wall) and at the end of the library aisle; end screen | The intruder: "You followed the cables. So did I." End screen shows hood sightings (x / 2). |

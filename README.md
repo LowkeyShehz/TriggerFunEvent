@@ -15,6 +15,9 @@ node tools/build_manifest.js
 Everything is in `data/world.js`: players, zones, locks, pieces, clues, hotspot positions.
 Answers are stored as hashes. Make one with `node tools/hash.js "ANSWER"`. Plain answers are in `docs/FACILITATOR.md` (keep private).
 
+## Story guides (the Muted)
+`data/guides.js` holds the story: nine doodled students (pictures in `assets/guides/`) who pop up once at certain photos, with separate text for Alpha and Bravo, a hint after two wrong Case Board answers, and a hooded figure hidden in a few photos who appears on the end screen. Edit it by hand; keys are `folder/file` like in `flow.js`. Facilitator details are in `docs/FACILITATOR.md`.
+
 ## Flow editor (admin only)
 Everything about *where things are* is edited visually and saved to `data/flow.js`: links between pictures, objects (the pieces), clues, the start picture, and the photos themselves.
 
@@ -41,7 +44,7 @@ Open http://127.0.0.1:5501/admin.html and log in. The server only listens on you
 
 `Ctrl+S` saves, `Ctrl+Z` undoes. Backups of `flow.js` go to `tools/.backups/`. Commit `data/flow.js`, `data/manifest.js` and any new photos when you're happy.
 
-In the game, a picture that has links is navigated only through them. A picture without links still lets players step to the previous/next photo in its folder.
+In the game, a picture that has links is navigated only through them. A picture without links is a dead end: players can only leave it with Back or the Map. (Arrow keys step through a folder only in dev mode, `?dev=1`.)
 
 ## Dev mode
 `index.html?dev=1` — click a photo to get `x, y` for a hotspot, outline all hotspots, jump to any photo, unlock everything.

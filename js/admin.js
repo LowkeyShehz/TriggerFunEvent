@@ -72,8 +72,8 @@
   function entryOf(folder) { return F.entries[folder] && BY[F.entries[folder]] ? F.entries[folder] : (M[folder] ? folder + '/' + M[folder][0] : null); }
   function startKey() { return F.start && BY[F.start] ? F.start : PICS[0] && PICS[0].key; }
 
-  // Reachability, the way the game behaves: start picture, map travel to each area's entry, links,
-  // and stepping along the folder from pictures that have no links.
+  // Reachability, the way the game behaves: start picture, map travel to each area's entry, and links.
+  // (Players cannot step along a folder; only dev mode can, with the arrow keys.)
   var H = { reach: {} };
   function health() {
     var seen = {}, q = [];
@@ -82,8 +82,7 @@
     W.zones.forEach(function (z) { if (z.map && z.folder) push(entryOf(z.folder)); });
     while (q.length) {
       var k = q.shift(), ls = links(k).filter(function (l) { return BY[l.to]; });
-      if (ls.length) ls.forEach(function (l) { push(l.to); });
-      else { var p = BY[k], fl = M[p.folder]; if (p.idx > 0) push(p.folder + '/' + fl[p.idx - 1]); if (p.idx < fl.length - 1) push(p.folder + '/' + fl[p.idx + 1]); }
+      ls.forEach(function (l) { push(l.to); });
     }
     return { reach: seen };
   }
@@ -452,7 +451,7 @@
         '<kbd>←</kbd> <kbd>→</kbd> previous/next picture · <kbd>Ctrl</kbd>+<kbd>Z</kbd> undo · <kbd>Ctrl</kbd>+<kbd>S</kbd> save</div></div>';
     }
     var outs = links(cur), ins = incoming(cur), its = itemsOn(cur);
-    if (!outs.length) html += '<div class="note warn">No exits from this picture. In the game, players can only step to the previous/next picture in this folder from here.</div>';
+    if (!outs.length) html += '<div class="note warn">No exits from this picture. In the game, players can only leave it with Back or the Map.</div>';
     if (!H.reach[cur]) html += '<div class="note bad">Players cannot reach this picture. Link to it from somewhere, or make it the area entry.</div>';
     html += '<div class="sec"><h3>Exits from here (' + outs.length + ')</h3>' + (outs.length ? outs.map(function (l) {
       return '<div class="lk' + (l.id === sel ? ' sel' : '') + '" data-sel="' + l.id + '">' + (BY[l.to] ? timg(l.to) : '<span class="thumbph"></span>') +

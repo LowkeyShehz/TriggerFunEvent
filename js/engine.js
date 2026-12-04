@@ -45,7 +45,7 @@
   function entryIdx(z) { var k = z.folder && F.entries[z.folder]; return k && KEYS[k] && KEYS[k].zone === z.id ? KEYS[k].idx : 0; }
 
   // ---------- state ----------
-  function fresh() { return { role: null, t0: null, penalty: 0, zone: W.start.zone, idx: W.start.index, visited: {}, unlocked: {}, found: {}, notes: '', routeDecoded: false, attempts: 0, done: null, trail: [] }; }
+  function fresh() { return { role: null, t0: null, penalty: 0, zone: W.start.zone, idx: W.start.index, visited: {}, unlocked: {}, found: {}, notes: '', routeDecoded: false, attempts: 0, done: null, trail: [], guides: {}, caseFails: 0, sightings: {} }; }
   var S = fresh();
   function load() { try { var r = localStorage.getItem(KEY); if (r) S = Object.assign(fresh(), JSON.parse(r)); } catch (e) {} }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -116,7 +116,7 @@
     S.visited[S.zone] = true;
     go(S.zone, S.idx, true); tick(); refreshBadge();
     if (showBrief) modal('<span class="tag">Briefing · ' + esc(p.call) + '</span><h2>' + esc(p.role) + '</h2><p>' + esc(p.briefing) +
-      '</p><p class="muted">Click things in the photos to investigate. Click doors to walk through them, hover the left or right edge of a photo to step along the path, and use the Map to jump between areas. The clock is already running.</p><div class="actions"><button class="btn primary" data-close>Start</button></div>', wireClose);
+      '</p><p class="muted">Click things in the photos to investigate. Click doors to walk through them, use Back to return to the previous picture, and use the Map to jump between areas. The clock is already running.</p><div class="actions"><button class="btn primary" data-close>Start</button></div>', wireClose);
   }
 
   // ---------- navigation ----------
@@ -137,12 +137,10 @@
     if (img.complete) layout();
     $('zoneLabel').textContent = z.name;
     $('stepInfo').textContent = (idx + 1) + ' / ' + z.nodes.length;
-    // Pictures with links drawn in the admin editor are navigated only through those links.
-    // Pictures without any links fall back to stepping along their folder.
-    var hasExits = (F.links[n.key] || []).length > 0;
-    $('edgeL').classList.toggle('off', hasExits || idx === 0); $('edgeR').classList.toggle('off', hasExits || idx === z.nodes.length - 1);
+    // Players move only through links drawn in the admin editor, the Back button and the Map.
     $('imgErr').classList.add('hidden');
     renderHotspots();
+    hideGuide(); guideForPicture(n.key);
     var isFinal = !!z.final;
     $('breach').classList.toggle('hidden', !(isFinal && !S.done));
     if (isFinal) finalStep();
@@ -169,7 +167,7 @@
   // Restart: wipe progress and the clock. Either play again with the same code, or go back to the login screen.
   function restart(toLogin) {
     var role = S.role;
-    clearInterval(breachTimer); modalLocked = false; closeModal();
+    clearInterval(breachTimer); modalLocked = false; closeModal(); hideGuide();
     S = fresh();
     if (toLogin) { save(); $('loginCode').value = ''; showLogin(); return; }
     S.role = role; S.t0 = Date.now(); save();
@@ -185,8 +183,6 @@
   }
   $('btnRestart').onclick = askRestart;
 
-  $('edgeL').onclick = function (e) { e.stopPropagation(); step(-1); };
-  $('edgeR').onclick = function (e) { e.stopPropagation(); step(1); };
   $('photo').onerror = function () { var e = $('imgErr'); e.classList.remove('hidden'); e.textContent = 'Image not found: ' + decodeURI($('photo').getAttribute('src')) + '  (check assets/img folder layout)'; };
 
   function layout() {
@@ -224,6 +220,17 @@
       d.onclick = function (e) { e.stopPropagation(); goKey(l.to); };
       box.appendChild(d);
     });
+    // The hooded figure, hidden in the background of a few photos (data/guides.js cameos).
+    (G.cameos || []).forEach(function (c) {
+      if (c.key !== n.key || S.sightings[c.id]) return;
+      var im = document.createElement('img'); im.className = 'cameo'; im.src = guideImg('008'); im.alt = '';
+      im.style.left = (c.x * 100) + '%'; im.style.top = (c.y * 100) + '%'; im.style.height = (c.h * 100) + '%';
+      im.onclick = function (e) {
+        e.stopPropagation(); S.sightings[c.id] = elapsed(); save(); renderHotspots();
+        modal('<span class="tag">Sighting</span><h2>Someone in a hood...</h2><p>You blink, and they are gone. Nobody else seems to have noticed.</p><p class="muted">Hood sightings: ' + Object.keys(S.sightings).length + ' / ' + (G.cameos || []).length + '</p><div class="actions">' + closeBtn('OK') + '</div>', wireClose);
+      };
+      box.appendChild(im);
+    });
   }
   function goKey(key) {
     var t = KEYS[key]; if (!t) return;
@@ -248,6 +255,37 @@
     var c = Object.keys(S.found).length; $('invCount').textContent = c;
   }
 
+  // ---------- the Muted (story guides, data/guides.js) ----------
+  var G = window.GUIDES || { cast: {}, guides: [], cameos: [] }, guideTimer = null;
+  function cast(id) { return (G.cast || {})[id] || { name: '', tag: '' }; }
+  function guideImg(id) { return 'assets/guides/' + id + '.png'; }
+  function guideText(g) { return (S.role && g[S.role]) || g.text || ''; }
+  function hideGuide() { clearTimeout(guideTimer); $('guide').classList.add('hidden'); }
+  // Show a guide once. Picture guides wait until no window is open; urgent ones (Case Board) show at once.
+  function showGuide(g, urgent) {
+    if (S.guides[g.id] || !guideText(g)) return;
+    var key = node().key;
+    clearTimeout(guideTimer);
+    guideTimer = setTimeout(function wait() {
+      if (S.done || (!urgent && (node().key !== key || g.key !== key))) return;
+      if (!urgent && !$('overlay').classList.contains('hidden')) { guideTimer = setTimeout(wait, 400); return; }
+      S.guides[g.id] = elapsed(); save();
+      var c = cast(g.who), el = $('guide');
+      el.innerHTML = '<img src="' + guideImg(g.who) + '" alt=""><div class="guide-body"><div class="guide-name">' + esc(c.name) + ' <small>' + esc(c.tag) + '</small></div><p>' + esc(guideText(g)) + '</p><button class="btn" data-g>Got it</button></div>';
+      el.querySelector('[data-g]').onclick = hideGuide;
+      el.classList.remove('hidden');
+    }, urgent ? 300 : 700);
+  }
+  function guideForPicture(key) {
+    (G.guides || []).forEach(function (g) { if (!g.trigger && g.key === key) showGuide(g); });
+  }
+  function finaleHtml() {
+    var f = G.finale; if (!f) return '';
+    var seen = Object.keys(S.sightings || {}).length, total = (G.cameos || []).length;
+    return '<div class="guide-ev finale"><img src="' + guideImg(f.who) + '" alt=""><div><p>' + esc(f.text) + '</p>' +
+      (total ? '<small class="muted">Hood sightings on the way: ' + seen + ' / ' + total + '</small>' : '') + '</div></div>';
+  }
+
   // ---------- evidence / notes ----------
   $('btnInv').onclick = function () {
     var keys = Object.keys(S.found), html = '<span class="tag">Evidence</span><h2>What you have found</h2>';
@@ -263,7 +301,13 @@
     modal(html, function (m) { wireClose(m); $('openCase').onclick = openCase; });
   };
   $('btnNotes').onclick = function () {
-    modal('<span class="tag">Notes</span><h2>Your notes</h2><textarea class="field" id="notesTa" placeholder="Write anything you want to tell your Decoder..."></textarea><div class="actions">' + closeBtn('Done') + '</div>', function (m) {
+    var met = (G.guides || []).filter(function (g) { return S.guides[g.id]; }), muted = '';
+    if (met.length) {
+      muted = '<h3 class="muted-h">From the Muted</h3><div class="evlist">';
+      met.forEach(function (g) { var c = cast(g.who); muted += '<div class="ev guide-ev"><img src="' + guideImg(g.who) + '" alt=""><div><b>' + esc(c.name) + '</b> <small>' + esc(c.tag) + '</small><div class="muted">' + esc(guideText(g)) + '</div></div></div>'; });
+      muted += '</div>';
+    }
+    modal('<span class="tag">Notes</span><h2>Your notes</h2><textarea class="field" id="notesTa" placeholder="Write anything you want to tell your Decoder..."></textarea>' + muted + '<div class="actions">' + closeBtn('Done') + '</div>', function (m) {
       var ta = $('notesTa'); ta.value = S.notes || ''; ta.oninput = function () { S.notes = ta.value; save(); }; wireClose(m);
     });
   };
@@ -272,8 +316,8 @@
     modal('<span class="tag">Scan</span><h2>Reveal clickable spots?</h2><p>Highlights what you can click in the current photo for a few seconds. Costs <b>' + pen + ' seconds</b> on the clock.</p><div class="actions"><button class="btn primary" id="doScan">Scan (+' + pen + 's)</button>' + closeBtn('Cancel') + '</div>', function (m) {
       wireClose(m); $('doScan').onclick = function () {
         S.penalty += pen; save(); closeModal(); tick();
-        Array.prototype.forEach.call($('hotspots').children, function (d) { d.classList.add('scan'); });
-        setTimeout(function () { Array.prototype.forEach.call($('hotspots').children, function (d) { d.classList.remove('scan'); }); }, 3500);
+        Array.prototype.forEach.call($('hotspots').querySelectorAll('.hs'), function (d) { d.classList.add('scan'); });
+        setTimeout(function () { Array.prototype.forEach.call($('hotspots').querySelectorAll('.hs'), function (d) { d.classList.remove('scan'); }); }, 3500);
       };
     });
   };
@@ -293,7 +337,11 @@
       var go1 = function () {
         S.attempts++; save();
         if (T.hash($('caseIn').value) === W.caseHash) { S.routeDecoded = true; save(); openCase(); }
-        else { $('caseMsg').className = 'msg bad'; $('caseMsg').textContent = 'That message does not decode. Check the order of the pieces.'; }
+        else {
+          $('caseMsg').className = 'msg bad'; $('caseMsg').textContent = 'That message does not decode. Check the order of the pieces.';
+          S.caseFails = (S.caseFails || 0) + 1; save();
+          (G.guides || []).forEach(function (g) { if (g.trigger === 'caseFail' && S.caseFails >= (g.after || 1)) showGuide(g, true); });
+        }
       };
       $('caseGo').onclick = go1; $('caseIn').onkeydown = function (e) { if (e.key === 'Enter') go1(); };
     });
@@ -359,7 +407,7 @@
     S.done = { elapsed: e, token: tok }; save(); tick(); clearInterval(breachTimer);
     $('breachBar').style.width = '99%'; $('breachSub').textContent = 'Exporting student records... 99%';
     modalLocked = true;
-    modal('<span class="tag" style="color:#ff4d5e">Round 1 complete</span><h2>You found the server room. It is too late to stop the export.</h2><p>The data is leaving the building. Whoever did this wanted you to find the room, but they were already there.</p><p>Your time: <b>' + fmt(e) + '</b>' + (S.penalty ? ' (includes ' + S.penalty + 's of scan penalties)' : '') + '</p><p>Show this code to the organisers:</p><input class="field" readonly value="' + esc(tok) + '" onclick="this.select()"><div class="actions"><button class="btn" id="endRestart">Restart</button><button class="btn" id="viewBack">Look around</button></div>', function () {
+    modal('<span class="tag" style="color:#ff4d5e">Round 1 complete</span><h2>You found the server room. It is too late to stop the export.</h2><p>The data is leaving the building. Whoever did this wanted you to find the room, but they were already there.</p>' + finaleHtml() + '<p>Your time: <b>' + fmt(e) + '</b>' + (S.penalty ? ' (includes ' + S.penalty + 's of scan penalties)' : '') + '</p><p>Show this code to the organisers:</p><input class="field" readonly value="' + esc(tok) + '" onclick="this.select()"><div class="actions"><button class="btn" id="endRestart">Restart</button><button class="btn" id="viewBack">Look around</button></div>', function () {
       $('viewBack').onclick = function () { modalLocked = false; closeModal(); };
       $('endRestart').onclick = askRestart;
     });
