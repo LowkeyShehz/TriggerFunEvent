@@ -23,6 +23,11 @@ The Case Board only puts the server room on the map. Its door needs the master k
 
 `docs/decoder_sheets.html` is the Decoder's paper: a relay log plus Sheets 1-5 (library, CSE wing, lab wing, override, scopes). Open it in a browser, pick Pack 1, 2 or 3 and print it (6 A4 pages), one copy per team. Answers are in `docs/FACILITATOR.md` only.
 
+## Hints, Case Board, last 15 minutes
+- **Hint** (top bar) tells the player what to look for next, in the order listed in `data/hints.js` (one list for Alpha, one for Bravo). Each hint adds 2 minutes (`hintPenaltySeconds` in world.js) and is counted; the end screen and the token (`TRG-A1-mmss-H2-XXXX`) show how many were used.
+- **Case Board** has its own button in the top bar. **Back** is at the right end of the inventory bar.
+- With 15 minutes or less left (`revealMinutes`), every clickable object and door is outlined.
+
 ## Three versions
 `data/variants.js` holds three versions of the round (different login codes, message words and lock codes; same places and story), so neighbouring teams cannot copy each other. The login code picks the version and the game shows "Pack n" under the player's name. Print the matching Decoder pack from `docs/decoder_sheets.html?pack=n`. Codes for each version are in `docs/FACILITATOR.md`.
 

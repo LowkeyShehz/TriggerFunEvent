@@ -30,11 +30,12 @@
       <div class="who"><span id="whoCall"></span><small id="whoRole"></small></div>
       <div class="timer" id="timer">00:00</div>
       <div class="tools">
-        <button class="btn" id="btnBack" title="Go back to the previous picture (Backspace)" disabled>&#9664; Back</button>
         <button class="btn" id="btnMap">Map</button>
         <button class="btn" id="btnInv">Evidence <span id="invCount" class="badge">0</span></button>
+        <button class="btn" id="btnCase" title="Put the 7 pieces together">Case Board</button>
         <button class="btn" id="btnNotes">Notes</button>
         <button class="btn" id="btnScan" title="Briefly highlight what you can click (costs time)">Scan</button>
+        <button class="btn" id="btnHint" title="Tells you what to look for next (costs 2 minutes)">Hint <span id="hintCount" class="badge hidden">0</span></button>
         <button class="btn ghost" id="btnRestart" title="Start again from the beginning">Restart</button>
       </div>
     </header>
@@ -55,7 +56,10 @@
       <div id="stepInfo"></div>
       <div id="devPanel" class="hidden"></div>
     </main>
-    <footer id="invbar" title="Inventory"></footer>
+    <footer id="invbar">
+      <div id="invSlots" title="Inventory"></div>
+      <button class="btn" id="btnBack" title="Go back to the previous picture (Backspace)" disabled>&#9664; Back</button>
+    </footer>
   </section>
 
   <!-- OVERLAY / MODAL -->
@@ -70,6 +74,7 @@
 <script src="data/flow.js"></script>
 <script src="data/gear.js"></script>
 <script src="data/variants.js"></script>
+<script src="data/hints.js"></script>
 <script src="data/guides.js"></script>
 <script src="js/engine.js"></script>
 </body>

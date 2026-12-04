@@ -11,6 +11,8 @@ window.WORLD = {
   subtitle: 'Round 1 · The Breach',
   roundMinutes: 45,          // countdown shown to players
   scanPenaltySeconds: 60,    // time added when a player uses "Scan" to reveal hotspots
+  hintPenaltySeconds: 120,   // time added for each Hint
+  revealMinutes: 15,         // with this many minutes (or fewer) left, everything clickable is outlined
   titleImage: 'assets/img/oustide/overall1.webp',   // optional background on the login screen
 
   // ---- Players (each team: 2 people at PCs, 1 on paper) ----

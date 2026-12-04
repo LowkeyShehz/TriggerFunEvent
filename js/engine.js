@@ -68,7 +68,7 @@
   function entryIdx(z) { var k = z.folder && F.entries[z.folder]; return k && KEYS[k] && KEYS[k].zone === z.id ? KEYS[k].idx : 0; }
 
   // ---------- state ----------
-  function fresh() { return { role: null, t0: null, penalty: 0, zone: W.start.zone, idx: W.start.index, visited: {}, unlocked: {}, found: {}, notes: '', routeDecoded: false, attempts: 0, done: null, trail: [], guides: {}, caseFails: 0, sightings: {} }; }
+  function fresh() { return { role: null, t0: null, penalty: 0, zone: W.start.zone, idx: W.start.index, visited: {}, unlocked: {}, found: {}, notes: '', routeDecoded: false, attempts: 0, done: null, trail: [], guides: {}, caseFails: 0, sightings: {}, hints: 0, hintLog: [], scans: 0 }; }
   var S = fresh();
   function load() { try { var r = localStorage.getItem(KEY); if (r) S = Object.assign(fresh(), JSON.parse(r)); } catch (e) {} }
   function save() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
@@ -92,6 +92,18 @@
     var left = W.roundMinutes * 60 - elapsed();
     el.textContent = fmt(left);
     el.className = 'timer' + (left < 0 ? ' over' : left < 300 ? ' warn' : '');
+    var rv = revealAll();
+    if (rv !== tick.rv) {
+      tick.rv = rv;
+      if ($('hotspots') && !$('screen-game').classList.contains('hidden')) renderHotspots();
+      if (rv && !S.revealShown) { S.revealShown = true; save(); toast((W.revealMinutes || 15) + ' minutes left: everything you can click is now outlined.'); }
+    }
+  }
+  // With little time left, every object and door is outlined.
+  function revealAll() { return !!(S && S.role && !S.done && W.revealMinutes && W.roundMinutes * 60 - elapsed() <= W.revealMinutes * 60); }
+  function toast(msg) {
+    var t = $('toast'); if (!t) { t = document.createElement('div'); t.id = 'toast'; document.body.appendChild(t); }
+    t.textContent = msg; t.className = 'show'; clearTimeout(toast.tm); toast.tm = setTimeout(function () { t.className = ''; }, 6000);
   }
   setInterval(tick, 500);
 
@@ -139,7 +151,7 @@
     $('whoCall').textContent = p.call; $('whoRole').textContent = p.role + (VARS.length ? ' · Pack ' + (S.v || 1) : '');
     if (DEV && !setupDev.done) { setupDev(); setupDev.done = true; }
     S.visited[S.zone] = true;
-    go(S.zone, S.idx, true); tick(); refreshBadge();
+    go(S.zone, S.idx, true); tick(); refreshBadge(); hintBadge();
     if (showBrief) modal('<span class="tag">Briefing · ' + esc(p.call) + '</span><h2>' + esc(p.role) + '</h2><p>' + esc(p.briefing) +
       '</p><p class="muted">Click things in the photos to investigate. Click doors to walk through them, use Back to return to the previous picture, and use the Map to jump between areas. The clock is already running.</p><div class="actions"><button class="btn primary" data-close>Start</button></div>', wireClose);
   }
@@ -232,6 +244,7 @@
       if (!visibleHS(h) && !DEV_OUTLINE) return;
       var d = document.createElement('div'); d.className = 'hs';
       if (S.found[h.id]) d.style.opacity = '.55';
+      if (revealAll() && visibleHS(h)) d.classList.add('reveal');
       place(d, h);
       if (DEV_OUTLINE) { d.classList.add('dev'); d.setAttribute('data-dev', (h.type || '') + (h.n ? ' #' + h.n : '') + (h.for ? ' ' + h.for : '')); }
       d.onclick = function (e) { e.stopPropagation(); if (visibleHS(h)) openHS(h); };
@@ -241,6 +254,7 @@
       if (!l.to) return;
       var d = document.createElement('div'); d.className = 'hs go';
       place(d, l); d.title = l.label || '';
+      if (revealAll()) d.classList.add('reveal');
       if (DEV_OUTLINE) { d.classList.add('dev'); d.setAttribute('data-dev', 'link ' + (l.label || '')); }
       d.onclick = function (e) { e.stopPropagation(); goKey(l.to); };
       box.appendChild(d);
@@ -306,7 +320,7 @@
       .sort(function (a, b) { return a.t - b.t; });
   }
   function renderInv() {
-    var bar = $('invbar'); if (!bar) return;
+    var bar = $('invSlots'); if (!bar) return;
     var list = invList(), html = '';
     for (var i = 0; i < INV_SLOTS; i++) {
       var f = list[i];
@@ -369,6 +383,30 @@
     html += '<div class="actions"><button class="btn primary" id="openCase">Case Board</button>' + closeBtn() + '</div>';
     modal(html, function (m) { wireClose(m); $('openCase').onclick = openCase; });
   };
+  $('btnCase').onclick = function () { openCase(); };
+
+  // ---------- hints (data/hints.js) ----------
+  function hintDone(t) {
+    var p = t.split(':'), kind = p[0], v = p.slice(1).join(':');
+    if (kind === 'piece') return Object.keys(S.found).some(function (k) { return S.found[k].type === 'piece' && S.found[k].n === +v; });
+    if (kind === 'gear') return !!S.found[v];
+    if (kind === 'note') return ITEMS.filter(function (h) { return h.type === 'clue' && h.key === v && visibleHS(h); }).every(function (h) { return S.found[h.id]; });
+    if (kind === 'step') return v === 'case' ? !!S.routeDecoded : !!S.done;
+    return true;
+  }
+  function nextHint() { return ((window.HINTS || {})[S.role] || []).filter(function (h) { return !hintDone(h.target); })[0]; }
+  function hintBadge() { var b = $('hintCount'); if (!b) return; b.textContent = S.hints || 0; b.classList.toggle('hidden', !S.hints); }
+  $('btnHint').onclick = function () {
+    var pen = W.hintPenaltySeconds || 120, h = nextHint();
+    if (!h) return modal('<span class="tag">Hint</span><h2>Nothing left to find</h2><p>You have everything you need. Head for the Server Room.</p><div class="actions">' + closeBtn('OK') + '</div>', wireClose);
+    modal('<span class="tag">Hint</span><h2>Get a hint?</h2><p>Tells you what to look for next. Costs <b>' + Math.round(pen / 60) + ' minutes</b> on the clock and is counted on your final result.</p><p class="muted">Hints used so far: ' + (S.hints || 0) + '</p><div class="actions"><button class="btn primary" id="doHint">Hint (+' + Math.round(pen / 60) + ' min)</button>' + closeBtn('Cancel') + '</div>', function (m) {
+      wireClose(m); $('doHint').onclick = function () {
+        S.hints = (S.hints || 0) + 1; S.penalty += pen; S.hintLog = S.hintLog || []; S.hintLog.push({ t: elapsed(), text: h.text }); save(); tick(); hintBadge();
+        modal('<span class="tag">Hint ' + S.hints + '</span><h2>Look here next</h2><p>' + esc(h.text) + '</p><p class="muted">Saved in your Notes.</p><div class="actions">' + closeBtn('OK') + '</div>', wireClose);
+      };
+    });
+  };
+
   $('btnNotes').onclick = function () {
     var met = (G.guides || []).filter(function (g) { return S.guides[g.id]; }), muted = '';
     if (met.length) {
@@ -376,6 +414,7 @@
       met.forEach(function (g) { var c = cast(g.who); muted += '<div class="ev guide-ev"><img src="' + guideImg(g.who) + '" alt=""><div><b>' + esc(c.name) + '</b> <small>' + esc(c.tag) + '</small><div class="muted">' + esc(guideText(g)) + '</div></div></div>'; });
       muted += '</div>';
     }
+    if ((S.hintLog || []).length) muted += '<h3 class="muted-h">Hints used (' + S.hintLog.length + ')</h3><div class="evlist">' + S.hintLog.map(function (x, i) { return '<div class="ev"><small>HINT ' + (i + 1) + '</small><div class="muted">' + esc(x.text) + '</div></div>'; }).join('') + '</div>';
     modal('<span class="tag">Notes</span><h2>Your notes</h2><textarea class="field" id="notesTa" placeholder="Write anything you want to tell your Decoder..."></textarea>' + muted + '<div class="actions">' + closeBtn('Done') + '</div>', function (m) {
       var ta = $('notesTa'); ta.value = S.notes || ''; ta.oninput = function () { S.notes = ta.value; save(); }; wireClose(m);
     });
@@ -384,7 +423,7 @@
     var pen = W.scanPenaltySeconds;
     modal('<span class="tag">Scan</span><h2>Reveal clickable spots?</h2><p>Highlights what you can click in the current photo for a few seconds. Costs <b>' + pen + ' seconds</b> on the clock.</p><div class="actions"><button class="btn primary" id="doScan">Scan (+' + pen + 's)</button>' + closeBtn('Cancel') + '</div>', function (m) {
       wireClose(m); $('doScan').onclick = function () {
-        S.penalty += pen; save(); closeModal(); tick();
+        S.penalty += pen; S.scans = (S.scans || 0) + 1; save(); closeModal(); tick();
         Array.prototype.forEach.call($('hotspots').querySelectorAll('.hs'), function (d) { d.classList.add('scan'); });
         setTimeout(function () { Array.prototype.forEach.call($('hotspots').querySelectorAll('.hs'), function (d) { d.classList.remove('scan'); }); }, 3500);
       };
@@ -475,11 +514,11 @@
   function endRound() {
     if (S.done) return;
     var e = elapsed(), mm = Math.floor(e / 60), ss = e % 60;
-    var tok = 'TRG-' + S.role + (S.v || 1) + '-' + (mm < 10 ? '0' : '') + mm + (ss < 10 ? '0' : '') + ss + '-' + T.hash('end|' + S.role + '|' + e).slice(0, 4).toUpperCase();
+    var hn = S.hints || 0, tok = 'TRG-' + S.role + (S.v || 1) + '-' + (mm < 10 ? '0' : '') + mm + (ss < 10 ? '0' : '') + ss + '-H' + hn + '-' + T.hash('end|' + S.role + '|' + e + '|' + hn).slice(0, 4).toUpperCase();
     S.done = { elapsed: e, token: tok }; save(); tick(); clearInterval(breachTimer);
     $('breachBar').style.width = '99%'; $('breachSub').textContent = 'Exporting student records... 99%';
     modalLocked = true;
-    modal('<span class="tag" style="color:#ff4d5e">Round 1 complete</span><h2>You found the server room. It is too late to stop the export.</h2><p>The data is leaving the building. Whoever did this wanted you to find the room, but they were already there.</p>' + finaleHtml() + '<p>Your time: <b>' + fmt(e) + '</b>' + (S.penalty ? ' (includes ' + S.penalty + 's of scan penalties)' : '') + '</p><p>Show this code to the organisers:</p><input class="field" readonly value="' + esc(tok) + '" onclick="this.select()"><div class="actions"><button class="btn" id="endRestart">Restart</button><button class="btn" id="viewBack">Look around</button></div>', function () {
+    modal('<span class="tag" style="color:#ff4d5e">Round 1 complete</span><h2>You found the server room. It is too late to stop the export.</h2><p>The data is leaving the building. Whoever did this wanted you to find the room, but they were already there.</p>' + finaleHtml() + '<p>Your time: <b>' + fmt(e) + '</b>' + (S.penalty ? ' (includes ' + fmt(S.penalty) + ' of penalties)' : '') + '</p><table class="result"><tr><td>Hints used</td><td><b>' + (S.hints || 0) + '</b></td><td>+' + fmt((S.hints || 0) * (W.hintPenaltySeconds || 120)) + '</td></tr><tr><td>Scans used</td><td><b>' + (S.scans || 0) + '</b></td><td>+' + fmt((S.scans || 0) * W.scanPenaltySeconds) + '</td></tr></table><p><p>Show this code to the organisers:</p><input class="field" readonly value="' + esc(tok) + '" onclick="this.select()"><div class="actions"><button class="btn" id="endRestart">Restart</button><button class="btn" id="viewBack">Look around</button></div>', function () {
       $('viewBack').onclick = function () { modalLocked = false; closeModal(); };
       $('endRestart').onclick = askRestart;
     });
