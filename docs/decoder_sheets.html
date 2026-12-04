@@ -38,6 +38,7 @@
   .scopegrid tr > *:nth-child(6n+2) { border-left-width: 3px; }
   .packno { display: inline-block; font: 700 12pt/1 'Courier New', monospace; border: 2px solid #111; padding: 3px 8px; margin: 0 0 0 10px; letter-spacing: .15em; vertical-align: middle; }
   .toolbar .on { background: #111; color: #fff; }
+  .big-rule li { font-size: 13pt; margin: 8px 0; }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .muted { color: #555; font-size: 10pt; }
   .toolbar { text-align: center; padding: 10px; font: 13px system-ui, sans-serif; }
@@ -95,29 +96,21 @@
 <!-- ============ SHEET 1 ============ -->
 <section class="sheet">
   <header><span>PACK {{P}} · SHEET 1</span><span>LIBRARY CABINET · 4 DIGITS</span></header>
-  <h1>The Librarian's Lock</h1>
-  <p class="sub">The librarian changed the cabinet code the night of the breach. All that is left is a page of her failed attempts, each marked by the lock's little lights.</p>
+  <h1>The Librarian's Bookmark</h1>
+  <p class="sub">The librarian locked the cabinet with a 4-digit code. Half of it is on her torn bookmark; the other half is in the note she left you below.</p>
 
-  <div class="note">
-    <b>How the lights work.</b> The code has 4 different digits (no digit repeats).<br>
-    <b>●</b> = a digit is right <b>and</b> in the right place.<br>
-    <b>○</b> = a digit is right but in the <b>wrong</b> place.<br>
-    The lights never say <i>which</i> digit they mean.
+  <div class="note"><b>Step 1.</b> Ask your agents: one of the Muted in the first-floor corridor outside the library is holding the bookmark. Copy its two digits into the boxes.
+    <div class="boxes"><span>1st</span><span>2nd</span><span>3rd</span><span>4th</span></div>
   </div>
 
-  <table style="width:70%">
-    <tr><th>Attempt</th><th>Lights</th></tr>
+  <h2>Step 2 · The librarian's note</h2>
+  <ul class="rule big-rule">
 {{S1}}
-  </table>
-
-  <p>These four attempts leave more than one possible code. The librarian tore a bookmark from her notebook with part of the real code on it. <b>Ask your agents: one of the Muted in the first-floor corridor outside the library is holding it.</b></p>
-
-  <div class="note">Bookmark (copy it here when your agent describes it):
-    <div class="boxes"><span>1</span><span>2</span><span>3</span><span>4</span></div>
-  </div>
+  </ul>
+  <p class="muted">Example of how to read it: if the bookmark said "5 _ _ _" and the note said "the 2nd digit is the 1st digit + 2", the 2nd digit would be 7.</p>
 
   <h2>Working</h2>
-  <div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+  <div class="lines"><div></div><div></div><div></div></div>
 
   <p>Code for the library cabinet:</p>
   <div class="boxes"><span></span><span></span><span></span><span></span></div>
@@ -126,38 +119,24 @@
 <!-- ============ SHEET 2 ============ -->
 <section class="sheet">
   <header><span>PACK {{P}} · SHEET 2</span><span>CSE WING DOOR · 4 DIGITS</span></header>
-  <h1>Gate Logic</h1>
-  <p class="sub">The CSE keypad was wired by second-years. Each digit of the code comes out of one logic gate. Work out each output, then read it as a binary number.</p>
+  <h1>Binary Keypad</h1>
+  <p class="sub">The CSE keypad shows its code in binary, the way computers count. Turn each row into one ordinary digit.</p>
 
-  <div class="grid2">
-    <div>
-      <h2>Truth tables</h2>
-      <table class="mono">
-        <tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>XOR</th></tr>
-        <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
-        <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
-        <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
-        <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
-      </table>
-      <p class="muted">NOT flips every bit: NOT 0 = 1, NOT 1 = 0.<br>Gates work bit by bit, column by column.</p>
-    </div>
-    <div>
-      <h2>Binary to digit</h2>
-      <table class="mono">
-        <tr><th>Bit</th><td>8</td><td>4</td><td>2</td><td>1</td></tr>
-      </table>
-      <p class="muted">Example: 0110 = 0+4+2+0 = 6</p>
-    </div>
+  <div class="note"><b>How to read binary.</b> Each row has 4 boxes worth <b>8, 4, 2, 1</b> (left to right). Add up the boxes that hold a 1.
+    <table class="mono" style="width:60%;margin-top:8px">
+      <tr><th>Worth</th><td>8</td><td>4</td><td>2</td><td>1</td><td></td></tr>
+      <tr><th>Example</th><td>0</td><td>1</td><td>1</td><td>0</td><td>= 4 + 2 = <b>6</b></td></tr>
+    </table>
   </div>
 
   <h2>The keypad</h2>
-  <table class="mono" style="font-size:13pt">
-    <tr><th style="width:14%">Digit</th><th>Gate</th><th style="width:22%">Output (4 bits)</th><th style="width:14%">Digit</th></tr>
+  <table class="mono" style="font-size:15pt">
+    <tr><th style="width:16%">Digit</th><th>8</th><th>4</th><th>2</th><th>1</th><th style="width:26%">Digit</th></tr>
 {{S2}}
   </table>
 
   <h2>Working</h2>
-  <div class="lines"><div></div><div></div><div></div><div></div></div>
+  <div class="lines"><div></div><div></div></div>
 
   <p>Code for the CSE wing door:</p>
   <div class="boxes"><span></span><span></span><span></span><span></span></div>
@@ -175,7 +154,7 @@
 {{S3}}
   </table>
 
-  <div class="note">Check with your agents: the drawing near the back staircase should match your word.</div>
+  <div class="note"><b>Word bank</b> (the answers, jumbled): {{S3BANK}}<br>Check with your agents: the drawing near the back staircase should match your word.</div>
 
   <h2>Working</h2>
   <div class="lines"><div></div><div></div><div></div></div>
@@ -194,7 +173,7 @@
   <div class="note"><b>Your agents hold the tags.</b> Alpha can find tags 1 and 2. Bravo can find tags 3 and 4. Neither of them knows what the symbols mean. You do, once you solve the key below.</div>
 
   <h2>Symbol key</h2>
-  <p>Every symbol stands for one digit (0 to 9). Different symbols are different digits.</p>
+  <p>Work out each sum: that is the symbol's digit. Then use the digits of the symbols your agents report, in tag order 1, 2, 3, 4.</p>
   <div class="eq">{{S4}}</div>
 
   <table class="mono" style="width:70%">
@@ -235,6 +214,7 @@
     <tr><th>Bit</th><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td></tr>
   </table>
 
+  <p class="muted">The scope screens are numbered 1 to 24 along the bottom, so your agents can say "high at 1, 2, 4..." instead of counting squares.</p>
   <h2>Reading the signal</h2>
   <ol class="rule">
     <li>A strobe says <i>"read now"</i>. Only where <b>CH2 is high</b> does CH1 carry data. Ignore every other division.</li>
@@ -242,6 +222,7 @@
     <li>Collect the bits left to right. You should have 16. Split them into four groups of four.</li>
     <li>Each group is one digit in binary (8 4 2 1, as on Sheet 2).</li>
   </ol>
+  <p class="muted">Example with 6 divisions: CH2 = H H L H L H and CH1 = L H H H L L. CH2 is high at 1, 2, 4, 6, so read CH1 there: L H H L → bits 0 1 1 0 → 6.</p>
 
   <div class="grid2">
     <div><p>Bits:</p><div class="lines"><div></div><div></div></div></div>
@@ -255,41 +236,41 @@
 <script>
 /* The three packs. Each must match data/variants.js (answers only in docs/FACILITATOR.md). */
 var PACKS = {
-  1: { s1: [['8327', '○ ○'], ['3291', '● ●'], ['1578', '● ○'], ['2973', '● ○']],
-       s2: [['0101', 'XOR', '0010'], ['1011', 'AND', '0111'], ['0001', 'OR', '0000'], ['NOT', '0110']],
-       s3: [['SI unit of electric charge', 7], ['Coil that resists any change in current', 8], ['Striped part that limits current, measured in ohms', 8],
-            ['Two plates that store charge, measured in farads', 9], ['The U in USB', 9], ['Rubber or glass: it will not let current through', 9],
-            ['Three-legged switch at the heart of every chip', 10]],
-       s4: ['◆ + ◆ = 12', '■ × ■ = ■ + 12', '● − ◆ = ■ − 1', '▲ × ◆ = ▲', '★ = ◆ + ■ − ●', '✚ = ● − ■'] },
-  2: { s1: [['8534', '● ● ○ ○'], ['4082', '○ ○'], ['5167', '○'], ['4706', '○']],
-       s2: [['0110', 'AND', '1011'], ['1100', 'XOR', '0100'], ['NOT', '1001'], ['0101', 'AND', '1010']],
-       s3: [['Alloy melted to join parts to a circuit board', 6], ['The I in IC: ___ circuit', 10], ['The 0 V reference point of a circuit', 6],
-            ['Universal logic gate: AND followed by NOT', 4], ['Meter that measures current, wired in series', 7], ['Diode that glows, for short', 3]],
-       s4: ['◆ + ◆ + ◆ = 9', '● × ◆ = ◆', '▲ + ■ = 15', '▲ − ■ = ●', '★ = ▲ − ◆', '✚ = ◆ × ◆ − ■'] },
-  3: { s1: [['0123', '● ●'], ['0342', '○'], ['3807', '○'], ['5431', '○ ○']],
-       s2: [['0100', 'OR', '0001'], ['NOT', '1111'], ['0110', 'XOR', '0010'], ['1101', 'AND', '1010']],
-       s3: [['Meter wired in parallel to measure potential difference', 9], ['Unit of resistance', 3], ['Light-emitting diode, for short', 3],
-            ['Three-legged switch at the heart of every chip', 10], ['Positive end of a diode', 5], ['The 0 V reference point of a circuit', 6],
-            ['Negative particle that carries current in a wire', 8]],
-       s4: ['◆ × ◆ × ◆ = 8', '● + ■ = 14', '■ − ● = ◆ + ◆', '▲ = ● + ◆', '★ = ■ − ▲ + ◆', '✚ = ■ − ◆ − ◆ − ◆'] }
+  1: { s1: ['The 2nd digit is <b>half</b> of the 1st digit.', 'The 3rd digit is the 1st digit <b>+</b> the 4th digit <b>+ 2</b>.'],
+       s2: ['0111', '0011', '0001', '1001'],
+       s3: [['SI unit of electric charge', 'COULOMB'], ['Coil that resists any change in current', 'INDUCTOR'], ['Striped part that limits current, measured in ohms', 'RESISTOR'],
+            ['Two plates that store charge, measured in farads', 'CAPACITOR'], ['The U in USB', 'UNIVERSAL'], ['Rubber or glass: it will not let current through', 'INSULATOR'],
+            ['Three-legged switch at the heart of every chip', 'TRANSISTOR']],
+       s4: ['◆ = 3 + 3', '■ = 2 × 2', '● = 10 − 1', '▲ = 5 − 5', '★ = 1 × 1', '✚ = 2 + 3'] },
+  2: { s1: ['The 1st digit is the 2nd digit <b>+ 5</b>.', 'The 3rd digit is <b>one more</b> than the 4th digit.'],
+       s2: ['0010', '1000', '0110', '0000'],
+       s3: [['Alloy melted to join parts to a circuit board', 'SOLDER'], ['The I in IC: ___ circuit', 'INTEGRATED'], ['The 0 V reference point of a circuit', 'GROUND'],
+            ['Universal logic gate: AND followed by NOT', 'NAND'], ['Meter that measures current, wired in series', 'AMMETER'], ['Diode that glows, for short', 'LED']],
+       s4: ['◆ = 1 + 2', '■ = 14 − 7', '● = 5 − 4', '▲ = 4 + 4', '★ = 10 − 5', '✚ = 1 + 1'] },
+  3: { s1: ['The 3rd digit is the 1st digit <b>+ 3</b>.', 'The 4th digit is the 2nd digit <b>+ 2</b>.'],
+       s2: ['0101', '0000', '0100', '1000'],
+       s3: [['Meter wired in parallel to measure potential difference', 'VOLTMETER'], ['Unit of resistance', 'OHM'], ['Light-emitting diode, for short', 'LED'],
+            ['Three-legged switch at the heart of every chip', 'TRANSISTOR'], ['Positive end of a diode', 'ANODE'], ['The 0 V reference point of a circuit', 'GROUND'],
+            ['Negative particle that carries current in a wire', 'ELECTRON']],
+       s4: ['◆ = 1 + 1', '■ = 3 × 3', '● = 10 − 5', '▲ = 3 + 4', '★ = 2 + 2', '✚ = 6 − 3'] }
 };
 function sp(s) { return s.split('').join(' '); }
 function render(n) {
-  var P = PACKS[n], max = Math.max.apply(null, P.s3.map(function (c) { return c[1]; }));
-  var s1 = P.s1.map(function (r) { return '<tr><td class="big">' + sp(r[0]) + '</td><td class="big">' + r[1] + '</td></tr>'; }).join('\n');
+  var P = PACKS[n], max = Math.max.apply(null, P.s3.map(function (c) { return c[1].length; }));
+  var s1 = P.s1.map(function (t) { return '    <li>' + t + '</li>'; }).join('\n');
   var ord = ['1st', '2nd', '3rd', '4th'];
-  var s2 = P.s2.map(function (g, i) { return '<tr><td>' + ord[i] + '</td><td>' + (g[0] === 'NOT' ? 'NOT ' + g[1] : g[0] + ' &nbsp;' + g[1] + '&nbsp; ' + g[2]) + '</td><td class="blank"></td><td></td></tr>'; }).join('\n');
+  var s2 = P.s2.map(function (b, i) { return '<tr><td>' + ord[i] + '</td>' + b.split('').map(function (x) { return '<td>' + x + '</td>'; }).join('') + '<td class="blank"></td></tr>'; }).join('\n');
   var s3 = P.s3.map(function (c, i) {
-    var cells = '<td class="k"></td>' + new Array(c[1]).join('<td class="c"></td>');
-    return '<tr><td>' + (i + 1) + '</td><td>' + c[0] + ' (' + c[1] + ')</td>' + cells + (max - c[1] ? '<td colspan="' + (max - c[1] + 1) + '" style="border:none"></td>' : '<td style="border:none"></td>') + '</tr>';
+    var len = c[1].length, cells = '<td class="k"></td>' + new Array(len).join('<td class="c"></td>');
+    return '<tr><td>' + (i + 1) + '</td><td>' + c[0] + ' (' + len + ')</td>' + cells + '<td colspan="' + (max - len + 1) + '" style="border:none"></td></tr>';
   }).join('\n');
-  var html = document.getElementById('pack').textContent
-    .replace('{{S1}}', s1).replace('{{S2}}', s2).replace('{{S3}}', s3)
+  var bank = P.s3.map(function (c) { return c[1]; }).sort().join(' · ');
+  return document.getElementById('pack').textContent
+    .replace('{{S1}}', s1).replace('{{S2}}', s2).replace('{{S3}}', s3).replace('{{S3BANK}}', bank)
     .replace('{{S3BOX}}', new Array(P.s3.length + 1).join('<span></span>'))
     .replace('{{S4}}', P.s4.join('<br>'))
     .replace(/\{\{P\}\}/g, n)
     .replace('<th colspan="11">Answer</th>', '<th colspan="' + (max + 1) + '">Answer</th>');
-  return html;
 }
 function show(which) {
   var list = which === 'all' ? [1, 2, 3] : [+which];
