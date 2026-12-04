@@ -14,8 +14,8 @@
   needs: { item, text } = cannot be taken without that item. lock: { hash, title, hint } = asks for a code first.
 */
 window.GEAR = [
-  { id: 'tag1', item: 'tag1', icon: '◆', for: 'A', key: 'groundfloor_RightWing/IMG_3205.webp', x: 0.06, y: 0.08, w: 0.1, h: 0.32,
-    label: 'Cable tag 1 of 4', text: 'A plastic tag is zip-tied to the bundle of loose cables. It is stamped "1 / 4" and a single symbol: ◆. Your Decoder will know what it means (Sheet 4).' },
+  { id: 'tag1', item: 'tag1', icon: '◆', for: 'A', key: 'groundfloor_RightWing/IMG_3205.webp', x: 0.05, y: 0.0, w: 0.11, h: 0.54,
+    label: 'Cable tag 1 of 4', text: 'Among the loose cables hanging by the door, a plastic tag is zip-tied to the bundle. It is stamped "1 / 4" and a single symbol: ◆. Your Decoder will know what it means (Sheet 4).' },
   { id: 'tag2', item: 'tag2', icon: '▲', for: 'A', key: 'right up corridor/IMG_20261203_163833_00.webp', x: 0.555, y: 0.36, w: 0.06, h: 0.12,
     label: 'Cable tag 2 of 4', text: 'Taped to the cable running along the door frame: a tag stamped "2 / 4" and the symbol ▲.' },
   { id: 'tag3', item: 'tag3', icon: '●', for: 'B', key: 'groundfloor_RightWing/IMG_3218.webp', x: 0.1, y: 0.02, w: 0.26, h: 0.08,

@@ -34,7 +34,7 @@ window.GUIDES = {
       text: 'Pip holds up a shaky note: "At 02:14 my voice just... went. Others lost theirs too. Someone is copying us out of the system. They left pieces of a message around campus. Find them. And collect the cable tags: the server room will not open without them."' },
 
     { id: 'scout', who: '001', key: 'groundfloor_RightWing/IMG_20261203_163454_00.webp',
-      A: 'Scout points at the standee by the centre pillar, then up the stairs. A note: "Upstairs: books on the left, computers on the right. And check the windows in the right wing."',
+      A: 'Scout points at the standee by the centre pillar, then up the stairs. A note: "Upstairs: books on the left, computers on the right. And check the windows in the right wing." And look up where cables hang loose: the unfinished hall in this wing (boxes and chairs everywhere) has a whole bundle by its door.',
       B: 'Scout points down the right wing. A note: "Find the SEMINAR HALL sign. One notice on that board is not like the others. Upstairs: books on the left."' },
 
     { id: 'tote', who: '006', key: 'groundfloor_RightWing/IMG_3208.webp',
