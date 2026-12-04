@@ -16,8 +16,8 @@
 window.GEAR = [
   { id: 'tag1', item: 'tag1', icon: '◆', for: 'A', key: 'groundfloor_RightWing/IMG_3205.webp', x: 0.05, y: 0.0, w: 0.11, h: 0.54,
     label: 'Cable tag 1 of 4', text: 'Among the loose cables hanging by the door, a plastic tag is zip-tied to the bundle. It is stamped "1 / 4" and a single symbol: ◆. Your Decoder will know what it means (Sheet 4).' },
-  { id: 'tag2', item: 'tag2', icon: '▲', for: 'A', key: 'right up corridor/IMG_20261203_163833_00.webp', x: 0.555, y: 0.36, w: 0.06, h: 0.12,
-    label: 'Cable tag 2 of 4', text: 'Taped to the cable running along the door frame: a tag stamped "2 / 4" and the symbol ▲.' },
+  { id: 'tag2', item: 'tag2', icon: '▲', for: 'A', key: 'right up corridor side/lab3/IMG_20261202_154004.webp', x: 0.4, y: 0.435, w: 0.065, h: 0.065,
+    label: 'Cable tag 2 of 4', text: 'The network rack on the far wall hangs open, cables spilling out. One of them carries a tag stamped "2 / 4" and the symbol ▲.' },
   { id: 'tag3', item: 'tag3', icon: '●', for: 'B', key: 'groundfloor_RightWing/IMG_3218.webp', x: 0.1, y: 0.02, w: 0.26, h: 0.08,
     label: 'Cable tag 3 of 4', text: 'Up on the conduit over the stairs hangs a tag stamped "3 / 4" with the symbol ●.' },
   { id: 'tag4', item: 'tag4', icon: '■', for: 'B', key: 'right up corridor side/lab2/IMG_20261202_154107.webp', x: 0.38, y: 0.26, w: 0.07, h: 0.12,
