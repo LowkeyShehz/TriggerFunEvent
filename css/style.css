@@ -131,7 +131,7 @@ svg.map .zone.na + text{fill:#5c6b7c}
 #devPanel button:hover{border-color:var(--accent)}
 
 /* ---------- The Muted: story guides ---------- */
-#guide{position:fixed;left:18px;bottom:64px;z-index:60;display:flex;align-items:flex-end;gap:0;max-width:min(520px,92vw);
+#guide{position:fixed;left:18px;bottom:128px;z-index:60;display:flex;align-items:flex-end;gap:0;max-width:min(520px,92vw);
   animation:guideIn .45s cubic-bezier(.2,1.3,.4,1)}
 #guide>img{width:112px;flex:0 0 auto;margin-right:-10px;position:relative;z-index:1;background:#fbf8ef;border-radius:16px;padding:8px 6px;box-shadow:0 10px 30px rgba(0,0,0,.5);transform:rotate(-3deg)}
 #guide .guide-body{background:#fbf8ef;color:#1c2430;border-radius:14px 14px 14px 4px;padding:14px 16px 12px 26px;
@@ -148,3 +148,14 @@ svg.map .zone.na + text{fill:#5c6b7c}
 .finale img{width:64px}
 .cameo{position:absolute;opacity:.5;cursor:pointer;filter:grayscale(1) brightness(.6);transition:opacity .2s}
 .cameo:hover{opacity:.85}
+
+/* ---------- Inventory bar (8 boxes) ---------- */
+#invbar{flex:0 0 auto;display:flex;justify-content:center;gap:8px;padding:8px 12px;background:var(--panel);border-top:1px solid var(--line);z-index:5}
+.slot-inv{width:64px;height:60px;border-radius:10px;border:1px solid var(--line);background:var(--panel2);display:flex;flex-direction:column;
+  align-items:center;justify-content:center;gap:2px;padding:2px;overflow:hidden}
+.slot-inv.empty{border-style:dashed;background:transparent;opacity:.55}
+button.slot-inv:hover{border-color:var(--accent);box-shadow:0 0 0 2px rgba(53,208,255,.15)}
+.slot-inv .ic{font-size:24px;line-height:1}
+.slot-inv .pc{display:inline-flex;width:26px;height:26px;border-radius:6px;background:var(--accent2);color:#2a1a00;font-size:15px;align-items:center;justify-content:center}
+.slot-inv small{font-size:10px;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;white-space:nowrap;max-width:60px;overflow:hidden;text-overflow:ellipsis}
+.inv-big{font-size:28px;vertical-align:middle}

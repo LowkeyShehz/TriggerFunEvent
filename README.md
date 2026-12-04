@@ -18,6 +18,11 @@ Answers are stored as hashes. Make one with `node tools/hash.js "ANSWER"`. Plain
 ## Story guides (the Muted)
 `data/guides.js` holds the story: nine doodled students (pictures in `assets/guides/`) who pop up once at certain photos, with separate text for Alpha and Bravo, a hint after two wrong Case Board answers, and a hooded figure hidden in a few photos who appears on the end screen. Edit it by hand; keys are `folder/file` like in `flow.js`. Facilitator details are in `docs/FACILITATOR.md`.
 
+## Sealed server room, inventory and the Decoder pack
+The Case Board only puts the server room on the map. Its door needs the master keycard (found in the dark D5 store room, only with the torch from Lab 4) and a 4-digit override built from four cable tags (Alpha finds tags 1-2, Bravo 3-4). Gear lives in `data/gear.js` (hand-edited); everything picked up shows in the 8-box inventory bar under the photo.
+
+`docs/decoder_sheets.html` is the Decoder's paper: a relay log plus Sheets 1-4 (library, CSE wing, lab wing, override). Open it in a browser and print it (5 A4 pages), one copy per team. Answers are in `docs/FACILITATOR.md` only.
+
 ## Flow editor (admin only)
 Everything about *where things are* is edited visually and saved to `data/flow.js`: links between pictures, objects (the pieces), clues, the start picture, and the photos themselves.
 

@@ -31,7 +31,7 @@ window.GUIDES = {
 
   guides: [
     { id: 'pip', who: '009', key: 'oustide/IMG_20261130_170009.webp',
-      text: 'Pip holds up a shaky note: "At 02:14 my voice just... went. Others lost theirs too. Someone is copying us out of the system. They left pieces of a message around campus. Find them."' },
+      text: 'Pip holds up a shaky note: "At 02:14 my voice just... went. Others lost theirs too. Someone is copying us out of the system. They left pieces of a message around campus. Find them. And collect the cable tags: the server room will not open without them."' },
 
     { id: 'scout', who: '001', key: 'groundfloor_RightWing/IMG_20261203_163454_00.webp',
       A: 'Scout points at the standee by the centre pillar, then up the stairs. A note: "Upstairs: books on the left, computers on the right. And the canteen is on the map."',
@@ -45,10 +45,10 @@ window.GUIDES = {
       text: 'Page holds up a torn bookmark with "4 _ _ 1" scribbled on it, and taps the library door. "The cabinet code. Your Decoder has the rest (Sheet 1)."' },
 
     { id: 'volt', who: '007', key: 'groundfloor_RightWing/IMG_3218.webp',
-      text: 'Volt draws a battery, a bulb and wires going all the way round in a loop. Then points up the stairs. "The lab wing gate wants the word for this. Sheet 3."' },
+      text: 'Volt draws a battery, a bulb and wires going all the way round in a loop. Then points up the stairs. "The lab wing gate wants the word for this. Sheet 3. And grab the torch in Lab 4."' },
 
     { id: 'hum', who: '004', key: 'right up corridor/IMG_ds_lab.webp',
-      text: 'Hum taps the headphones and points at the big screen. A note: "The hum started at 02:14. From this lab... and from somewhere further down the line."' },
+      text: 'Hum taps the headphones and points at the big screen. A note: "The hum started at 02:14. From this lab... and from the dark store room off the D5 hall. Whatever they left there, you will need light to find it."' },
 
     { id: 'dash', who: '003', key: 'right_garden/IMG_20261130_163433.webp',
       A: 'Dash, out of breath, points behind the yellow sign: "Someone in a hood pinned something there. Last piece, I think."',

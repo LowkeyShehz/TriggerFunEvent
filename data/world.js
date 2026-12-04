@@ -23,7 +23,8 @@ window.WORLD = {
         'Someone is inside the college network. The intruder left physical traces around campus, ' +
         'and some of them only YOU can see. Find the evidence tags that are marked for Alpha. ' +
         'Your partner Bravo is searching elsewhere and you cannot speak to them. ' +
-        'Only your Decoder (the teammate with the paper puzzles) can pass messages between you.'
+        'Only your Decoder (the teammate with the paper puzzles) can pass messages between you. ' +
+        'The trail ends at the server room, but its door is sealed: your team will need the master keycard and a 4-digit override code.'
     },
     B: {
       hash: '21t5158zt3h',     // access code: BRAVO3
@@ -33,7 +34,8 @@ window.WORLD = {
         'Someone is inside the college network. You are the second pair of eyes on campus. ' +
         'Some evidence tags are visible only to Bravo. Your partner Alpha is searching elsewhere and you ' +
         'cannot speak to them. Only your Decoder (the teammate with the paper puzzles) can relay messages. ' +
-        'Locked rooms open with codes the Decoder will solve on paper.'
+        'Locked rooms open with codes the Decoder will solve on paper. ' +
+        'The trail ends at the server room, but its door is sealed: your team will need the master keycard and a 4-digit override code.'
     }
   },
 
@@ -76,7 +78,11 @@ window.WORLD = {
     { id: 'f1_side',       name: 'First Floor · Lab Wing',  short: 'Lab Wing',     floor: 1, folder: 'right up corridor side',   map: { x: 675, y: 86,  w: 70,  h: 205 }, requires: ['stairs'],
       lock: { hash: '26kphl9obhx', title: 'Lab wing gate', hint: 'The gate asks for a one-word passphrase. Your Decoder should have Sheet 3.' } },
     { id: 'server_room',   name: 'SERVER ROOM',             short: 'SERVER',       floor: 1, folder: 'server room',              map: { x: 585, y: 150, w: 80,  h: 60 },
-      hiddenUntil: 'routeDecoded', final: true }
+      hiddenUntil: 'routeDecoded', final: true,
+      // Sealed until the team has the keycard (data/gear.js) and the override from the four cable tags (Decoder Sheet 4).
+      lock: { hash: 'wrqinh9b8d', needs: 'keycard', title: 'Server room door',
+        noItem: 'A keycard reader blinks red next to the door. Nothing happens without the master keycard. The Muted say the intruder hid it somewhere dark.',
+        hint: 'The master keycard turns the reader green. Now it wants a 4-digit override. Alpha holds cable tags 1 and 2, Bravo holds 3 and 4; your Decoder turns the symbols into digits with Sheet 4.' } }
   ],
 
   start: { zone: 'outside', index: 0 },

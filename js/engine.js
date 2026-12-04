@@ -37,10 +37,13 @@
 
   // The admin flow can set the starting picture and an entry picture per area.
   // Objects (pieces) and clues. The admin editor stores them in flow.js as rectangles; older setups use world.js circles.
-  var ITEMS = Array.isArray(F.items) ? F.items.slice() : (W.hotspots || []).filter(function (h) { return h.type === 'piece' || h.type === 'clue'; }).map(function (h) {
+  var ITEMS0 = Array.isArray(F.items) ? F.items.slice() : (W.hotspots || []).filter(function (h) { return h.type === 'piece' || h.type === 'clue'; }).map(function (h) {
     var z = Z[h.zone], nd = z && z.nodes.filter(function (n) { return n.file === h.file; })[0];
     return Object.assign({}, h, { id: h.zone + '|' + h.file + '|' + h.x + '|' + h.y, key: nd ? nd.key : '' });
   });
+  // Gear (data/gear.js): torch, keycard, cable tags. Kept in the inventory bar.
+  var ITEMS = ITEMS0.concat((window.GEAR || []).map(function (g) { return Object.assign({ type: 'item' }, g); }));
+  function hasItem(id) { return Object.keys(S.found).some(function (k) { return S.found[k].item === id; }); }
   if (F.start && KEYS[F.start]) W.start = { zone: KEYS[F.start].zone, index: KEYS[F.start].idx };
   function entryIdx(z) { var k = z.folder && F.entries[z.folder]; return k && KEYS[k] && KEYS[k].zone === z.id ? KEYS[k].idx : 0; }
 
@@ -244,15 +247,43 @@
 
   function openHS(h) {
     var key = h.id, first = !S.found[key];
-    if (first) { S.found[key] = { type: h.type, n: h.n || null, word: h.word || null, label: h.label, text: h.text, t: elapsed() }; save(); refreshBadge(); }
-    var piece = h.type === 'piece';
-    modal('<span class="tag">' + (piece ? 'Evidence ' + h.n + ' / ' + W.piecesTotal : 'Note') + '</span><h2>' + esc(h.label) + '</h2><p>' + esc(h.text) + '</p>' +
-      (piece ? '<p class="muted">Saved to your Evidence. Your Decoder needs to know what you found.</p>' : '') +
+    if (first && h.needs && h.needs.item && !hasItem(h.needs.item)) {
+      return modal('<span class="tag">Too dark</span><h2>You cannot see anything</h2><p>' + esc(h.needs.text || 'You need something first.') + '</p><div class="actions">' + closeBtn('OK') + '</div>', wireClose);
+    }
+    if (first) { S.found[key] = { type: h.type, n: h.n || null, word: h.word || null, label: h.label, text: h.text, item: h.item || null, icon: h.icon || null, t: elapsed() }; save(); refreshBadge(); }
+    var piece = h.type === 'piece', item = h.type === 'item';
+    modal('<span class="tag">' + (piece ? 'Evidence ' + h.n + ' / ' + W.piecesTotal : item ? 'Item' : 'Note') + '</span><h2>' + (item ? '<span class="inv-big">' + esc(h.icon || '') + '</span> ' : '') + esc(h.label) + '</h2><p>' + esc(h.text) + '</p>' +
+      (piece ? '<p class="muted">Saved to your Evidence. Your Decoder needs to know what you found.</p>' : item ? '<p class="muted">Added to your inventory.</p>' : '') +
       '<div class="actions">' + closeBtn('OK') + '</div>', wireClose);
     renderHotspots();
   }
   function refreshBadge() {
     var c = Object.keys(S.found).length; $('invCount').textContent = c;
+    renderInv();
+  }
+  // Inventory bar: 8 boxes for what the player has picked up (pieces and gear; notes stay in Notes).
+  var INV_SLOTS = 8;
+  function invList() {
+    return Object.keys(S.found).map(function (k) { return S.found[k]; }).filter(function (f) { return f.type !== 'clue'; })
+      .sort(function (a, b) { return a.t - b.t; });
+  }
+  function renderInv() {
+    var bar = $('invbar'); if (!bar) return;
+    var list = invList(), html = '';
+    for (var i = 0; i < INV_SLOTS; i++) {
+      var f = list[i];
+      if (!f) { html += '<div class="slot-inv empty"></div>'; continue; }
+      var icon = f.type === 'piece' ? '<b class="pc">' + f.n + '</b>' : esc(f.icon || '?');
+      var cap = f.type === 'piece' ? f.word : f.label.replace(/^Cable tag (\d) of 4$/, 'Tag $1').replace(/^Master keycard$/, 'Keycard');
+      html += '<button class="slot-inv" data-i="' + i + '" title="' + esc(f.label) + '"><span class="ic">' + icon + '</span><small>' + esc(cap) + '</small></button>';
+    }
+    bar.innerHTML = html;
+    Array.prototype.forEach.call(bar.querySelectorAll('[data-i]'), function (b) {
+      b.onclick = function () {
+        var f = list[+b.getAttribute('data-i')];
+        modal('<span class="tag">' + (f.type === 'piece' ? 'Evidence ' + f.n + ' / ' + W.piecesTotal : 'Item') + '</span><h2>' + (f.icon ? '<span class="inv-big">' + esc(f.icon) + '</span> ' : '') + esc(f.label) + '</h2><p>' + esc(f.text) + '</p><div class="actions">' + closeBtn('OK') + '</div>', wireClose);
+      };
+    });
   }
 
   // ---------- the Muted (story guides, data/guides.js) ----------
@@ -293,7 +324,7 @@
     else {
       html += '<div class="evlist">';
       keys.map(function (k) { return S.found[k]; }).sort(function (a, b) { return (a.n || 99) - (b.n || 99) || a.t - b.t; }).forEach(function (f) {
-        html += '<div class="ev"><small>' + (f.type === 'piece' ? 'PIECE ' + f.n + ' / ' + W.piecesTotal + ' · ' + esc(f.word) : 'NOTE') + '</small><div><b>' + esc(f.label) + '</b></div><div class="muted">' + esc(f.text) + '</div></div>';
+        html += '<div class="ev"><small>' + (f.type === 'piece' ? 'PIECE ' + f.n + ' / ' + W.piecesTotal + ' · ' + esc(f.word) : f.type === 'item' ? 'ITEM ' + esc(f.icon || '') : 'NOTE') + '</small><div><b>' + esc(f.label) + '</b></div><div class="muted">' + esc(f.text) + '</div></div>';
       });
       html += '</div>';
     }
@@ -328,7 +359,7 @@
     var html = '<span class="tag">Case Board</span><h2>The seven pieces</h2><div class="slots">';
     for (var i = 1; i <= W.piecesTotal; i++) html += '<div class="slot' + (have[i] ? ' have' : '') + '"><b>PIECE ' + i + '</b><span>' + (have[i] ? esc(have[i]) : '?') + '</span></div>';
     html += '</div><p class="muted">You only hold some of the pieces. Your partner has the rest, and only your Decoder can pass them on. ' + esc(W.caseHint) + '</p>';
-    if (S.routeDecoded) html += '<p class="msg good">Route decoded. The SERVER ROOM is now on your map.</p>';
+    if (S.routeDecoded) html += '<p class="msg good">Route decoded. The SERVER ROOM is now on your map (first floor), but its door is sealed. You need the master keycard and the 4-digit override from your team\'s cable tags.</p>';
     else html += '<input class="field" id="caseIn" placeholder="TYPE THE FULL MESSAGE" spellcheck="false"><div class="msg" id="caseMsg"></div>';
     html += '<div class="actions">' + (S.routeDecoded ? '' : '<button class="btn primary" id="caseGo">Decode</button>') + closeBtn() + '</div>';
     modal(html, function (m) {
@@ -379,6 +410,9 @@
     closeModal(); go(zid, entryIdx(z));
   }
   function openLock(z, idx) {
+    if (z.lock.needs && !hasItem(z.lock.needs)) {
+      return modal('<span class="tag">Locked</span><h2>' + esc(z.lock.title) + '</h2><p>' + esc(z.lock.noItem || 'You need something to open this.') + '</p><div class="actions">' + closeBtn('Back') + '</div>', wireClose);
+    }
     modal('<span class="tag">Locked</span><h2>' + esc(z.lock.title) + '</h2><p>' + esc(z.lock.hint) + '</p><input class="field" id="lockIn" placeholder="CODE" spellcheck="false" autocomplete="off"><div class="msg" id="lockMsg"></div><div class="actions"><button class="btn primary" id="lockGo">Unlock</button>' + closeBtn('Back') + '</div>', function (m) {
       wireClose(m); var inp = $('lockIn'); inp.focus();
       var tryIt = function () {

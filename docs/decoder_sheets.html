@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>TRIGGER Round 1 · Decoder pack</title>
+<style>
+  @page { size: A4; margin: 14mm; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #ddd; font: 11.5pt/1.45 Georgia, 'Times New Roman', serif; color: #111; }
+  .sheet { width: 210mm; min-height: 297mm; margin: 10mm auto; padding: 14mm 16mm; background: #fffdf7; box-shadow: 0 2px 10px rgba(0,0,0,.25); position: relative; }
+  @media print { body { background: none; font-size: 10.5pt; } h2 { margin: 11px 0 5px; } .sheet { margin: 0; box-shadow: none; width: auto; min-height: 0; padding: 0; page-break-after: always; } .noprint { display: none; } }
+  header { display: flex; justify-content: space-between; align-items: baseline; border-bottom: 2px solid #111; padding-bottom: 4px; margin-bottom: 10px; font: 700 10pt/1 'Courier New', monospace; letter-spacing: .12em; }
+  h1 { font: 700 22pt/1.1 'Courier New', monospace; margin: 6px 0 2px; letter-spacing: .04em; }
+  h2 { font: 700 13pt/1.2 'Courier New', monospace; margin: 16px 0 6px; text-transform: uppercase; letter-spacing: .06em; }
+  .sub { font-style: italic; color: #444; margin: 0 0 10px; }
+  .stamp { position: absolute; top: 25mm; right: 18mm; border: 3px solid #b3261e; color: #b3261e; font: 700 11pt/1 'Courier New', monospace; padding: 5px 9px; transform: rotate(6deg); letter-spacing: .1em; }
+  @media print { .stamp { top: 6mm; right: 2mm; } .sheet:last-of-type { page-break-after: auto; } }
+  table { border-collapse: collapse; width: 100%; margin: 6px 0; }
+  th, td { border: 1.5px solid #111; padding: 6px 8px; text-align: left; vertical-align: middle; }
+  th { font: 700 9.5pt/1.2 'Courier New', monospace; background: #eee8d8; text-transform: uppercase; }
+  td.blank { height: 27px; }
+  .mono { font-family: 'Courier New', monospace; }
+  .big { font: 700 20pt/1 'Courier New', monospace; letter-spacing: .25em; }
+  .boxes { display: flex; gap: 8px; margin: 8px 0; }
+  .boxes span { width: 46px; height: 52px; border: 2px solid #111; display: inline-flex; align-items: flex-end; justify-content: center; font: 8pt 'Courier New', monospace; color: #888; padding-bottom: 2px; }
+  .note { border: 1.5px dashed #555; padding: 8px 10px; margin: 10px 0; background: #fbf6e6; }
+  .rule li { margin: 3px 0; }
+  .lines div { border-bottom: 1px solid #999; height: 26px; }
+  .acro td { height: 34px; }
+  .acro td.k { background: #f1e4b8; width: 34px; text-align: center; font-weight: 700; }
+  .acro td.c { width: 34px; }
+  .sym { font-size: 18pt; line-height: 1; }
+  .eq { font: 15pt/1.9 'Courier New', monospace; }
+  .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .muted { color: #555; font-size: 10pt; }
+  .toolbar { text-align: center; padding: 10px; font: 13px system-ui, sans-serif; }
+  .toolbar button { font: inherit; padding: 6px 14px; }
+</style>
+</head>
+<body>
+
+<div class="toolbar noprint">Decoder pack: one A4 page per sheet. Print one copy per team. <button onclick="window.print()">Print</button></div>
+
+<!-- ============ COVER + RELAY LOG ============ -->
+<section class="sheet">
+  <header><span>TRIGGER · ROUND 1</span><span>DECODER PACK</span></header>
+  <div class="stamp">DECODER ONLY</div>
+  <h1>The Muted Files</h1>
+  <p class="sub">At 02:14 someone started copying student records out of the college network. Your two field agents are on campus. They cannot see each other and cannot talk to each other. You are the only line between them.</p>
+
+  <h2>Your job</h2>
+  <ul class="rule">
+    <li><b>Relay.</b> Alpha and Bravo each see different things. Carry words, symbols and codes between them. Write everything down on this page.</li>
+    <li><b>Decode.</b> Locked doors in the game ask for codes. The puzzles for those codes are on Sheets 1 to 4. Some puzzles also need a detail only one of your agents can see.</li>
+    <li><b>Put it together.</b> The 7 message pieces, read in order, tell your agents where to go. Either agent types the full message on their Case Board.</li>
+    <li><b>Open the server room.</b> The door needs the master keycard and a 4-digit override built from the four cable tags (Sheet 4).</li>
+  </ul>
+
+  <h2>Relay log: message pieces</h2>
+  <table>
+    <tr><th style="width:12%">Piece</th><th style="width:22%">Found by</th><th style="width:40%">Word</th><th>Where</th></tr>
+    <tr><td class="mono">1 / 7</td><td class="blank"></td><td></td><td></td></tr>
+    <tr><td class="mono">2 / 7</td><td class="blank"></td><td></td><td></td></tr>
+    <tr><td class="mono">3 / 7</td><td class="blank"></td><td></td><td></td></tr>
+    <tr><td class="mono">4 / 7</td><td class="blank"></td><td></td><td></td></tr>
+    <tr><td class="mono">5 / 7</td><td class="blank"></td><td></td><td></td></tr>
+    <tr><td class="mono">6 / 7</td><td class="blank"></td><td></td><td></td></tr>
+    <tr><td class="mono">7 / 7</td><td class="blank"></td><td></td><td></td></tr>
+  </table>
+  <p class="muted">Full message (pieces 1 to 7):</p>
+  <div class="lines"><div></div></div>
+
+  <h2>Lock tracker</h2>
+  <table>
+    <tr><th style="width:30%">Lock</th><th style="width:14%">Sheet</th><th style="width:28%">Code</th><th>Told to</th></tr>
+    <tr><td>Library cabinet</td><td class="mono">1</td><td class="blank"></td><td>Alpha ☐ &nbsp; Bravo ☐</td></tr>
+    <tr><td>CSE wing door</td><td class="mono">2</td><td class="blank"></td><td>Alpha ☐ &nbsp; Bravo ☐</td></tr>
+    <tr><td>Lab wing gate</td><td class="mono">3</td><td class="blank"></td><td>Alpha ☐ &nbsp; Bravo ☐</td></tr>
+    <tr><td>Server room override</td><td class="mono">4</td><td class="blank"></td><td>Alpha ☐ &nbsp; Bravo ☐</td></tr>
+  </table>
+
+  <h2>Notes</h2>
+  <div class="lines"><div></div><div></div></div>
+</section>
+
+<!-- ============ SHEET 1 ============ -->
+<section class="sheet">
+  <header><span>SHEET 1</span><span>LIBRARY CABINET · 4 DIGITS</span></header>
+  <h1>The Librarian's Lock</h1>
+  <p class="sub">The librarian changed the cabinet code the night of the breach. All that is left is a page of her failed attempts, each marked by the lock's little lights.</p>
+
+  <div class="note">
+    <b>How the lights work.</b> The code has 4 different digits (no digit repeats).<br>
+    <b>●</b> = a digit is right <b>and</b> in the right place.<br>
+    <b>○</b> = a digit is right but in the <b>wrong</b> place.<br>
+    The lights never say <i>which</i> digit they mean.
+  </div>
+
+  <table style="width:70%">
+    <tr><th>Attempt</th><th>Lights</th></tr>
+    <tr><td class="big">8 3 2 7</td><td class="big">○ ○</td></tr>
+    <tr><td class="big">3 2 9 1</td><td class="big">● ●</td></tr>
+    <tr><td class="big">1 5 7 8</td><td class="big">● ○</td></tr>
+    <tr><td class="big">2 9 7 3</td><td class="big">● ○</td></tr>
+  </table>
+
+  <p>These four attempts leave more than one possible code. The librarian tore a bookmark from her notebook with part of the real code on it. <b>Ask your agents: one of the Muted in the first-floor corridor outside the library is holding it.</b></p>
+
+  <div class="note">Bookmark (copy it here when your agent describes it):
+    <div class="boxes"><span>1</span><span>2</span><span>3</span><span>4</span></div>
+  </div>
+
+  <h2>Working</h2>
+  <div class="lines"><div></div><div></div><div></div><div></div><div></div><div></div></div>
+
+  <p>Code for the library cabinet:</p>
+  <div class="boxes"><span></span><span></span><span></span><span></span></div>
+</section>
+
+<!-- ============ SHEET 2 ============ -->
+<section class="sheet">
+  <header><span>SHEET 2</span><span>CSE WING DOOR · 4 DIGITS</span></header>
+  <h1>Gate Logic</h1>
+  <p class="sub">The CSE keypad was wired by second-years. Each digit of the code comes out of one logic gate. Work out each output, then read it as a binary number.</p>
+
+  <div class="grid2">
+    <div>
+      <h2>Truth tables</h2>
+      <table class="mono">
+        <tr><th>A</th><th>B</th><th>AND</th><th>OR</th><th>XOR</th></tr>
+        <tr><td>0</td><td>0</td><td>0</td><td>0</td><td>0</td></tr>
+        <tr><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr>
+        <tr><td>1</td><td>0</td><td>0</td><td>1</td><td>1</td></tr>
+        <tr><td>1</td><td>1</td><td>1</td><td>1</td><td>0</td></tr>
+      </table>
+      <p class="muted">NOT flips every bit: NOT 0 = 1, NOT 1 = 0.<br>Gates work bit by bit, column by column.</p>
+    </div>
+    <div>
+      <h2>Binary to digit</h2>
+      <table class="mono">
+        <tr><th>Bit</th><td>8</td><td>4</td><td>2</td><td>1</td></tr>
+      </table>
+      <p class="muted">Example: 0110 = 0+4+2+0 = 6</p>
+    </div>
+  </div>
+
+  <h2>The keypad</h2>
+  <table class="mono" style="font-size:13pt">
+    <tr><th style="width:14%">Digit</th><th>Gate</th><th style="width:22%">Output (4 bits)</th><th style="width:14%">Digit</th></tr>
+    <tr><td>1st</td><td>0101 &nbsp;XOR&nbsp; 0010</td><td class="blank"></td><td></td></tr>
+    <tr><td>2nd</td><td>1011 &nbsp;AND&nbsp; 0111</td><td class="blank"></td><td></td></tr>
+    <tr><td>3rd</td><td>0001 &nbsp;OR&nbsp;&nbsp; 0000</td><td class="blank"></td><td></td></tr>
+    <tr><td>4th</td><td>NOT 0110</td><td class="blank"></td><td></td></tr>
+  </table>
+
+  <h2>Working</h2>
+  <div class="lines"><div></div><div></div><div></div><div></div></div>
+
+  <p>Code for the CSE wing door:</p>
+  <div class="boxes"><span></span><span></span><span></span><span></span></div>
+  <p class="muted">Both agents will need this one.</p>
+</section>
+
+<!-- ============ SHEET 3 ============ -->
+<section class="sheet">
+  <header><span>SHEET 3</span><span>LAB WING GATE · ONE WORD</span></header>
+  <h1>Lab Bench Acrostic</h1>
+  <p class="sub">The lab assistant left the passphrase as a quiz. Fill in each answer. The shaded first letters, read top to bottom, spell the passphrase. One of the Muted near the back staircase drew a picture of it for your agents: ask what it looks like.</p>
+
+  <table class="acro">
+    <tr><th style="width:5%">#</th><th>Clue</th><th colspan="11">Answer</th></tr>
+    <tr><td>1</td><td>SI unit of electric charge (7)</td><td class="k"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td colspan="4" style="border:none"></td></tr>
+    <tr><td>2</td><td>Coil that resists any change in current (8)</td><td class="k"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td colspan="3" style="border:none"></td></tr>
+    <tr><td>3</td><td>Striped part that limits current, measured in ohms (8)</td><td class="k"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td colspan="3" style="border:none"></td></tr>
+    <tr><td>4</td><td>Two plates that store charge, measured in farads (9)</td><td class="k"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td colspan="2" style="border:none"></td></tr>
+    <tr><td>5</td><td>The U in USB (9)</td><td class="k"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td colspan="2" style="border:none"></td></tr>
+    <tr><td>6</td><td>Rubber or glass: it will not let current through (9)</td><td class="k"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td colspan="2" style="border:none"></td></tr>
+    <tr><td>7</td><td>Three-legged switch at the heart of every chip (10)</td><td class="k"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td style="border:none"></td></tr>
+  </table>
+
+  <div class="note">Check with your agents: the drawing near the back staircase should match your word.</div>
+
+  <h2>Working</h2>
+  <div class="lines"><div></div><div></div><div></div></div>
+
+  <p>Passphrase for the Lab wing gate:</p>
+  <div class="boxes"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+</section>
+
+<!-- ============ SHEET 4 ============ -->
+<section class="sheet">
+  <header><span>SHEET 4</span><span>SERVER ROOM OVERRIDE · 4 DIGITS</span></header>
+  <div class="stamp">OPEN LAST</div>
+  <h1>The Cable Tags</h1>
+  <p class="sub">The intruder tagged the four cables that lead to the server room. Each tag shows a number (1 / 4 to 4 / 4) and one symbol. Read the symbols in tag order, turn each into a digit, and you have the door's override.</p>
+
+  <div class="note"><b>Your agents hold the tags.</b> Alpha can find tags 1 and 2. Bravo can find tags 3 and 4. Neither of them knows what the symbols mean. You do, once you solve the key below.</div>
+
+  <h2>Symbol key</h2>
+  <p>Every symbol stands for one digit (0 to 9). Different symbols are different digits.</p>
+  <div class="eq">
+    ◆ + ◆ = 12<br>
+    ■ × ■ = ■ + 12<br>
+    ● − ◆ = ■ − 1<br>
+    ▲ × ◆ = ▲<br>
+    ★ = ◆ + ■ − ●<br>
+    ✚ = ● − ■
+  </div>
+
+  <table class="mono" style="width:70%">
+    <tr><th>Symbol</th><td class="sym">◆</td><td class="sym">■</td><td class="sym">●</td><td class="sym">▲</td><td class="sym">★</td><td class="sym">✚</td></tr>
+    <tr><th>Digit</th><td class="blank"></td><td></td><td></td><td></td><td></td><td></td></tr>
+  </table>
+
+  <h2>The tags</h2>
+  <table>
+    <tr><th>Tag</th><th>Found by</th><th>Symbol</th><th>Digit</th></tr>
+    <tr><td class="mono">1 / 4</td><td class="blank"></td><td></td><td></td></tr>
+    <tr><td class="mono">2 / 4</td><td class="blank"></td><td></td><td></td></tr>
+    <tr><td class="mono">3 / 4</td><td class="blank"></td><td></td><td></td></tr>
+    <tr><td class="mono">4 / 4</td><td class="blank"></td><td></td><td></td></tr>
+  </table>
+
+  <p>Server room override:</p>
+  <div class="boxes"><span></span><span></span><span></span><span></span></div>
+
+  <div class="note">The override is useless without the <b>master keycard</b>. The Muted say the intruder hid it somewhere dark in the lab wing. Whoever goes in will need a light.</div>
+</section>
+
+</body>
+</html>
