@@ -12,6 +12,15 @@ window.FLOW = {
     "h": 0.157,
     "to": "oustide/IMG_20261130_165816.webp",
     "label": ""
+   },
+   {
+    "id": "lmx90z55kqhu9",
+    "x": 0.001,
+    "y": 0.932,
+    "w": 0.999,
+    "h": 0.064,
+    "to": "oustide/IMG_20261204_185623_00.webp",
+    "label": ""
    }
   ],
   "oustide/IMG_20261130_165816.webp": [
@@ -53,6 +62,15 @@ window.FLOW = {
     "w": 0.286,
     "h": 0.526,
     "to": "groundfloor_RightWing/IMG_3204.webp",
+    "label": ""
+   },
+   {
+    "id": "lmx8tifea2uz4",
+    "x": 0.237,
+    "y": 0.373,
+    "w": 0.234,
+    "h": 0.338,
+    "to": "groundfloor_RightWing/IMG_20261203_163454_01.webp",
     "label": ""
    }
   ],
@@ -411,7 +429,7 @@ window.FLOW = {
     "y": 0.449,
     "w": 0.058,
     "h": 0.06,
-    "to": "right back/IMG_20261202_153556.webp",
+    "to": "right_garden/IMG_20261130_163433.webp",
     "label": ""
    },
    {
@@ -482,7 +500,7 @@ window.FLOW = {
     "y": 0.466,
     "w": 0.127,
     "h": 0.115,
-    "to": "groundfloor_RightWing/IMG_3218.webp",
+    "to": "right back/IMG_20261202_153556.webp",
     "label": ""
    }
   ],
@@ -613,6 +631,15 @@ window.FLOW = {
     "h": 0.528,
     "to": "right up corridor side/lab4/IMG_20261202_153935.webp",
     "label": ""
+   },
+   {
+    "id": "lmx91qdnkh1y7",
+    "x": 0.32,
+    "y": 0.411,
+    "w": 0.062,
+    "h": 0.244,
+    "to": "right up corridor side/IMG_20261204_190343_00.webp",
+    "label": ""
    }
   ],
   "right up corridor side/IMG_20261202_154041.webp": [
@@ -623,6 +650,15 @@ window.FLOW = {
     "w": 0.128,
     "h": 0.753,
     "to": "right up corridor side/lab2/IMG_20261202_154107.webp",
+    "label": ""
+   },
+   {
+    "id": "lmx91p648ua99",
+    "x": 0.345,
+    "y": 0.397,
+    "w": 0.101,
+    "h": 0.255,
+    "to": "server room/IMG_20261204_185701_01.webp",
     "label": ""
    }
   ],
@@ -661,17 +697,6 @@ window.FLOW = {
     "w": 0.066,
     "h": 0.312,
     "to": "right up corridor side/IMG_20261203_164409_01.webp",
-    "label": ""
-   }
-  ],
-  "right up corridor side/IMG_d5.webp": [
-   {
-    "id": "lmx79pgjj6hk7",
-    "x": 0.415,
-    "y": 0.436,
-    "w": 0.022,
-    "h": 0.121,
-    "to": "right up corridor side/IMG_d5_store2.webp",
     "label": ""
    }
   ],
@@ -888,15 +913,172 @@ window.FLOW = {
     "label": "Further in"
    }
   ],
-  "server room/IMG_20261130_165238.webp": [
+  "groundfloor_RightWing/IMG_20261203_163454_01.webp": [
    {
-    "id": "lm7rwj8cy51c7",
-    "x": 0.5,
-    "y": 0.32,
-    "w": 0.27,
-    "h": 0.3,
-    "to": "server room/IMG_20261130_165243.webp",
-    "label": "Follow the cables"
+    "id": "lmx8tykvbyv7y",
+    "x": 0.385,
+    "y": 0.367,
+    "w": 0.09,
+    "h": 0.076,
+    "to": "center back/IMG_20261202_153427.webp",
+    "label": ""
+   },
+   {
+    "id": "lmx8u08rk8dgl",
+    "x": 0.75,
+    "y": 0.365,
+    "w": 0.061,
+    "h": 0.069,
+    "to": "right_garden/IMG_20261130_163433.webp",
+    "label": ""
+   }
+  ],
+  "oustide/IMG_20261204_185623_00.webp": [
+   {
+    "id": "lmx9101rbepvg",
+    "x": 0.409,
+    "y": 0.425,
+    "w": 0.128,
+    "h": 0.114,
+    "to": "oustide/IMG_20261204_185623_02.webp",
+    "label": ""
+   }
+  ],
+  "oustide/IMG_20261204_185623_02.webp": [
+   {
+    "id": "lmx910habnowz",
+    "x": 0.534,
+    "y": 0.461,
+    "w": 0.162,
+    "h": 0.12,
+    "to": "canteen/IMG_20261204_185855_01.webp",
+    "label": ""
+   },
+   {
+    "id": "lmx914pslkh0s",
+    "x": 0.918,
+    "y": 0.463,
+    "w": 0.082,
+    "h": 0.127,
+    "to": "canteen/IMG_20261130_170122.webp",
+    "label": ""
+   },
+   {
+    "id": "lmx917vu52vmk",
+    "x": 0.003,
+    "y": 0.444,
+    "w": 0.102,
+    "h": 0.148,
+    "to": "oustide/IMG_20261130_170009.webp",
+    "label": ""
+   }
+  ],
+  "canteen/IMG_20261204_185855_01.webp": [
+   {
+    "id": "lmx911l0dkwrj",
+    "x": 0.583,
+    "y": 0.466,
+    "w": 0.046,
+    "h": 0.148,
+    "to": "canteen/IMG_20261204_185856_00.webp",
+    "label": ""
+   }
+  ],
+  "canteen/IMG_20261204_185856_00.webp": [
+   {
+    "id": "lmx912769c01u",
+    "x": 0.535,
+    "y": 0.472,
+    "w": 0.13,
+    "h": 0.131,
+    "to": "canteen/IMG_20261130_170130.webp",
+    "label": ""
+   },
+   {
+    "id": "lmx912eu51qz7",
+    "x": 0.815,
+    "y": 0.351,
+    "w": 0.141,
+    "h": 0.395,
+    "to": "canteen/IMG_20261130_170112.webp",
+    "label": ""
+   }
+  ],
+  "canteen/IMG_20261130_170112.webp": [
+   {
+    "id": "lmx913yl4p1bi",
+    "x": 0.145,
+    "y": 0.383,
+    "w": 0.411,
+    "h": 0.163,
+    "to": "oustide/IMG_20261204_185623_02.webp",
+    "label": ""
+   }
+  ],
+  "left corridor up 2/library/IMG_20261202_154854.webp": [
+   {
+    "id": "lmx91ezlnknpu",
+    "x": 0.735,
+    "y": 0.171,
+    "w": 0.256,
+    "h": 0.297,
+    "to": "left corridor up 2/library/IMG_20261204_185734_00.webp",
+    "label": ""
+   }
+  ],
+  "left corridor up 2/reference room/IMG_20261202_154732.webp": [
+   {
+    "id": "lmx91i7oesbb9",
+    "x": 0.615,
+    "y": 0.457,
+    "w": 0.133,
+    "h": 0.087,
+    "to": "left corridor up 2/reference room/IMG_20261204_185804_01.webp",
+    "label": ""
+   }
+  ],
+  "left corridor up 2/reference room/IMG_20261204_185804_01.webp": [
+   {
+    "id": "lmx91ih7ezg17",
+    "x": 0.145,
+    "y": 0.452,
+    "w": 0.826,
+    "h": 0.197,
+    "to": "left corridor up 2/reference room/IMG_20261204_185804_00.webp",
+    "label": ""
+   }
+  ],
+  "server room/IMG_20261204_185701_01.webp": [
+   {
+    "id": "lmx91mnbgjkeo",
+    "x": 0.473,
+    "y": 0.342,
+    "w": 0.482,
+    "h": 0.565,
+    "to": "server room/IMG_20261204_185701_00.webp",
+    "label": ""
+   }
+  ],
+  "server room/IMG_20261204_185701_00.webp": [
+   {
+    "id": "lmx91mvnz2n61",
+    "x": 0.576,
+    "y": 0.069,
+    "w": 0.356,
+    "h": 0.931,
+    "to": "server room/IMG_20261204_185702_01.webp",
+    "label": ""
+   }
+  ],
+  "right up corridor side/IMG_d5.webp": [
+   {
+    "id": "lmx91s53qq3yo",
+    "x": 0.414,
+    "y": 0.434,
+    "w": 0.023,
+    "h": 0.12,
+    "to": "right up corridor side/IMG_20261204_190344_00.webp",
+    "label": ""
    }
   ]
  },
@@ -974,20 +1156,6 @@ window.FLOW = {
    "text": "Behind the yellow warning sign someone pinned a card.  PIECE 7 / 7 :  \"ROOM\"."
   },
   {
-   "id": "lmx4o3frnclqv",
-   "type": "piece",
-   "key": "left corridor up 2/library/IMG_20261202_154854.webp",
-   "x": 0.76,
-   "y": 0.3,
-   "w": 0.14,
-   "h": 0.14,
-   "n": 2,
-   "word": "THE",
-   "for": "B",
-   "label": "Paper between the books",
-   "text": "A folded paper is wedged between two books on the top shelf.  PIECE 2 / 7 :  \"THE\"."
-  },
-  {
    "id": "lmx4o3frn4e80",
    "type": "piece",
    "key": "right up corridor/IMG_ds_lab.webp",
@@ -1050,9 +1218,35 @@ window.FLOW = {
    "for": "",
    "label": "The big screen",
    "text": "The screen shows: DATA SCIENCE LABORATORY - CSE RESEARCH CENTRE.  Logs show strange traffic from this wing at 02:14."
+  },
+  {
+   "id": "lmx91fq6r43a4",
+   "x": 0.457,
+   "y": 0.431,
+   "w": 0.197,
+   "h": 0.197,
+   "type": "piece",
+   "key": "left corridor up 2/library/IMG_20261204_185734_00.webp",
+   "for": "B",
+   "label": "Paper between the books",
+   "text": "A folded paper is wedged between two books on the top shelf.  PIECE 2 / 7 :  \"THE\".",
+   "n": 2,
+   "word": "THE"
+  },
+  {
+   "id": "lmx91tkv02no7",
+   "x": 0.011,
+   "y": 0.107,
+   "w": 0.989,
+   "h": 0.701,
+   "type": "clue",
+   "key": "left corridor up 2/reference room/IMG_20261204_185804_00.webp",
+   "for": "",
+   "label": "Sticky note",
+   "text": "Nothing useful here but it's a nice view!"
   }
  ],
  "caseHash": "25ugzd74qti",
  "piecesTotal": 7,
- "savedAt": "2026-12-03T16:32:37.981Z"
+ "savedAt": "2026-12-04T14:05:22.538Z"
 };

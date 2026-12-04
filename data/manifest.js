@@ -9,7 +9,11 @@ window.MANIFEST = {
   "IMG_20261130_170125.webp",
   "IMG_20261130_170130.webp",
   "IMG_20261130_170838.webp",
-  "IMG_20261130_170844.webp"
+  "IMG_20261130_170844.webp",
+  "IMG_20261204_185855_00.webp",
+  "IMG_20261204_185855_01.webp",
+  "IMG_20261204_185856_00.webp",
+  "IMG_20261204_185856_01.webp"
  ],
  "center back": [
   "IMG_20261202_153356.webp",
@@ -60,7 +64,9 @@ window.MANIFEST = {
   "IMG_20261130_163646.webp",
   "IMG_20261130_163650.webp",
   "IMG_20261130_163703.webp",
-  "IMG_20261130_163709.webp"
+  "IMG_20261130_163709.webp",
+  "IMG_20261204_190223_00.webp",
+  "IMG_20261204_190223_01.webp"
  ],
  "front_right_side_corridor/seminar_hall1": [
   "IMG_2529.webp",
@@ -137,11 +143,15 @@ window.MANIFEST = {
   "IMG_20261202_154900.webp",
   "IMG_20261203_164306_00.webp",
   "IMG_20261203_164307_00.webp",
-  "IMG_20261203_164307_01.webp"
+  "IMG_20261203_164307_01.webp",
+  "IMG_20261204_185734_00.webp",
+  "IMG_20261204_185734_01.webp"
  ],
  "left corridor up 2/reference room": [
   "IMG_20261202_154732.webp",
-  "IMG_20261202_154740.webp"
+  "IMG_20261202_154740.webp",
+  "IMG_20261204_185804_00.webp",
+  "IMG_20261204_185804_01.webp"
  ],
  "left_garden": [
   "IMG_20261130_163031.webp",
@@ -158,7 +168,10 @@ window.MANIFEST = {
  ],
  "oustide": [
   "IMG_20261130_165816.webp",
-  "IMG_20261130_170009.webp"
+  "IMG_20261130_170009.webp",
+  "IMG_20261204_185623_00.webp",
+  "IMG_20261204_185623_01.webp",
+  "IMG_20261204_185623_02.webp"
  ],
  "right back": [
   "IMG_20261202_153520.webp",
@@ -190,6 +203,9 @@ window.MANIFEST = {
   "IMG_20261203_164409_01.webp",
   "IMG_20261203_165149_00.webp",
   "IMG_20261203_165149_01.webp",
+  "IMG_20261204_190343_00.webp",
+  "IMG_20261204_190344_00.webp",
+  "IMG_20261204_190344_01.webp",
   "IMG_d5.webp",
   "IMG_d5_store.webp",
   "IMG_d5_store2.webp"
@@ -217,6 +233,11 @@ window.MANIFEST = {
  ],
  "server room": [
   "IMG_20261130_165238.webp",
-  "IMG_20261130_165243.webp"
+  "IMG_20261130_165243.webp",
+  "IMG_20261204_185701_00.webp",
+  "IMG_20261204_185701_01.webp",
+  "IMG_20261204_185701_02.webp",
+  "IMG_20261204_185702_00.webp",
+  "IMG_20261204_185702_01.webp"
  ]
 };
