@@ -260,7 +260,10 @@
   function goKey(key) {
     var t = KEYS[key]; if (!t) return;
     var z = Z[t.zone], st = zoneState(z);
-    if (st === 'hidden') return;              // e.g. server room before the route is decoded
+    if (st === 'hidden') {                     // e.g. server room before the route is decoded
+      if (z.hiddenText) modal('<span class="tag">Sealed</span><h2>' + esc(z.hiddenTitle || 'You cannot go in') + '</h2><p>' + esc(z.hiddenText) + '</p><div class="actions">' + closeBtn('Back') + '</div>', wireClose);
+      return;
+    }
     if (st === 'na') return travel(t.zone);   // explains what is needed
     if (st === 'locked') return openLock(z, t.idx);
     go(t.zone, t.idx);

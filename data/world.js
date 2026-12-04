@@ -79,6 +79,8 @@ window.WORLD = {
       lock: { hash: '26kphl9obhx', title: 'Lab wing gate', hint: 'The gate asks for a one-word passphrase. Your Decoder should have Sheet 3.' } },
     { id: 'server_room',   name: 'SERVER ROOM',             short: 'SERVER',       floor: 1, folder: 'server room',              map: { x: 585, y: 150, w: 80,  h: 60 },
       hiddenUntil: 'routeDecoded', final: true,
+      hiddenTitle: 'A sealed door',
+      hiddenText: 'A heavy door with a dead keycard reader. Cables run under it, but nothing tells you what is inside. Put the 7 message pieces together on the Case Board first: the message will tell you where this leads.',
       // Sealed until the team has the keycard (data/gear.js) and the override from the four cable tags (Decoder Sheet 4).
       lock: { hash: 'wrqinh9b8d', needs: 'keycard', title: 'Server room door',
         noItem: 'A keycard reader blinks red next to the door. Nothing happens without the master keycard. The Muted say the intruder hid it somewhere dark.',
