@@ -23,11 +23,11 @@ window.GEAR = [
   { id: 'tag4', item: 'tag4', icon: '■', for: 'B', key: 'right up corridor side/lab2/IMG_20261202_154107.webp', x: 0.38, y: 0.26, w: 0.07, h: 0.12,
     label: 'Cable tag 4 of 4', text: 'A cable hangs loose from the lab ceiling. Its tag reads "4 / 4" and shows the symbol ■.' },
   // The scope puzzle (electronics lab, Main Hall right wing). Alpha sees CH1 (DATA), Bravo sees CH2 (STROBE).
-  // The Decoder lines them up on Sheet 5: read DATA where STROBE is high -> 4-digit code for the bench cupboard.
+  // The Decoder lines them up on Sheet 5: pulse counts of the windows where STROBE is high -> 4-digit code for the bench cupboard.
   { id: 'scope1', type: 'clue', for: 'A', key: 'groundfloor_RightWing/IMG_3213.webp', x: 0.525, y: 0.575, w: 0.135, h: 0.085, img: 'assets/puzzles/scope_ch1.svg',
-    label: 'Oscilloscope, channel 1', text: 'The digital scope is still on, frozen on the last signal it caught. Only CH1 (DATA) is connected on this one. Describe the trace to your Decoder, division by division, from the yellow TRIG marker (Sheet 5).' },
+    label: 'Oscilloscope, channel 1', text: 'The digital scope is still on, frozen on the last signal it caught. Only CH1 (DATA) is connected on this one. Count the pulses in each numbered window (a flat window is 0) and tell your Decoder (Sheet 5).' },
   { id: 'scope2', type: 'clue', for: 'B', key: 'groundfloor_RightWing/IMG_3213.webp', x: 0.53, y: 0.675, w: 0.135, h: 0.08, img: 'assets/puzzles/scope_ch2.svg',
-    label: 'Oscilloscope, channel 2', text: 'The old analog scope underneath shows CH2 (STROBE) only. Describe the trace to your Decoder, division by division, from the yellow TRIG marker (Sheet 5).' },
+    label: 'Oscilloscope, channel 2', text: 'The old analog scope underneath shows CH2 (STROBE) only. Tell your Decoder which numbered windows are HIGH (Sheet 5).' },
   { id: 'torch', item: 'torch', icon: '🔦', key: 'groundfloor_RightWing/IMG_3213.webp', x: 0.21, y: 0.8, w: 0.38, h: 0.14,
     lock: { hash: '2frlr13cue6', title: 'Bench cupboard', hint: 'A 4-digit combination lock on the cupboard under the bench. The code is hidden in the two scope traces above it: your Decoder has Sheet 5.' },
     label: 'Torch', text: 'Inside the cupboard, behind a tangle of probe leads: a heavy torch. It still works. Somewhere on campus is dark enough to need it.' },

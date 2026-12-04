@@ -58,7 +58,10 @@
       if (h.lock && v.objLocks && v.objLocks[h.id]) h.lock.hash = v.objLocks[h.id];
       if (v.imgs && v.imgs[h.id]) h.img = v.imgs[h.id];
     });
-    ((window.GUIDES || {}).guides || []).forEach(function (g) { if (v.guides && v.guides[g.id]) g.text = v.guides[g.id]; });
+    ((window.GUIDES || {}).guides || []).forEach(function (g) {
+      var o = v.guides && v.guides[g.id]; if (!o) return;
+      if (typeof o === 'string') g.text = o; else Object.keys(o).forEach(function (k) { g[k] = o[k]; });
+    });
   }
   function hasItem(id) { return Object.keys(S.found).some(function (k) { return S.found[k].item === id; }); }
   if (F.start && KEYS[F.start]) W.start = { zone: KEYS[F.start].zone, index: KEYS[F.start].idx };
