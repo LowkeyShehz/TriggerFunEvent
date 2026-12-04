@@ -4,3 +4,4 @@ tools/.backups/
 data/flow.js.tmp
 assets/.trash/
 .env
+docs/testing_guide.html
