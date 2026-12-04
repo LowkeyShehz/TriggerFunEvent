@@ -21,7 +21,10 @@ Answers are stored as hashes. Make one with `node tools/hash.js "ANSWER"`. Plain
 ## Sealed server room, inventory and the Decoder pack
 The Case Board only puts the server room on the map. Its door needs the master keycard (found in the dark D5 store room, only with the torch, which is locked in the electronics lab bench cupboard: its code comes from the two-scope puzzle, Sheet 5) and a 4-digit override built from four cable tags (Alpha finds tags 1-2, Bravo 3-4). Gear lives in `data/gear.js` (hand-edited); everything picked up shows in the 8-box inventory bar under the photo.
 
-`docs/decoder_sheets.html` is the Decoder's paper: a relay log plus Sheets 1-5 (library, CSE wing, lab wing, override, scopes). Open it in a browser and print it (6 A4 pages), one copy per team. Answers are in `docs/FACILITATOR.md` only.
+`docs/decoder_sheets.html` is the Decoder's paper: a relay log plus Sheets 1-5 (library, CSE wing, lab wing, override, scopes). Open it in a browser, pick Pack 1, 2 or 3 and print it (6 A4 pages), one copy per team. Answers are in `docs/FACILITATOR.md` only.
+
+## Three versions
+`data/variants.js` holds three versions of the round (different login codes, message words and lock codes; same places and story), so neighbouring teams cannot copy each other. The login code picks the version and the game shows "Pack n" under the player's name. Print the matching Decoder pack from `docs/decoder_sheets.html?pack=n`. Codes for each version are in `docs/FACILITATOR.md`.
 
 ## Flow editor (admin only)
 Everything about *where things are* is edited visually and saved to `data/flow.js`: links between pictures, objects (the pieces), clues, the start picture, and the photos themselves.

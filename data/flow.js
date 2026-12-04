@@ -1082,7 +1082,9 @@ window.FLOW = {
    }
   ]
  },
- "entries": {},
+ "entries": {
+  "server room": "server room/IMG_20261204_185701_01.webp"
+ },
  "layout": {},
  "areas": {
   "right up corridor side/lab2": {

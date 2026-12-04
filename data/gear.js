@@ -31,7 +31,7 @@ window.GEAR = [
   { id: 'torch', item: 'torch', icon: '🔦', key: 'groundfloor_RightWing/IMG_3213.webp', x: 0.21, y: 0.8, w: 0.38, h: 0.14,
     lock: { hash: '2frlr13cue6', title: 'Bench cupboard', hint: 'A 4-digit combination lock on the cupboard under the bench. The code is hidden in the two scope traces above it: your Decoder has Sheet 5.' },
     label: 'Torch', text: 'Inside the cupboard, behind a tangle of probe leads: a heavy torch. It still works. Somewhere on campus is dark enough to need it.' },
-  { id: 'keycard', item: 'keycard', icon: '💳', key: 'right up corridor side/IMG_d5_store2.webp', x: 0.04, y: 0.4, w: 0.42, h: 0.12,
+  { id: 'keycard', item: 'keycard', icon: '💳', key: 'right up corridor side/IMG_20261204_190344_00.webp', x: 0.2, y: 0.7, w: 0.46, h: 0.26,
     needs: { item: 'torch', text: 'It is pitch dark in here. Something might be on the shelves, but you cannot see a thing. You need a light.' },
     label: 'Master keycard', text: 'In the torchlight, wedged under the shelf: the MASTER KEYCARD for the server room. The intruder hid it here. The door still wants a 4-digit override.' }
 ];

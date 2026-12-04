@@ -44,6 +44,22 @@
   // Gear (data/gear.js): torch, keycard, cable tags. Kept in the inventory bar.
   var ITEMS = ITEMS0.concat((window.GEAR || []).map(function (g) { return Object.assign({ type: 'item' }, g); }));
   function picHtml(src) { return src ? '<img class="clue-img" src="' + esc(src) + '" alt="">' : ''; }
+  // Versions (data/variants.js): same round, different codes and message per team. Chosen by the login code.
+  var VARS = window.VARIANTS || [];
+  function applyVariant(id) {
+    var v = VARS.filter(function (x) { return x.id === id; })[0]; if (!v) return;
+    W.caseHash = v.caseHash;
+    Object.keys(v.locks || {}).forEach(function (zid) { if (Z[zid] && Z[zid].lock) Z[zid].lock.hash = v.locks[zid]; });
+    ITEMS.forEach(function (h) {
+      if (h.type === 'piece' && v.words && v.words[h.n - 1]) {
+        if (h.w0 === undefined) { h.w0 = h.word; h.t0 = h.text; }
+        h.word = v.words[h.n - 1]; h.text = String(h.t0).split('"' + h.w0 + '"').join('"' + h.word + '"');
+      }
+      if (h.lock && v.objLocks && v.objLocks[h.id]) h.lock.hash = v.objLocks[h.id];
+      if (v.imgs && v.imgs[h.id]) h.img = v.imgs[h.id];
+    });
+    ((window.GUIDES || {}).guides || []).forEach(function (g) { if (v.guides && v.guides[g.id]) g.text = v.guides[g.id]; });
+  }
   function hasItem(id) { return Object.keys(S.found).some(function (k) { return S.found[k].item === id; }); }
   if (F.start && KEYS[F.start]) W.start = { zone: KEYS[F.start].zone, index: KEYS[F.start].idx };
   function entryIdx(z) { var k = z.folder && F.entries[z.folder]; return k && KEYS[k] && KEYS[k].zone === z.id ? KEYS[k].idx : 0; }
@@ -104,18 +120,20 @@
   }
   $('loginForm').addEventListener('submit', function (e) {
     e.preventDefault();
-    var h = T.hash($('loginCode').value), role = null;
+    var h = T.hash($('loginCode').value), role = null, ver = 1;
     Object.keys(W.players).forEach(function (k) { if (W.players[k].hash === h) role = k; });
+    VARS.forEach(function (v) { Object.keys(v.players).forEach(function (k) { if (v.players[k] === h) { role = k; ver = v.id; } }); });
     if (!role) { $('loginErr').textContent = 'Access denied.'; return; }
     $('loginErr').textContent = '';
-    S = fresh(); S.role = role; S.t0 = Date.now(); save();
+    S = fresh(); S.role = role; S.v = ver; S.t0 = Date.now(); save();
     startGame(true);
   });
 
   function startGame(showBrief) {
     $('screen-login').classList.add('hidden'); $('screen-game').classList.remove('hidden');
     var p = W.players[S.role];
-    $('whoCall').textContent = p.call; $('whoRole').textContent = p.role;
+    applyVariant(S.v || 1);
+    $('whoCall').textContent = p.call; $('whoRole').textContent = p.role + (VARS.length ? ' · Pack ' + (S.v || 1) : '');
     if (DEV && !setupDev.done) { setupDev(); setupDev.done = true; }
     S.visited[S.zone] = true;
     go(S.zone, S.idx, true); tick(); refreshBadge();
@@ -170,11 +188,11 @@
 
   // Restart: wipe progress and the clock. Either play again with the same code, or go back to the login screen.
   function restart(toLogin) {
-    var role = S.role;
+    var role = S.role, ver = S.v;
     clearInterval(breachTimer); modalLocked = false; closeModal(); hideGuide();
     S = fresh();
     if (toLogin) { save(); $('loginCode').value = ''; showLogin(); return; }
-    S.role = role; S.t0 = Date.now(); save();
+    S.role = role; S.v = ver; S.t0 = Date.now(); save();
     startGame(true);
   }
   function askRestart() {
@@ -451,7 +469,7 @@
   function endRound() {
     if (S.done) return;
     var e = elapsed(), mm = Math.floor(e / 60), ss = e % 60;
-    var tok = 'TRG-' + S.role + '-' + (mm < 10 ? '0' : '') + mm + (ss < 10 ? '0' : '') + ss + '-' + T.hash('end|' + S.role + '|' + e).slice(0, 4).toUpperCase();
+    var tok = 'TRG-' + S.role + (S.v || 1) + '-' + (mm < 10 ? '0' : '') + mm + (ss < 10 ? '0' : '') + ss + '-' + T.hash('end|' + S.role + '|' + e).slice(0, 4).toUpperCase();
     S.done = { elapsed: e, token: tok }; save(); tick(); clearInterval(breachTimer);
     $('breachBar').style.width = '99%'; $('breachSub').textContent = 'Exporting student records... 99%';
     modalLocked = true;

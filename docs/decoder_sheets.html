@@ -36,6 +36,8 @@
   .scopegrid td { height: 26px; }
   .scopegrid th:first-child { width: 52px; font-size: 8pt; }
   .scopegrid tr > *:nth-child(6n+2) { border-left-width: 3px; }
+  .packno { display: inline-block; font: 700 12pt/1 'Courier New', monospace; border: 2px solid #111; padding: 3px 8px; margin: 0 0 0 10px; letter-spacing: .15em; vertical-align: middle; }
+  .toolbar .on { background: #111; color: #fff; }
   .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
   .muted { color: #555; font-size: 10pt; }
   .toolbar { text-align: center; padding: 10px; font: 13px system-ui, sans-serif; }
@@ -44,14 +46,17 @@
 </head>
 <body>
 
-<div class="toolbar noprint">Decoder pack: one A4 page per sheet. Print one copy per team. <button onclick="window.print()">Print</button></div>
+<div class="toolbar noprint">Decoder pack: 6 A4 pages per pack. Each team gets the pack matching its login codes (shown in the game as "Pack n").
+  <button data-p="1" onclick="show('1')">Pack 1</button> <button data-p="2" onclick="show('2')">Pack 2</button> <button data-p="3" onclick="show('3')">Pack 3</button> <button data-p="all" onclick="show('all')">All three</button> &nbsp; <button onclick="window.print()">Print</button></div>
+<div id="out"></div>
 
+<script type="text/html" id="pack">
 <!-- ============ COVER + RELAY LOG ============ -->
 <section class="sheet">
-  <header><span>TRIGGER · ROUND 1</span><span>DECODER PACK</span></header>
+  <header><span>TRIGGER · ROUND 1</span><span>DECODER PACK {{P}}</span></header>
   <div class="stamp">DECODER ONLY</div>
-  <h1>The Muted Files</h1>
-  <p class="sub">At 02:14 someone started copying student records out of the college network. Your two field agents are on campus. They cannot see each other and cannot talk to each other. You are the only line between them.</p>
+  <h1>The Muted Files <span class="packno">PACK {{P}}</span></h1>
+  <p class="sub">At 02:14 someone started copying student records out of the college network. Your two field agents are on campus. They cannot see each other and cannot talk to each other. You are the only line between them. <b>Your agents' screens must say Pack {{P}} under their name;</b> if not, tell an organiser.</p>
 
   <h2>Your job</h2>
   <ul class="rule">
@@ -89,7 +94,7 @@
 
 <!-- ============ SHEET 1 ============ -->
 <section class="sheet">
-  <header><span>SHEET 1</span><span>LIBRARY CABINET · 4 DIGITS</span></header>
+  <header><span>PACK {{P}} · SHEET 1</span><span>LIBRARY CABINET · 4 DIGITS</span></header>
   <h1>The Librarian's Lock</h1>
   <p class="sub">The librarian changed the cabinet code the night of the breach. All that is left is a page of her failed attempts, each marked by the lock's little lights.</p>
 
@@ -102,10 +107,7 @@
 
   <table style="width:70%">
     <tr><th>Attempt</th><th>Lights</th></tr>
-    <tr><td class="big">8 3 2 7</td><td class="big">○ ○</td></tr>
-    <tr><td class="big">3 2 9 1</td><td class="big">● ●</td></tr>
-    <tr><td class="big">1 5 7 8</td><td class="big">● ○</td></tr>
-    <tr><td class="big">2 9 7 3</td><td class="big">● ○</td></tr>
+{{S1}}
   </table>
 
   <p>These four attempts leave more than one possible code. The librarian tore a bookmark from her notebook with part of the real code on it. <b>Ask your agents: one of the Muted in the first-floor corridor outside the library is holding it.</b></p>
@@ -123,7 +125,7 @@
 
 <!-- ============ SHEET 2 ============ -->
 <section class="sheet">
-  <header><span>SHEET 2</span><span>CSE WING DOOR · 4 DIGITS</span></header>
+  <header><span>PACK {{P}} · SHEET 2</span><span>CSE WING DOOR · 4 DIGITS</span></header>
   <h1>Gate Logic</h1>
   <p class="sub">The CSE keypad was wired by second-years. Each digit of the code comes out of one logic gate. Work out each output, then read it as a binary number.</p>
 
@@ -151,10 +153,7 @@
   <h2>The keypad</h2>
   <table class="mono" style="font-size:13pt">
     <tr><th style="width:14%">Digit</th><th>Gate</th><th style="width:22%">Output (4 bits)</th><th style="width:14%">Digit</th></tr>
-    <tr><td>1st</td><td>0101 &nbsp;XOR&nbsp; 0010</td><td class="blank"></td><td></td></tr>
-    <tr><td>2nd</td><td>1011 &nbsp;AND&nbsp; 0111</td><td class="blank"></td><td></td></tr>
-    <tr><td>3rd</td><td>0001 &nbsp;OR&nbsp;&nbsp; 0000</td><td class="blank"></td><td></td></tr>
-    <tr><td>4th</td><td>NOT 0110</td><td class="blank"></td><td></td></tr>
+{{S2}}
   </table>
 
   <h2>Working</h2>
@@ -167,19 +166,13 @@
 
 <!-- ============ SHEET 3 ============ -->
 <section class="sheet">
-  <header><span>SHEET 3</span><span>LAB WING GATE · ONE WORD</span></header>
+  <header><span>PACK {{P}} · SHEET 3</span><span>LAB WING GATE · ONE WORD</span></header>
   <h1>Lab Bench Acrostic</h1>
   <p class="sub">The lab assistant left the passphrase as a quiz. Fill in each answer. The shaded first letters, read top to bottom, spell the passphrase. One of the Muted near the back staircase drew a picture of it for your agents: ask what it looks like.</p>
 
   <table class="acro">
     <tr><th style="width:5%">#</th><th>Clue</th><th colspan="11">Answer</th></tr>
-    <tr><td>1</td><td>SI unit of electric charge (7)</td><td class="k"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td colspan="4" style="border:none"></td></tr>
-    <tr><td>2</td><td>Coil that resists any change in current (8)</td><td class="k"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td colspan="3" style="border:none"></td></tr>
-    <tr><td>3</td><td>Striped part that limits current, measured in ohms (8)</td><td class="k"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td colspan="3" style="border:none"></td></tr>
-    <tr><td>4</td><td>Two plates that store charge, measured in farads (9)</td><td class="k"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td colspan="2" style="border:none"></td></tr>
-    <tr><td>5</td><td>The U in USB (9)</td><td class="k"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td colspan="2" style="border:none"></td></tr>
-    <tr><td>6</td><td>Rubber or glass: it will not let current through (9)</td><td class="k"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td colspan="2" style="border:none"></td></tr>
-    <tr><td>7</td><td>Three-legged switch at the heart of every chip (10)</td><td class="k"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td class="c"></td><td style="border:none"></td></tr>
+{{S3}}
   </table>
 
   <div class="note">Check with your agents: the drawing near the back staircase should match your word.</div>
@@ -188,12 +181,12 @@
   <div class="lines"><div></div><div></div><div></div></div>
 
   <p>Passphrase for the Lab wing gate:</p>
-  <div class="boxes"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
+  <div class="boxes">{{S3BOX}}</div>
 </section>
 
 <!-- ============ SHEET 4 ============ -->
 <section class="sheet">
-  <header><span>SHEET 4</span><span>SERVER ROOM OVERRIDE · 4 DIGITS</span></header>
+  <header><span>PACK {{P}} · SHEET 4</span><span>SERVER ROOM OVERRIDE · 4 DIGITS</span></header>
   <div class="stamp">OPEN LAST</div>
   <h1>The Cable Tags</h1>
   <p class="sub">The intruder tagged the four cables that lead to the server room. Each tag shows a number (1 / 4 to 4 / 4) and one symbol. Read the symbols in tag order, turn each into a digit, and you have the door's override.</p>
@@ -202,14 +195,7 @@
 
   <h2>Symbol key</h2>
   <p>Every symbol stands for one digit (0 to 9). Different symbols are different digits.</p>
-  <div class="eq">
-    ◆ + ◆ = 12<br>
-    ■ × ■ = ■ + 12<br>
-    ● − ◆ = ■ − 1<br>
-    ▲ × ◆ = ▲<br>
-    ★ = ◆ + ■ − ●<br>
-    ✚ = ● − ■
-  </div>
+  <div class="eq">{{S4}}</div>
 
   <table class="mono" style="width:70%">
     <tr><th>Symbol</th><td class="sym">◆</td><td class="sym">■</td><td class="sym">●</td><td class="sym">▲</td><td class="sym">★</td><td class="sym">✚</td></tr>
@@ -233,7 +219,7 @@
 
 <!-- ============ SHEET 5 ============ -->
 <section class="sheet">
-  <header><span>SHEET 5</span><span>BENCH CUPBOARD · 4 DIGITS</span></header>
+  <header><span>PACK {{P}} · SHEET 5</span><span>BENCH CUPBOARD · 4 DIGITS</span></header>
   <h1>Two Channels</h1>
   <p class="sub">In the electronics lab (Main Hall, right wing) two oscilloscopes are still frozen on the signal from 02:14. The torch is locked in the cupboard under them. Each of your agents can only read one channel.</p>
 
@@ -263,6 +249,57 @@
   </div>
   <p class="muted">Inside: something your team needs for the dark store room. Either agent can open the cupboard once you give them the code.</p>
 </section>
+
+</script>
+
+<script>
+/* The three packs. Each must match data/variants.js (answers only in docs/FACILITATOR.md). */
+var PACKS = {
+  1: { s1: [['8327', '○ ○'], ['3291', '● ●'], ['1578', '● ○'], ['2973', '● ○']],
+       s2: [['0101', 'XOR', '0010'], ['1011', 'AND', '0111'], ['0001', 'OR', '0000'], ['NOT', '0110']],
+       s3: [['SI unit of electric charge', 7], ['Coil that resists any change in current', 8], ['Striped part that limits current, measured in ohms', 8],
+            ['Two plates that store charge, measured in farads', 9], ['The U in USB', 9], ['Rubber or glass: it will not let current through', 9],
+            ['Three-legged switch at the heart of every chip', 10]],
+       s4: ['◆ + ◆ = 12', '■ × ■ = ■ + 12', '● − ◆ = ■ − 1', '▲ × ◆ = ▲', '★ = ◆ + ■ − ●', '✚ = ● − ■'] },
+  2: { s1: [['8534', '● ● ○ ○'], ['4082', '○ ○'], ['5167', '○'], ['4706', '○']],
+       s2: [['0110', 'AND', '1011'], ['1100', 'XOR', '0100'], ['NOT', '1001'], ['0101', 'AND', '1010']],
+       s3: [['Alloy melted to join parts to a circuit board', 6], ['The I in IC: ___ circuit', 10], ['The 0 V reference point of a circuit', 6],
+            ['Universal logic gate: AND followed by NOT', 4], ['Meter that measures current, wired in series', 7], ['Diode that glows, for short', 3]],
+       s4: ['◆ + ◆ + ◆ = 9', '● × ◆ = ◆', '▲ + ■ = 15', '▲ − ■ = ●', '★ = ▲ − ◆', '✚ = ◆ × ◆ − ■'] },
+  3: { s1: [['0123', '● ●'], ['0342', '○'], ['3807', '○'], ['5431', '○ ○']],
+       s2: [['0100', 'OR', '0001'], ['NOT', '1111'], ['0110', 'XOR', '0010'], ['1101', 'AND', '1010']],
+       s3: [['Meter wired in parallel to measure potential difference', 9], ['Unit of resistance', 3], ['Light-emitting diode, for short', 3],
+            ['Three-legged switch at the heart of every chip', 10], ['Positive end of a diode', 5], ['The 0 V reference point of a circuit', 6],
+            ['Negative particle that carries current in a wire', 8]],
+       s4: ['◆ × ◆ × ◆ = 8', '● + ■ = 14', '■ − ● = ◆ + ◆', '▲ = ● + ◆', '★ = ■ − ▲ + ◆', '✚ = ■ − ◆ − ◆ − ◆'] }
+};
+function sp(s) { return s.split('').join(' '); }
+function render(n) {
+  var P = PACKS[n], max = Math.max.apply(null, P.s3.map(function (c) { return c[1]; }));
+  var s1 = P.s1.map(function (r) { return '<tr><td class="big">' + sp(r[0]) + '</td><td class="big">' + r[1] + '</td></tr>'; }).join('\n');
+  var ord = ['1st', '2nd', '3rd', '4th'];
+  var s2 = P.s2.map(function (g, i) { return '<tr><td>' + ord[i] + '</td><td>' + (g[0] === 'NOT' ? 'NOT ' + g[1] : g[0] + ' &nbsp;' + g[1] + '&nbsp; ' + g[2]) + '</td><td class="blank"></td><td></td></tr>'; }).join('\n');
+  var s3 = P.s3.map(function (c, i) {
+    var cells = '<td class="k"></td>' + new Array(c[1]).join('<td class="c"></td>');
+    return '<tr><td>' + (i + 1) + '</td><td>' + c[0] + ' (' + c[1] + ')</td>' + cells + (max - c[1] ? '<td colspan="' + (max - c[1] + 1) + '" style="border:none"></td>' : '<td style="border:none"></td>') + '</tr>';
+  }).join('\n');
+  var html = document.getElementById('pack').textContent
+    .replace('{{S1}}', s1).replace('{{S2}}', s2).replace('{{S3}}', s3)
+    .replace('{{S3BOX}}', new Array(P.s3.length + 1).join('<span></span>'))
+    .replace('{{S4}}', P.s4.join('<br>'))
+    .replace(/\{\{P\}\}/g, n)
+    .replace('<th colspan="11">Answer</th>', '<th colspan="' + (max + 1) + '">Answer</th>');
+  return html;
+}
+function show(which) {
+  var list = which === 'all' ? [1, 2, 3] : [+which];
+  document.getElementById('out').innerHTML = list.map(render).join('\n');
+  Array.prototype.forEach.call(document.querySelectorAll('.toolbar [data-p]'), function (b) { b.classList.toggle('on', b.getAttribute('data-p') === String(which)); });
+  history.replaceState(null, '', '?pack=' + which);
+}
+var q = new URLSearchParams(location.search).get('pack');
+show(q === 'all' || PACKS[q] ? q : '1');
+</script>
 
 </body>
 </html>
