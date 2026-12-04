@@ -18,8 +18,8 @@ window.GEAR = [
     label: 'Cable tag 1 of 4', text: 'Among the loose cables hanging by the door, a plastic tag is zip-tied to the bundle. It is stamped "1 / 4" and a single symbol: ◆. Your Decoder will know what it means (Sheet 4).' },
   { id: 'tag2', item: 'tag2', icon: '▲', for: 'A', key: 'right up corridor side/lab3/IMG_20261202_154004.webp', x: 0.4, y: 0.435, w: 0.065, h: 0.065,
     label: 'Cable tag 2 of 4', text: 'The network rack on the far wall hangs open, cables spilling out. One of them carries a tag stamped "2 / 4" and the symbol ▲.' },
-  { id: 'tag3', item: 'tag3', icon: '●', for: 'B', key: 'left corridor/IMG_20261203_122412_01.webp', x: 0.558, y: 0.35, w: 0.045, h: 0.095,
-    label: 'Cable tag 3 of 4', text: 'A small CCTV camera watches the end of the corridor. Its cable runs down the wall, and a tag is tied to it: "3 / 4" and the symbol ●.' },
+  { id: 'tag3', item: 'tag3', icon: '●', for: 'B', key: 'left corridor/IMG_20261203_122412_01.webp', x: 0.288, y: 0.54, w: 0.042, h: 0.06,
+    label: 'Cable tag 3 of 4', text: 'Through the square hole above the counter a cable has been pushed through from the office behind. A tag is tied to its end: "3 / 4" and the symbol ●.' },
   { id: 'tag4', item: 'tag4', icon: '■', for: 'B', key: 'right up corridor side/lab2/IMG_20261202_154107.webp', x: 0.38, y: 0.26, w: 0.07, h: 0.12,
     label: 'Cable tag 4 of 4', text: 'A cable hangs loose from the lab ceiling. Its tag reads "4 / 4" and shows the symbol ■.' },
   // The scope puzzle (electronics lab, Main Hall right wing). Alpha sees CH1 (DATA), Bravo sees CH2 (STROBE).
