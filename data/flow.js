@@ -1104,16 +1104,16 @@ window.FLOW = {
   {
    "id": "lmx4o3frmydnc",
    "type": "piece",
-   "key": "canteen/IMG_20261130_170130.webp",
-   "x": 0.38,
-   "y": 0.49,
-   "w": 0.24,
-   "h": 0.18,
+   "key": "groundfloor_RightWing/IMG_3208.webp",
+   "x": 0.175,
+   "y": 0.855,
+   "w": 0.07,
+   "h": 0.085,
    "n": 1,
    "word": "FOLLOW",
    "for": "A",
-   "label": "A black pouch",
-   "text": "A black laptop pouch left on the table. Inside is a torn card stamped  PIECE 1 / 7 :  \"FOLLOW\"."
+   "label": "Crumpled paper on the sill",
+   "text": "A crumpled paper is wedged against the window bars. Smoothed out, it is a torn card stamped  PIECE 1 / 7 :  \"FOLLOW\"."
   },
   {
    "id": "lmx4o3frmlbmo",
@@ -1132,16 +1132,16 @@ window.FLOW = {
   {
    "id": "lmx4o3frm12ip",
    "type": "piece",
-   "key": "right up corridor/IMG_20261202_154527.webp",
-   "x": 0.595,
-   "y": 0.43,
-   "w": 0.045,
-   "h": 0.11,
+   "key": "left corridor side/IMG_20261202_152824.webp",
+   "x": 0.44,
+   "y": 0.685,
+   "w": 0.17,
+   "h": 0.075,
    "n": 5,
    "word": "THE",
    "for": "A",
-   "label": "A card on the fire hose",
-   "text": "A card is tied to the fire hose reel with a cable tie.  PIECE 5 / 7 :  \"THE\"."
+   "label": "A card on the front desk",
+   "text": "Someone left a card face down on the front desk. On the other side:  PIECE 5 / 7 :  \"THE\"."
   },
   {
    "id": "lmx4o3frn18ow",
@@ -1188,14 +1188,14 @@ window.FLOW = {
   {
    "id": "lmx4o3frn09dy",
    "type": "clue",
-   "key": "canteen/IMG_20261130_170122.webp",
-   "x": 0.52,
-   "y": 0.345,
-   "w": 0.2,
-   "h": 0.15,
+   "key": "groundfloor_RightWing/IMG_3208.webp",
+   "x": 0.13,
+   "y": 0.755,
+   "w": 0.1,
+   "h": 0.07,
    "for": "A",
    "label": "Sticky note",
-   "text": "A sticky note on the table: \"Library cabinet = Sheet 1. The Decoder knows.\""
+   "text": "A sticky note is stuck to the window latch: \"Library cabinet = Sheet 1. The Decoder knows.\""
   },
   {
    "id": "lmx4o3frnkhny",

@@ -34,12 +34,12 @@ window.GUIDES = {
       text: 'Pip holds up a shaky note: "At 02:14 my voice just... went. Others lost theirs too. Someone is copying us out of the system. They left pieces of a message around campus. Find them. And collect the cable tags: the server room will not open without them."' },
 
     { id: 'scout', who: '001', key: 'groundfloor_RightWing/IMG_20261203_163454_00.webp',
-      A: 'Scout points at the standee by the centre pillar, then up the stairs. A note: "Upstairs: books on the left, computers on the right. And the canteen is on the map."',
+      A: 'Scout points at the standee by the centre pillar, then up the stairs. A note: "Upstairs: books on the left, computers on the right. And check the windows in the right wing."',
       B: 'Scout points down the right wing. A note: "Find the SEMINAR HALL sign. One notice on that board is not like the others. Upstairs: books on the left."' },
 
-    { id: 'tote', who: '006', key: 'canteen/IMG_20261130_170122.webp',
-      A: 'Tote shakes their head at the black pouch on the table and writes: "Not mine. Not anyone\'s. It turned up last night."',
-      B: 'Tote shrugs and writes: "Nothing here is meant for you. But tell your Decoder: the table in here matters to your partner."' },
+    { id: 'tote', who: '006', key: 'groundfloor_RightWing/IMG_3208.webp',
+      A: 'Tote points at the crumpled paper on the window sill and writes: "Not mine. Not anyone\'s. It turned up last night."',
+      B: 'Tote shrugs and writes: "Nothing here is meant for you. But tell your Decoder: this window matters to your partner."' },
 
     { id: 'page', who: '002', key: 'left corridor up 2/IMG_20261202_154705.webp',
       text: 'Page holds up a torn bookmark with "4 _ _ 1" scribbled on it, and taps the library door. "The cabinet code. Your Decoder has the rest (Sheet 1)."' },
