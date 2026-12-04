@@ -79,6 +79,10 @@ window.WORLD = {
     // The lab rooms (lab2, lab3, lab4) are sub-folders reached only from inside the Lab Wing, so they sit behind this lock.
     { id: 'f1_side',       name: 'First Floor · Lab Wing',  short: 'Lab Wing',     floor: 1, folder: 'right up corridor side',   map: { x: 675, y: 86,  w: 70,  h: 205 }, requires: ['stairs'],
       lock: { hash: '26kphl9obhx', title: 'Lab wing gate', hint: 'The gate asks for a one-word passphrase. Your Decoder should have Sheet 3.' } },
+    // Labs inside the Lab Wing: they share its gate (inside) and work from the map only after the player has been in (explore).
+    { id: 'lab2', name: 'Lab 2', short: 'Lab 2', floor: 1, folder: 'right up corridor side/lab2', map: { x: 395, y: 225, w: 80, h: 65 }, requires: ['stairs'], inside: 'f1_side', explore: true },
+    { id: 'lab3', name: 'Lab 3', short: 'Lab 3', floor: 1, folder: 'right up corridor side/lab3', map: { x: 485, y: 225, w: 80, h: 65 }, requires: ['stairs'], inside: 'f1_side', explore: true },
+    { id: 'lab4', name: 'Lab 4', short: 'Lab 4', floor: 1, folder: 'right up corridor side/lab4', map: { x: 575, y: 225, w: 90, h: 65 }, requires: ['stairs'], inside: 'f1_side', explore: true },
     { id: 'server_room',   name: 'SERVER ROOM',             short: 'SERVER',       floor: 1, folder: 'server room',              map: { x: 585, y: 150, w: 80,  h: 60 },
       hiddenUntil: 'routeDecoded', final: true,
       hiddenTitle: 'A sealed door',

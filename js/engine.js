@@ -79,8 +79,11 @@
     if (z.hiddenUntil && !S[z.hiddenUntil]) return 'hidden';
     if (z.requires && !z.requires.every(function (r) { return S.visited[r]; })) return 'na';
     if (z.lock && !S.unlocked[z.id] && !DEV_UNLOCK) return 'locked';
+    if (z.inside) { var ps = zoneState(Z[z.inside]); if (ps !== 'ok') return ps; }   // a room inside a locked wing shares its lock
     return 'ok';
   }
+  // A room marked 'explore' is on the map, but only works as a shortcut once the player has walked into it.
+  function unexplored(z) { return !!(z.explore && !S.visited[z.id] && !DEV_UNLOCK); }
   var DEV_UNLOCK = false, DEV_OUTLINE = false;
 
   // ---------- timer ----------
@@ -464,8 +467,9 @@
       if (z.floor !== mapFloor) return;
       if (!z.map) return;
       var st = zoneState(z); if (st === 'hidden') return;
+      if (st === 'ok' && unexplored(z)) st = 'na';
       var cls = 'zone' + (st === 'na' ? ' na' : st === 'locked' ? ' locked' : S.visited[z.id] ? ' visited' : '') + (z.id === S.zone ? ' here' : '') + (z.folder && z.folder.indexOf('/') > 0 ? ' sub' : '') + (z.final ? ' final' : '');
-      var m = z.map, label = z.short + (st === 'locked' ? ' 🔒' : '');
+      var m = z.map, label = z.short + (st === 'locked' ? ' 🔒' : st === 'na' && z.explore ? ' ?' : '');
       svg += '<g data-z="' + z.id + '"><rect class="' + cls + '" x="' + m.x + '" y="' + m.y + '" width="' + m.w + '" height="' + m.h + '" rx="8"/><text x="' + (m.x + m.w / 2) + '" y="' + (m.y + m.h / 2 + 4) + '">' + esc(label) + '</text></g>';
     });
     svg += '</svg>';
@@ -479,6 +483,10 @@
   }
   function travel(zid) {
     var z = Z[zid], st = zoneState(z);
+    if (z.explore && (st === 'locked' || unexplored(z))) {
+      var wing = Z[z.inside] ? Z[z.inside].short : 'its wing';
+      return modal('<span class="tag">Not explored</span><h2>' + esc(z.name) + '</h2><p>' + (st === 'locked' ? 'It is inside the ' + esc(wing) + ', which is still locked. Open the ' + esc(wing) + ' first, then find this room on foot.' : 'You have not been inside yet. Walk in through the ' + esc(wing) + ' once; after that you can come straight here from the map.') + '</p><div class="actions">' + closeBtn() + '</div>', wireClose);
+    }
     if (st === 'na') {
       var need = z.requires.map(function (r) { return Z[r].name; }).join(', ');
       return modal('<span class="tag">No route</span><h2>You cannot get there yet</h2><p>You need to visit <b>' + esc(need) + '</b> first.</p><div class="actions">' + closeBtn() + '</div>', wireClose);
@@ -487,6 +495,7 @@
     closeModal(); go(zid, entryIdx(z));
   }
   function openLock(z, idx) {
+    var dest = z; if (!z.lock && z.inside) z = Z[z.inside];   // room inside a locked wing: ask for the wing's code
     if (z.lock.needs && !hasItem(z.lock.needs)) {
       return modal('<span class="tag">Locked</span><h2>' + esc(z.lock.title) + '</h2><p>' + esc(z.lock.noItem || 'You need something to open this.') + '</p><div class="actions">' + closeBtn('Back') + '</div>', wireClose);
     }
@@ -494,7 +503,7 @@
       wireClose(m); var inp = $('lockIn'); inp.focus();
       var tryIt = function () {
         S.attempts++;
-        if (T.hash(inp.value) === z.lock.hash) { S.unlocked[z.id] = true; save(); closeModal(); go(z.id, idx || 0); }
+        if (T.hash(inp.value) === z.lock.hash) { S.unlocked[z.id] = true; save(); closeModal(); go(dest.id, idx || 0); }
         else { $('lockMsg').className = 'msg bad'; $('lockMsg').textContent = 'Wrong code.'; save(); }
       };
       $('lockGo').onclick = tryIt; inp.onkeydown = function (e) { if (e.key === 'Enter') tryIt(); };
